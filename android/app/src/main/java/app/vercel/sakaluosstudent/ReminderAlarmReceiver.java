@@ -53,10 +53,15 @@ public class ReminderAlarmReceiver extends BroadcastReceiver {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
+        int accentColor = NativeNotificationsPlugin.getAccentColor(context);
+        String themeLabel = NativeNotificationsPlugin.getThemeLabel(context);
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, NativeNotificationsPlugin.CHANNEL_REMINDERS)
             .setSmallIcon(context.getApplicationInfo().icon)
+            .setColor(accentColor)
             .setContentTitle(title)
             .setContentText(body)
+            .setSubText(themeLabel != null && !themeLabel.isEmpty() ? themeLabel : "Student OS")
             .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

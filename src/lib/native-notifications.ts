@@ -16,6 +16,7 @@ type NativeNotificationsBridge = {
     triggerAtMs: number;
   }): Promise<{ scheduled: boolean }>;
   cancelReminder(options: { id: string }): Promise<{ cancelled: boolean }>;
+  setTheme(options: { accent: string; label?: string }): Promise<{ saved: boolean }>;
 };
 
 const NativeNotifications = registerPlugin<NativeNotificationsBridge>("NativeNotifications");
@@ -71,5 +72,14 @@ export async function cancelNativeReminder(id: string): Promise<void> {
     await NativeNotifications.cancelReminder({ id });
   } catch {
     // Ignore cancellation errors safely.
+  }
+}
+
+export async function syncNativeNotificationTheme(accent: string, label?: string): Promise<void> {
+  if (!isAndroidNativeNotificationsAvailable()) return;
+  try {
+    await NativeNotifications.setTheme({ accent, label: label || "" });
+  } catch {
+    // Ignore theme sync errors safely.
   }
 }

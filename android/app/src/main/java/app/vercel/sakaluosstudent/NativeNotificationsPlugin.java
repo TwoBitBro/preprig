@@ -6,7 +6,9 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
@@ -31,6 +33,23 @@ import com.getcapacitor.annotation.PermissionCallback;
 public class NativeNotificationsPlugin extends Plugin {
     public static final String CHANNEL_MESSAGES = "studentos_messages";
     public static final String CHANNEL_REMINDERS = "studentos_reminders";
+    public static final String THEME_PREFS = "studentos_notif_theme";
+
+    public static int getAccentColor(Context ctx) {
+        if (ctx == null) return Color.parseColor("#6366f1");
+        SharedPreferences prefs = ctx.getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE);
+        String hex = prefs.getString("accent", "#6366f1");
+        try {
+            return Color.parseColor(hex);
+        } catch (Exception ignored) {
+            return Color.parseColor("#6366f1");
+        }
+    }
+
+    public static String getThemeLabel(Context ctx) {
+        if (ctx == null) return "";
+        return ctx.getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE).getString("label", "");
+    }
 
     @Override
     public void load() {
@@ -125,10 +144,18 @@ public class NativeNotificationsPlugin extends Plugin {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
+        int accentColor = getAccentColor(ctx);
+        String themeLabel = getThemeLabel(ctx);
+        String finalTitle = (themeLabel != null && !themeLabel.isEmpty() && !title.contains(themeLabel))
+            ? title
+            : title;
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(ctx, channelId)
             .setSmallIcon(ctx.getApplicationInfo().icon)
-            .setContentTitle(title)
+            .setColor(accentColor)
+            .setContentTitle(finalTitle)
             .setContentText(body)
+            .setSubText(themeLabel != null && !themeLabel.isEmpty() ? themeLabel : "Student OS")
             .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
@@ -176,6 +203,21 @@ public class NativeNotificationsPlugin extends Plugin {
         }
         JSObject res = new JSObject();
         res.put("cancelled", true);
+        call.resolve(res);
+    }
+
+    @PluginMethod
+    public void setTheme(PluginCall call) {
+        String accent = call.getString("accent", "#6366f1");
+        String label = call.getString("label", "");
+        getContext()
+            .getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putString("accent", accent)
+            .putString("label", label)
+            .apply();
+        JSObject res = new JSObject();
+        res.put("saved", true);
         call.resolve(res);
     }
 }

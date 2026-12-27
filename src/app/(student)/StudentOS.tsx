@@ -24,6 +24,7 @@ import AotThemeStickers from "@/components/AotThemeStickers";
 import AnimeThemeStickers from "@/components/AnimeThemeStickers";
 import ThemeStickerFxLayer from "@/components/ThemeStickerFxLayer";
 import { triggerStickerFx } from "@/lib/sticker-fx";
+import { syncNativeNotificationTheme } from "@/lib/native-notifications";
 import { isNewAnimeTheme } from "@/lib/anime-theme-stickers";
 import DocumentLibrary, { type LibraryItem } from "@/components/DocumentLibrary";
 import Timetable from "@/components/Timetable";
@@ -1111,6 +1112,12 @@ export default function Home() {
         : "Could not match the Android status bar to this theme.");
     });
   }, [isLightLikeTheme, platform]);
+
+  useEffect(() => {
+    const activeTheme = themes.find((item) => item.id === theme);
+    if (!activeTheme) return;
+    void syncNativeNotificationTheme(activeTheme.colors.accent, activeTheme.name);
+  }, [theme]);
 
   const feature = featureFor[view] || (view === "Exam Mode" ? "questions" : view === "Revision Centre" ? "questions" : "tutor");
   const aiTitle: Record<string, string> = { tutor: "Your personal tutor", explain: "Explain this material", summarize: "A clearer set of notes", questions: "Practice that sticks", notes: "Answers from your notes", doubt: "Let’s solve this together" };
