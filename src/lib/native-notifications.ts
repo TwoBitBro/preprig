@@ -8,6 +8,7 @@ type NativeNotificationsBridge = {
     body: string;
     channel?: "messages" | "reminders";
     tag?: string;
+    silent?: boolean;
   }): Promise<{ delivered: boolean; reason?: string }>;
   scheduleReminder(options: {
     id: string;
@@ -40,6 +41,7 @@ export async function showNativeNotification(options: {
   body: string;
   channel?: "messages" | "reminders";
   tag?: string;
+  silent?: boolean;
 }): Promise<{ delivered: boolean; reason?: string }> {
   if (!isAndroidNativeNotificationsAvailable()) {
     return { delivered: false, reason: "unsupported" };

@@ -14,7 +14,26 @@ type IncomingAlert = {
   text: string;
 };
 
+export function isDuelSoundMuted(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem("student-os-duel-sound-muted") === "true";
+  } catch {
+    return false;
+  }
+}
+
+export function setDuelSoundMuted(muted: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem("student-os-duel-sound-muted", muted ? "true" : "false");
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
 function playMessageChime() {
+  if (isDuelSoundMuted()) return;
   try {
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
@@ -92,6 +111,7 @@ export default function StudyDuelNotifier({
             body: text.slice(0, 140),
             channel: "messages",
             tag: `duel-${roomCode}`,
+            silent: isDuelSoundMuted(),
           });
         } else if (
           typeof Notification !== "undefined" &&

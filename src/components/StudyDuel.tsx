@@ -6,6 +6,7 @@ import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabas
 import type { AuthUserSummary } from "@/components/StudentProfileModal";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { makeSafeId } from "@/lib/safe-id";
+import { isDuelSoundMuted, setDuelSoundMuted } from "@/components/StudyDuelNotifier";
 
 type DuelRow = {
   code: string;
@@ -126,6 +127,7 @@ export default function StudyDuel({
   const [duels, setDuels] = useState<DuelRow[]>([]);
   const [activeCode, setActiveCode] = useState("");
   const [realtimeReady, setRealtimeReady] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(() => isDuelSoundMuted());
 
   // Live chat state
   const [messages, setMessages] = useState<LiveChatMessage[]>([]);
@@ -869,6 +871,32 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                     <b>Live Study Chat</b>
                     <small>{realtimeReady ? "Connected live via Supabase Realtime" : "Connecting room…"}</small>
                   </div>
+                  <button
+                    type="button"
+                    className={`p2p-sound-toggle${soundMuted ? " is-muted" : ""}`}
+                    onClick={() => {
+                      const next = !soundMuted;
+                      setSoundMuted(next);
+                      setDuelSoundMuted(next);
+                    }}
+                    aria-pressed={soundMuted}
+                    aria-label={soundMuted ? "Unmute message notification sound" : "Mute message notification sound"}
+                    title={soundMuted ? "Message sound muted — tap to unmute" : "Mute message notification sound"}
+                  >
+                    {soundMuted ? (
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                      </svg>
+                    )}
+                  </button>
                 </div>
                 <div className="p2p-messages" aria-live="polite">
                   {messages.length ? messages.map((m) => (

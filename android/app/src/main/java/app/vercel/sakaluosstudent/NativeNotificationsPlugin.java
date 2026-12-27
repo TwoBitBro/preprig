@@ -32,6 +32,7 @@ import com.getcapacitor.annotation.PermissionCallback;
 )
 public class NativeNotificationsPlugin extends Plugin {
     public static final String CHANNEL_MESSAGES = "studentos_messages";
+    public static final String CHANNEL_MESSAGES_SILENT = "studentos_messages_silent";
     public static final String CHANNEL_REMINDERS = "studentos_reminders";
     public static final String THEME_PREFS = "studentos_notif_theme";
 
@@ -70,6 +71,16 @@ public class NativeNotificationsPlugin extends Plugin {
         messages.setDescription("Live Study Duel & room chat messages.");
         messages.enableVibration(true);
         nm.createNotificationChannel(messages);
+
+        NotificationChannel messagesSilent = new NotificationChannel(
+            CHANNEL_MESSAGES_SILENT,
+            "Study Messages (Muted)",
+            NotificationManager.IMPORTANCE_LOW
+        );
+        messagesSilent.setDescription("Silent Study Duel & room chat messages.");
+        messagesSilent.setSound(null, null);
+        messagesSilent.enableVibration(false);
+        nm.createNotificationChannel(messagesSilent);
 
         NotificationChannel reminders = new NotificationChannel(
             CHANNEL_REMINDERS,
@@ -129,11 +140,14 @@ public class NativeNotificationsPlugin extends Plugin {
         String title = call.getString("title", "Student OS");
         String body = call.getString("body", "");
         String channelKey = call.getString("channel", "reminders");
+        boolean silent = Boolean.TRUE.equals(call.getBoolean("silent", false));
         String tag = call.getString("tag", "studentos-" + System.currentTimeMillis());
 
         Context ctx = getContext();
         ensureChannels(ctx);
-        String channelId = "messages".equalsIgnoreCase(channelKey) ? CHANNEL_MESSAGES : CHANNEL_REMINDERS;
+        String channelId = "messages".equalsIgnoreCase(channelKey)
+            ? (silent ? CHANNEL_MESSAGES_SILENT : CHANNEL_MESSAGES)
+            : CHANNEL_REMINDERS;
 
         Intent launchIntent = new Intent(ctx, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
