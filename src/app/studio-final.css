@@ -477,6 +477,19 @@
   overflow: hidden;
 }
 
+.sos-mouse-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sos-mouse-trail {
+    display: none !important;
+  }
+}
+
 .magic-spotlight::after {
   content: "";
   position: absolute;
@@ -486,7 +499,7 @@
   border-radius: inherit;
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--craft-accent) 14%, transparent),
+    color-mix(in srgb, var(--craft-accent) 24%, transparent),
     transparent 68%
   );
   transition: opacity 220ms ease;

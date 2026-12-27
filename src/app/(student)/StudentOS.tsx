@@ -46,6 +46,7 @@ import SmartNotificationSettings from "@/components/SmartNotificationSettings";
 import { clearOfflineProfile, loadOfflineProfile, saveOfflineProfile } from "@/lib/offline-profile";
 import SignOutAllDevicesButton from "@/components/SignOutAllDevicesButton";
 import AmbientMotionBg from "@/components/AmbientMotionBg";
+import ThemeMouseTrail from "@/components/ThemeMouseTrail";
 import GsapReveal from "@/components/GsapReveal";
 import MagicSpotlight from "@/components/MagicSpotlight";
 import { MotionConfig, motion } from "motion/react";
@@ -1226,6 +1227,7 @@ export default function Home() {
 
   return <MotionConfig reducedMotion="user"><div className={`app-shell ${theme}${isLightLikeTheme ? " light" : ""}`} data-platform={platform}>
     <AmbientMotionBg />
+    <ThemeMouseTrail themeKey={theme} />
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>student<span>OS</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
       <div className="workspace-label">YOUR WORKSPACE <span className="workspace-dot"/></div>
