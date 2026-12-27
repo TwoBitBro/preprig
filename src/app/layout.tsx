@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Student OS", statusBarStyle: "default" },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  verification: {
+    google: "reUsvrG6lFf33oo_WVhvoxtI8KQR9fXN6qAyw0ceCz4",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
