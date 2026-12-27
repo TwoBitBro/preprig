@@ -42,18 +42,17 @@ export default function ThemeMouseTrail({ themeKey }: { themeKey: string }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = window.innerWidth;
     let h = window.innerHeight;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Lock to 1x backing resolution for low GPU/CPU cost on desktop.
       w = window.innerWidth;
       h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      canvas.width = w;
+      canvas.height = h;
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
     };
     resize();
 
@@ -104,21 +103,21 @@ export default function ThemeMouseTrail({ themeKey }: { themeKey: string }) {
 
       const rgb = getRgb();
 
-      // Noticeable soft glowing halo following the cursor.
+      // Compact, low-cost soft glowing halo following the cursor.
       if (visible) {
-        const grad = ctx.createRadialGradient(haloX, haloY, 0, haloX, haloY, 118);
-        grad.addColorStop(0, `rgba(${rgb}, 0.28)`);
-        grad.addColorStop(0.42, `rgba(${rgb}, 0.13)`);
+        const grad = ctx.createRadialGradient(haloX, haloY, 0, haloX, haloY, 64);
+        grad.addColorStop(0, `rgba(${rgb}, 0.24)`);
+        grad.addColorStop(0.45, `rgba(${rgb}, 0.1)`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(haloX, haloY, 118, 0, Math.PI * 2);
+        ctx.arc(haloX, haloY, 64, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Fade and draw the silky ribbon trail.
+      // Fade and draw the shorter, lighter ribbon trail.
       for (let i = points.length - 1; i >= 0; i -= 1) {
-        points[i].life -= 0.042;
+        points[i].life -= 0.065;
         if (points[i].life <= 0) points.splice(i, 1);
       }
 
@@ -129,8 +128,8 @@ export default function ThemeMouseTrail({ themeKey }: { themeKey: string }) {
           const prev = points[i - 1];
           const curr = points[i];
           const alpha = Math.max(0, Math.min(1, curr.life));
-          ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.62).toFixed(3)})`;
-          ctx.lineWidth = Math.max(1.2, alpha * 7.5);
+          ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.56).toFixed(3)})`;
+          ctx.lineWidth = Math.max(1, alpha * 4.5);
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);
           ctx.lineTo(curr.x, curr.y);
@@ -141,9 +140,9 @@ export default function ThemeMouseTrail({ themeKey }: { themeKey: string }) {
       // Crisp luminous bead at the very tip of the trail.
       if (points.length > 0 && visible) {
         const tip = points[points.length - 1];
-        ctx.fillStyle = `rgba(${rgb}, 0.85)`;
+        ctx.fillStyle = `rgba(${rgb}, 0.8)`;
         ctx.beginPath();
-        ctx.arc(tip.x, tip.y, 3.2, 0, Math.PI * 2);
+        ctx.arc(tip.x, tip.y, 2.4, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -166,9 +165,9 @@ export default function ThemeMouseTrail({ themeKey }: { themeKey: string }) {
       pointerY = y;
 
       const last = points[points.length - 1];
-      if (!last || Math.hypot(x - last.x, y - last.y) >= 2.5) {
+      if (!last || Math.hypot(x - last.x, y - last.y) >= 6) {
         points.push({ x, y, life: 1 });
-        if (points.length > 26) points.shift();
+        if (points.length > 12) points.shift();
       }
       startLoop();
     };
