@@ -246,7 +246,7 @@ export default function ScholarshipFinder() {
 
       <section className="surface scholarship-privacy" aria-label="Privacy information">
         <span className="scholarship-privacy-icon" aria-hidden="true">✓</span>
-        <p><b>Private to this page.</b> Matching is local. Your answers are not sent to an AI provider or scholarship portal. Saved IDs stay in this browser.</p>
+        <p><b>Private &amp; local.</b> Matching happens on this device — nothing is sent to AI or portals.</p>
       </section>
 
       <section className="surface scholarship-form-card">

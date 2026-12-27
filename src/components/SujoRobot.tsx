@@ -60,7 +60,7 @@ export default function SujoRobot({
           typeof px === "number" &&
           typeof py === "number" &&
           (nearRightEdge || nearLeftEdge) &&
-          py >= window.innerHeight * 0.55
+          py >= 80
         ) {
           initial = clampPosition({ x: px, y: py });
         } else {
