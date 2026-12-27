@@ -1115,11 +1115,12 @@ export default function Home() {
   const isAiView = ["AI Personal Tutor", "AI Question Generator", "AI Summarizer", "Ask My Notes", "AI Doubt Solver", "Exam Mode", "Revision Centre"].includes(view);
   const [authUserOffline, setAuthUserOffline] = useState(false);
   useEffect(() => {
-    // Restore cached non-secret profile immediately while offline or initializing.
+    // Always restore cached non-secret profile immediately on mount so the user's
+    // identity is present instantaneously offline AND before Supabase responds.
     const cached = loadOfflineProfile();
-    if (cached && typeof navigator !== "undefined" && !navigator.onLine) {
+    if (cached) {
       setAuthUser({ id: cached.id, email: cached.email, displayName: cached.displayName });
-      setAuthUserOffline(true);
+      setAuthUserOffline(typeof navigator !== "undefined" && !navigator.onLine);
     }
 
     if (!isSupabaseConfigured()) return;
@@ -1129,13 +1130,11 @@ export default function Home() {
     async function hydrateUser(user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> } | null) {
       if (!active) return;
       if (!user) {
-        if (typeof navigator !== "undefined" && !navigator.onLine) {
-          const fallback = loadOfflineProfile();
-          if (fallback) {
-            setAuthUser({ id: fallback.id, email: fallback.email, displayName: fallback.displayName });
-            setAuthUserOffline(true);
-            return;
-          }
+        const fallback = loadOfflineProfile();
+        if (fallback) {
+          setAuthUser({ id: fallback.id, email: fallback.email, displayName: fallback.displayName });
+          setAuthUserOffline(true);
+          return;
         }
         setAuthUser(null);
         setAuthUserOffline(false);
@@ -1168,9 +1167,12 @@ export default function Home() {
     }
 
     void supabase.auth.getUser().then(({ data, error }) => {
-      if (error && typeof navigator !== "undefined" && !navigator.onLine) {
+      if (!active) return;
+      if (error) {
+        // Keep cached profile on any network/offline error — Android WebView often
+        // reports navigator.onLine=true even when offline.
         const fallback = loadOfflineProfile();
-        if (fallback && active) {
+        if (fallback) {
           setAuthUser({ id: fallback.id, email: fallback.email, displayName: fallback.displayName });
           setAuthUserOffline(true);
         }

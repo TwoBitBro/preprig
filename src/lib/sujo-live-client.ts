@@ -109,6 +109,8 @@ export class SujoLiveClient {
   private setupComplete = false;
   private lastLevelEmit = 0;
   private interruptedTimer: number | null = null;
+  private resumeMicAfterMs = 0;
+  private turnCompleteSeen = false;
 
   private turns: SujoLiveTurn[] = [];
   private currentUserBuf = "";
@@ -358,6 +360,15 @@ export class SujoLiveClient {
       if (!this.ws || this.ws.readyState !== WebSocket.OPEN || !this.setupComplete || this.muted) {
         return;
       }
+      // Pause sending mic audio while Sujo is finishing her reply (processing/speaking)
+      // so phone-speaker echo or speaking too soon doesn't cancel her answer mid-thought.
+      // Users can still tap the orb anytime to interrupt immediately.
+      if (this.state === "processing" || this.state === "speaking" || this.state === "interrupted") {
+        return;
+      }
+      if (performance.now() < this.resumeMicAfterMs) {
+        return;
+      }
       const inputData = event.inputBuffer.getChannelData(0);
 
       // Throttled mic RMS level for orb visualizer (~16fps max to avoid React churn).
@@ -413,15 +424,16 @@ export class SujoLiveClient {
     const sc = msg.serverContent as Record<string, unknown> | undefined;
     if (!sc) return;
 
-    // Native barge-in / interruption from Gemini Live.
+    // Ignore accidental server-side echo/barge-in while Sujo is actively answering.
+    // Manual tap-to-interrupt calls this.interrupt(true) directly.
     if (sc.interrupted === true) {
-      this.interrupt(false);
       return;
     }
 
     // Live user speech transcription.
     const inTrans = sc.inputTranscription as { text?: string } | undefined;
     if (inTrans?.text) {
+      this.turnCompleteSeen = false;
       this.currentUserBuf = `${this.currentUserBuf} ${inTrans.text}`.replace(/\s+/g, " ").trim();
       this.callbacks.onUserCaption(this.currentUserBuf);
       if (this.state === "listening") this.setState("processing");
@@ -451,6 +463,7 @@ export class SujoLiveClient {
     }
 
     if (sc.turnComplete === true) {
+      this.turnCompleteSeen = true;
       if (this.currentUserBuf) {
         this.commitTurn("user", this.currentUserBuf);
         this.currentUserBuf = "";
@@ -460,6 +473,7 @@ export class SujoLiveClient {
         this.currentAssistantBuf = "";
       }
       if (this.activeSources.size === 0 && !this.closedManually) {
+        this.resumeMicAfterMs = performance.now() + 260;
         this.setState("listening");
       }
     }
@@ -501,7 +515,8 @@ export class SujoLiveClient {
     this.activeSources.add(src);
     src.onended = () => {
       this.activeSources.delete(src);
-      if (this.activeSources.size === 0 && this.state === "speaking" && !this.closedManually) {
+      if (this.activeSources.size === 0 && this.state === "speaking" && !this.closedManually && this.turnCompleteSeen) {
+        this.resumeMicAfterMs = performance.now() + 260;
         this.setState("listening");
       }
     };
@@ -533,13 +548,15 @@ export class SujoLiveClient {
     if (showManualFeedback && this.ws?.readyState === WebSocket.OPEN) {
       // Gently clear output buffer on client; user speaking next resumes turn naturally.
     }
+    this.resumeMicAfterMs = 0;
+    this.turnCompleteSeen = false;
     this.setState("interrupted");
     if (this.interruptedTimer) window.clearTimeout(this.interruptedTimer);
     this.interruptedTimer = window.setTimeout(() => {
       if (!this.closedManually && this.ws?.readyState === WebSocket.OPEN) {
         this.setState("listening");
       }
-    }, 320);
+    }, 260);
   }
 
   public end() {

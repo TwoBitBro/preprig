@@ -198,7 +198,9 @@ export default function SujoLiveModal({
           {liveState === "idle" || liveState === "ended"
             ? "Tap Start to talk naturally in English, বাংলা, Banglish, Hindi, or Hinglish. Interrupt anytime."
             : liveState === "speaking"
-              ? "Speak anytime (or tap the orb) to interrupt Sujo immediately."
+              ? "Tap the orb anytime to interrupt Sujo."
+              : liveState === "processing"
+                ? "Sujo is preparing your answer…"
               : muted
                 ? "Your microphone is muted. Unmute to keep talking."
                 : "Just speak — no need to press send."}
