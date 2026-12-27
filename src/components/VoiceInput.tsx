@@ -71,11 +71,25 @@ export default function VoiceInput({
         aria-label="Voice input (auto language, smart punctuation)"
         title="Speak your question — auto-detects language & cleans up punctuation"
       >
-        {state === "recording"
-          ? "● Stop & transcribe"
-          : state === "transcribing"
-            ? "Transcribing…"
-            : "🎤 Voice input"}
+        {state === "recording" ? (
+          <>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
+            </svg>
+            <span>Stop &amp; transcribe</span>
+          </>
+        ) : state === "transcribing" ? (
+          <span>Transcribing…</span>
+        ) : (
+          <>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+            <span>Voice input</span>
+          </>
+        )}
       </button>
 
       {status && (
