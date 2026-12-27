@@ -37,6 +37,13 @@
             </intent-filter>
         </receiver>
 
+        <receiver android:name=".ReminderAlarmReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="app.vercel.sakaluosstudent.REMINDER_ALARM" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

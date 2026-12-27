@@ -6,6 +6,11 @@ import {
   formatSujoMessage,
   loadSmartNotifPrefs,
 } from "@/lib/smart-notifications";
+import {
+  cancelNativeReminder,
+  isAndroidNativeNotificationsAvailable,
+  scheduleNativeReminder,
+} from "@/lib/native-notifications";
 
 type TaskLike = {
   id: string;
@@ -32,9 +37,37 @@ export default function SmartReminderEngine({
       const prefs = loadSmartNotifPrefs();
       if (!prefs.enabled) return;
 
+      const now = Date.now();
       const todayIso = new Date().toISOString().slice(0, 10);
 
-      // 1. Due today / overdue incomplete tasks.
+      // Sync upcoming task alarms into native Android AlarmManager so reminders
+      // fire even when Student OS is completely swiped away / closed / rebooted.
+      if (isAndroidNativeNotificationsAvailable() && prefs.categories.tasks) {
+        for (const task of tasks) {
+          const alarmId = `task-${task.id}`;
+          if (task.completed || !task.dueDate) {
+            void cancelNativeReminder(alarmId);
+            continue;
+          }
+          const datePart = task.dueDate.slice(0, 10);
+          const triggerDate = new Date(`${datePart}T09:00:00`);
+          const triggerMs = triggerDate.getTime();
+          if (Number.isFinite(triggerMs) && triggerMs > now + 10_000) {
+            const body = formatSujoMessage(prefs.personality, {
+              kind: "tasks",
+              title: task.title,
+            });
+            void scheduleNativeReminder({
+              id: alarmId,
+              title: "Task reminder · Student OS",
+              body,
+              triggerAtMs: triggerMs,
+            });
+          }
+        }
+      }
+
+      // 1. Due today / overdue incomplete tasks (in-app / foreground check).
       const pendingDue = tasks.filter(
         (t) => !t.completed && t.dueDate && t.dueDate.slice(0, 10) <= todayIso,
       );

@@ -146,4 +146,36 @@ public class NativeNotificationsPlugin extends Plugin {
             call.resolve(res);
         }
     }
+
+    @PluginMethod
+    public void scheduleReminder(PluginCall call) {
+        String id = call.getString("id", "");
+        String title = call.getString("title", "Study reminder · Student OS");
+        String body = call.getString("body", "");
+        Double triggerDouble = call.getDouble("triggerAtMs", 0.0);
+        long triggerAtMs = triggerDouble == null ? 0L : triggerDouble.longValue();
+
+        if (id == null || id.isEmpty() || triggerAtMs <= System.currentTimeMillis() + 5_000L) {
+            JSObject res = new JSObject();
+            res.put("scheduled", false);
+            call.resolve(res);
+            return;
+        }
+
+        ReminderAlarmReceiver.schedule(getContext(), id, title, body, triggerAtMs);
+        JSObject res = new JSObject();
+        res.put("scheduled", true);
+        call.resolve(res);
+    }
+
+    @PluginMethod
+    public void cancelReminder(PluginCall call) {
+        String id = call.getString("id", "");
+        if (id != null && !id.isEmpty()) {
+            ReminderAlarmReceiver.cancel(getContext(), id);
+        }
+        JSObject res = new JSObject();
+        res.put("cancelled", true);
+        call.resolve(res);
+    }
 }

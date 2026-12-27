@@ -9,6 +9,13 @@ type NativeNotificationsBridge = {
     channel?: "messages" | "reminders";
     tag?: string;
   }): Promise<{ delivered: boolean; reason?: string }>;
+  scheduleReminder(options: {
+    id: string;
+    title: string;
+    body: string;
+    triggerAtMs: number;
+  }): Promise<{ scheduled: boolean }>;
+  cancelReminder(options: { id: string }): Promise<{ cancelled: boolean }>;
 };
 
 const NativeNotifications = registerPlugin<NativeNotificationsBridge>("NativeNotifications");
@@ -40,5 +47,29 @@ export async function showNativeNotification(options: {
     return await NativeNotifications.show(options);
   } catch {
     return { delivered: false, reason: "native-error" };
+  }
+}
+
+export async function scheduleNativeReminder(options: {
+  id: string;
+  title: string;
+  body: string;
+  triggerAtMs: number;
+}): Promise<boolean> {
+  if (!isAndroidNativeNotificationsAvailable()) return false;
+  try {
+    const res = await NativeNotifications.scheduleReminder(options);
+    return Boolean(res?.scheduled);
+  } catch {
+    return false;
+  }
+}
+
+export async function cancelNativeReminder(id: string): Promise<void> {
+  if (!isAndroidNativeNotificationsAvailable()) return;
+  try {
+    await NativeNotifications.cancelReminder({ id });
+  } catch {
+    // Ignore cancellation errors safely.
   }
 }
