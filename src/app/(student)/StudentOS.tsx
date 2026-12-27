@@ -1816,12 +1816,14 @@ export default function Home() {
             )}
             {theme === "minecraft-nether" && (
               <div className="mc-dim-footer-mobs" aria-hidden="true">
+                <img src="/images/gaming/mc-nether-portal.png" alt="" className="mc-dim-mob mc-dim-mob--nether-portal" />
                 <img src="/images/gaming/mc-ghast.png" alt="" className="mc-dim-mob mc-dim-mob--ghast" />
                 <img src="/images/gaming/mc-wither.png" alt="" className="mc-dim-mob mc-dim-mob--wither" />
               </div>
             )}
             {theme === "minecraft-end" && (
               <div className="mc-dim-footer-mobs" aria-hidden="true">
+                <img src="/images/gaming/mc-end-portal.png" alt="" className="mc-dim-mob mc-dim-mob--end-portal" />
                 <img src="/images/gaming/mc-shulker.png" alt="" className="mc-dim-mob mc-dim-mob--shulker" />
               </div>
             )}

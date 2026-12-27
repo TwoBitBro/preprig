@@ -5017,6 +5017,27 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
 }
+/* Prevent Minecraft Nether/End greeting from squishing vertically! */
+.app-shell.minecraft .dash-v2-greeting,
+.app-shell.minecraft-nether .dash-v2-greeting,
+.app-shell.minecraft-end .dash-v2-greeting {
+  flex-wrap: wrap !important;
+  gap: 12px 18px !important;
+}
+.app-shell.minecraft .dash-v2-greeting > div:first-child,
+.app-shell.minecraft-nether .dash-v2-greeting > div:first-child,
+.app-shell.minecraft-end .dash-v2-greeting > div:first-child {
+  flex: 1 1 260px !important;
+  min-width: 240px !important;
+}
+.app-shell.minecraft .bts-header-badge,
+.app-shell.minecraft-nether .bts-header-badge,
+.app-shell.minecraft-end .bts-header-badge {
+  flex: 0 0 auto !important;
+}
+
+.mc-dim-mob--nether-portal { width: 58px; height: 76px; }
+.mc-dim-mob--end-portal { width: 92px; height: 60px; }
 .mc-dim-mob--ghast { width: 64px; height: 72px; }
 .mc-dim-mob--wither { width: 70px; height: 74px; }
 .mc-dim-mob--shulker { width: 64px; height: 64px; }
