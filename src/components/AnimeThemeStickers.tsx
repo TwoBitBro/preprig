@@ -134,7 +134,7 @@ export default function AnimeThemeStickers({
 
   // Minecraft: clean header pair = colorful MINECRAFT logo + Steve sitting by diamond ore.
   // Pickaxe, Heart, and Sword live purposefully on the KPI cards!
-  if (themeId === "minecraft" && placement === "header-badge") {
+  if ((themeId === "minecraft" || themeId === "minecraft-twilight" || themeId === "minecraft-daylight") && placement === "header-badge") {
     return (
       <div className="anime-theme-sticker-pair anime-theme-sticker-pair--minecraft" aria-hidden="true">
         <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">

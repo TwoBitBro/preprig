@@ -35,7 +35,7 @@ function isAnimeTheme(id: string): boolean {
 }
 
 function isGamingTheme(id: string): boolean {
-  return id === "minecraft" || id === "cyberpunk";
+  return id === "minecraft" || id === "minecraft-twilight" || id === "minecraft-daylight" || id === "cyberpunk";
 }
 
 function isComicsTheme(id: string): boolean {
@@ -155,7 +155,11 @@ export default function ThemeStudio({
                             ? "SOUL REAPER"
                             : item.id === "minecraft"
                               ? "OVERWORLD"
-                              : item.id === "cyberpunk"
+                              : item.id === "minecraft-twilight"
+                                ? "TWILIGHT"
+                                : item.id === "minecraft-daylight"
+                                  ? "DAYLIGHT"
+                                  : item.id === "cyberpunk"
                                 ? "NIGHT CITY"
                                 : item.id === "spiderverse"
                                   ? "SPIDER-VERSE"

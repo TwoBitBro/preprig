@@ -1075,7 +1075,8 @@ export default function Home() {
   const isArmyTheme = theme.startsWith("army");
   const hasBtsStickers = hasBtsThemeStickers(theme);
   const platform = Capacitor.getPlatform() === "android" ? "android" : "web";
-  const isLightLikeTheme = activeTheme.category === "light" || activeTheme.category === "neutral";
+  const isLightLikeTheme = activeTheme.category === "light" || activeTheme.category === "neutral" || theme === "minecraft-daylight";
+  const isMinecraftTheme = theme === "minecraft" || theme === "minecraft-twilight" || theme === "minecraft-daylight";
   const filteredTasks = tasks.filter((task) => taskFilter === "all" ? true : taskFilter === "open" ? !task.completed : task.completed);
 
   useEffect(() => {
@@ -1522,6 +1523,8 @@ export default function Home() {
                     "one-piece": "Set sail, Pirate",
                     bleach: "Ready your blade, Soul Reaper",
                     minecraft: "Welcome, Crafter",
+                    "minecraft-twilight": "Welcome, Crafter",
+                    "minecraft-daylight": "Good morning, Crafter",
                     cyberpunk: "Wake up, Edgerunner",
                     spiderverse: "Swing in, Hero",
                     "gotham-noir": "Welcome to the night, Detective",
@@ -1535,6 +1538,8 @@ export default function Home() {
                     spiderverse: "Even Spider-Man earned his degree — swing through your notes.",
                     "gotham-noir": "Every detective solves the toughest problem by studying the clues.",
                     minecraft: "Mine one chapter at a time. Your diamond grade won't craft itself.",
+                    "minecraft-twilight": "Night falls in the Overworld — stay focused and light the way with notes.",
+                    "minecraft-daylight": "Fresh morning spawn! Craft a calm, productive study day.",
                     cyberpunk: "Upgrade your neural deck — real edgerunners master the fundamentals.",
                     naruto: "Hard work beats talent. Your ninja way starts with today's revision.",
                     "one-piece": "Chart your study course — every great voyage starts with one page.",
@@ -1661,25 +1666,25 @@ export default function Home() {
                   <span>Tasks</span>
                   <strong>{completeCount}/{tasks.length}</strong>
                   <small>{tasks.length ? `${progress}% complete` : "Add first task"}</small>
-                  {theme === "minecraft" && <img src="/images/gaming/mc-pickaxe.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--pickaxe" />}
+                  {isMinecraftTheme && <img src="/images/gaming/mc-pickaxe.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--pickaxe" />}
                 </button>
                 <button type="button" className="dash-v2-kpi" onClick={() => setView("Focus Mode")}>
                   <span>Focus</span>
                   <strong>{Math.floor(focusTotal / 60)}h {focusTotal % 60}m</strong>
                   <small>Goal {dailyGoalMinutes}m / day</small>
-                  {theme === "minecraft" && <img src="/images/gaming/mc-heart.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--heart" />}
+                  {isMinecraftTheme && <img src="/images/gaming/mc-heart.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--heart" />}
                 </button>
                 <button type="button" className="dash-v2-kpi" onClick={() => setView("Smart Flashcards")}>
                   <span>Cards due</span>
                   <strong>{deckDueCards.length}</strong>
                   <small>{flashcards.length} total saved</small>
-                  {theme === "minecraft" && <img src="/images/gaming/mc-sword.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--sword" />}
+                  {isMinecraftTheme && <img src="/images/gaming/mc-sword.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--sword" />}
                 </button>
                 <button type="button" className="dash-v2-kpi" onClick={() => setView("Document Library")}>
                   <span>Library</span>
                   <strong>{items.length}</strong>
                   <small>Saved items</small>
-                  {theme === "minecraft" && <img src="/images/gaming/mc-bookshelf.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--bookshelf" />}
+                  {isMinecraftTheme && <img src="/images/gaming/mc-bookshelf.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--bookshelf" />}
                 </button>
               </div>
 
