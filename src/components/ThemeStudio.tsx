@@ -147,6 +147,14 @@ export default function ThemeStudio({
           className="theme-studio-mc-steve"
         />
       )}
+      {selectedId === "aot" && (
+        <img
+          src="/images/aot/aot-squad.png"
+          alt=""
+          aria-hidden="true"
+          className="theme-studio-aot-squad"
+        />
+      )}
       <div className="theme-grid">
         {visibleThemes.map((item) => (
           <button

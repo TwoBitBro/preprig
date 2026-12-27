@@ -2080,6 +2080,14 @@ export default function Home() {
           <div className="focus-summary">
             <span><Icon name="chart" size={16}/> <b>{Math.floor(focusTotal / 60)}h {focusTotal % 60}m</b> focused on this device</span>
             <span><Icon name="spark" size={16}/> A good place to start: <button onClick={() => setView("To-do List")}>{tasks.filter((task) => !task.completed)[0]?.title || "add one small task"}</button></span>
+            {theme === "aot" && (
+              <img
+                src="/images/aot/aot-levi-tea.png"
+                alt=""
+                aria-hidden="true"
+                className="aot-focus-levi"
+              />
+            )}
           </div>
         </div>}
 
@@ -2337,6 +2345,9 @@ export default function Home() {
                     )}
                     {theme === "minecraft-end" && (
                       <img src="/images/gaming/mc-ender-dragon.png" alt="" aria-hidden="true" className="mc-clear-mob mc-clear-mob--dragon" />
+                    )}
+                    {theme === "aot" && (
+                      <img src="/images/aot/aot-mikasa-sparkle.png" alt="" aria-hidden="true" className="aot-clear-mikasa" />
                     )}
                     <button className="danger-button" onClick={clearLocalData}>Clear data</button>
                   </div>

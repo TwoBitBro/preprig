@@ -6042,15 +6042,21 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   }
 }
 
-/* Attack on Titan pinned floating bottom-left Wall Titan globe */
+/* Attack on Titan pinned floating bottom-left Wall Titan globe (polished full-face framing) */
 .anime-theme-sticker--aot-wall {
   border-radius: 999px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #dcd8d0 0%, #9b9386 72%, #3b352d 100%);
-  border: 2px solid color-mix(in srgb, var(--craft-accent, #b88454) 85%, #e6ccb2);
+  width: 76px !important;
+  height: 76px !important;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(232, 226, 214, 0.96) 0%, rgba(182, 173, 158, 0.92) 58%, rgba(74, 62, 48, 0.96) 100%);
+  border: 2px solid #c6915f;
   box-shadow:
-    0 12px 26px rgba(0, 0, 0, 0.55),
-    0 0 18px rgba(184, 132, 84, 0.28);
+    inset 0 0 12px rgba(24, 16, 10, 0.58),
+    inset 0 1px 0 rgba(255, 240, 220, 0.45),
+    0 0 0 2px rgba(26, 18, 12, 0.85),
+    0 12px 26px rgba(0, 0, 0, 0.6),
+    0 0 18px rgba(198, 145, 95, 0.34);
   pointer-events: none;
   user-select: none;
 }
@@ -6058,7 +6064,102 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 52%;
   display: block;
-  transform: scale(1.12);
+  transform: scale(0.96);
+  filter: contrast(1.06) saturate(1.1);
+}
+@media (max-width: 780px) {
+  .anime-theme-sticker--aot-wall {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* Attack on Titan additional stickers (scoped strictly, spacious non-overlapping placement) */
+.aot-drive-sticker {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+.app-shell.aot .gdrive-backup-box {
+  position: relative;
+  overflow: visible;
+}
+.app-shell.aot .aot-drive-sticker {
+  display: block;
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  width: 92px;
+  height: auto;
+  max-height: 112px;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+.app-shell.aot .gdrive-backup-box .backup-controls {
+  padding-right: 110px;
+}
+
+.app-shell.aot .focus-summary {
+  position: relative;
+  align-items: center;
+}
+.aot-focus-levi {
+  display: block;
+  margin-left: auto;
+  width: 76px;
+  height: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.aot-clear-mikasa {
+  width: 54px;
+  height: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.theme-studio-aot-squad {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 74px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 640px) {
+  .app-shell.aot .aot-drive-sticker {
+    right: 10px;
+    bottom: 8px;
+    width: 68px;
+  }
+  .app-shell.aot .gdrive-backup-box .backup-controls {
+    padding-right: 80px;
+  }
+  .aot-focus-levi {
+    width: 58px;
+    margin-left: auto;
+  }
+  .aot-clear-mikasa {
+    width: 44px;
+  }
+  .theme-studio-aot-squad {
+    top: 10px;
+    right: 12px;
+    width: 54px;
+  }
 }

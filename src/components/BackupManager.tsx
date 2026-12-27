@@ -562,6 +562,12 @@ export default function BackupManager({
       />}
 
       <div className="gdrive-backup-box">
+        <img
+          src="/images/aot/aot-trio.png"
+          alt=""
+          aria-hidden="true"
+          className="aot-drive-sticker"
+        />
         <div className="gdrive-backup-head">
           <div>
             <b>Google Drive Backup</b>
