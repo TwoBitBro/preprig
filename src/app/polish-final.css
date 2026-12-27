@@ -2237,10 +2237,21 @@
 /* AOT Dashboard greeting badge */
 .aot-header-badge {
   position: relative;
-  width: 68px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
   height: 68px;
   margin-left: 12px;
   flex-shrink: 0;
+}
+.aot-header-wings {
+  width: 50px;
+  height: 66px;
+  object-fit: contain;
+  display: block;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.16)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
 .app-shell.aot .aot-header-badge .aot-sticker--theme-eren {
   position: relative !important;
@@ -2272,8 +2283,17 @@
     width: auto !important;
     height: 74px !important;
   }
-  .aot-header-badge,
-  .app-shell.aot .aot-header-badge .aot-sticker--theme-eren { width: 48px !important; height: 48px !important; margin-left: 4px; }
+  .aot-header-badge {
+    width: auto !important;
+    height: 48px !important;
+    gap: 6px;
+    margin-left: 4px;
+  }
+  .aot-header-wings {
+    width: 36px;
+    height: 48px;
+  }
+  .app-shell.aot .aot-header-badge .aot-sticker--theme-eren { width: 48px !important; height: 48px !important; margin-left: 0; }
 }
 
 /* ==========================================================================

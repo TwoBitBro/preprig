@@ -1558,6 +1558,13 @@ export default function Home() {
               )}
               {theme === "aot" && (
                 <div className="aot-header-badge" aria-hidden="true">
+                  <img
+                    className="aot-header-wings"
+                    src="/images/aot/aot-wings.png"
+                    alt=""
+                    width={369}
+                    height={491}
+                  />
                   <AotThemeStickers themeId={theme} placement="theme-eren"/>
                 </div>
               )}
