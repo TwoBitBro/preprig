@@ -121,22 +121,12 @@ export default function ThemeStudio({
         />
       )}
       {(selectedId === "minecraft" || selectedId === "minecraft-nether" || selectedId === "minecraft-end") && (
-        <div className="theme-studio-mc-corner" aria-hidden="true">
-          {selectedId === "minecraft-nether" && (
-            <>
-              <img src="/images/gaming/mc-ghast.png" alt="" className="theme-studio-mc-extra theme-studio-mc-extra--ghast" />
-              <img src="/images/gaming/mc-nether-portal.png" alt="" className="theme-studio-mc-extra theme-studio-mc-extra--portal" />
-            </>
-          )}
-          {selectedId === "minecraft-end" && (
-            <img src="/images/gaming/mc-end-portal.png" alt="" className="theme-studio-mc-extra theme-studio-mc-extra--end-portal" />
-          )}
-          <img
-            src="/images/gaming/mc-steve-sit.png"
-            alt=""
-            className="theme-studio-mc-steve"
-          />
-        </div>
+        <img
+          src="/images/gaming/mc-steve-sit.png"
+          alt=""
+          aria-hidden="true"
+          className="theme-studio-mc-steve"
+        />
       )}
       <div className="theme-grid">
         {visibleThemes.map((item) => (

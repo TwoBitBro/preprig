@@ -1566,6 +1566,12 @@ export default function Home() {
               )}
             </div>
             <div className="heading-actions">
+              {theme === "minecraft-nether" && (
+                <img src="/images/gaming/mc-blaze.png" alt="" aria-hidden="true" className="mc-action-mob mc-action-mob--blaze" />
+              )}
+              {theme === "minecraft-end" && (
+                <img src="/images/gaming/mc-ender-dragon.png" alt="" aria-hidden="true" className="mc-action-mob mc-action-mob--dragon" />
+              )}
               <button type="button" className="subtle-button" onClick={() => setView("Focus Mode")}><Icon name="timer" size={15}/> Start focus</button>
               <button type="button" className="primary-btn" onClick={() => setView("Study Planner")}><Icon name="plus" size={16}/> Plan day</button>
               {theme === "spiderverse" && (
@@ -2361,7 +2367,10 @@ export default function Home() {
             <section className="surface settings-card" style={{ marginTop: 14 }}>
               <SmartNotificationSettings onStatus={setStatus} />
             </section>
-            <div style={{ marginTop: 14 }}>
+            <div style={{ marginTop: 14, position: "relative" }}>
+              {theme === "minecraft-nether" && (
+                <img src="/images/gaming/mc-ghast.png" alt="" aria-hidden="true" className="mc-settings-ghast" />
+              )}
               <AppLanguageCard
                 onChange={(next: AppLanguage) => {
                   const aiName = getLanguageAiName(next);

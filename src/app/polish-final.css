@@ -5041,37 +5041,42 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 .mc-dim-mob--ghast { width: 64px; height: 72px; }
 .mc-dim-mob--wither { width: 70px; height: 74px; }
 .mc-dim-mob--shulker { width: 64px; height: 64px; }
-.theme-studio-mc-corner {
+.theme-studio-mc-steve {
   position: absolute;
   top: 6px;
   right: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  pointer-events: none;
-  z-index: 3;
-}
-.theme-studio-mc-steve {
   width: 66px;
   height: auto;
+  pointer-events: none;
+  z-index: 3;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
-.theme-studio-mc-extra {
+.mc-action-mob {
   object-fit: contain;
+  pointer-events: none;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  margin-right: 6px;
 }
-.theme-studio-mc-extra--portal { width: 44px; height: 58px; }
-.theme-studio-mc-extra--end-portal { width: 72px; height: 48px; }
-.theme-studio-mc-extra--ghast { width: 48px; height: 54px; }
+.mc-action-mob--blaze { width: 42px; height: 48px; }
+.mc-action-mob--dragon { width: 58px; height: 52px; }
+.mc-settings-ghast {
+  position: absolute;
+  top: -22px;
+  right: 16px;
+  width: 48px;
+  height: 54px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.48));
+}
 @media (max-width: 600px) {
-  .mc-dim-mob--ghast { width: 46px; height: 52px; }
   .mc-dim-mob--wither { width: 52px; height: 56px; }
   .mc-dim-mob--shulker { width: 46px; height: 46px; }
-  .theme-studio-mc-corner { right: 10px; gap: 6px; }
-  .theme-studio-mc-steve { width: 48px; }
-  .theme-studio-mc-extra--portal { width: 32px; height: 42px; }
-  .theme-studio-mc-extra--end-portal { width: 52px; height: 34px; }
-  .theme-studio-mc-extra--ghast { width: 34px; height: 38px; }
+  .theme-studio-mc-steve { width: 48px; right: 10px; }
+  .mc-action-mob--blaze { width: 32px; height: 36px; }
+  .mc-action-mob--dragon { width: 44px; height: 40px; }
+  .mc-settings-ghast { width: 36px; height: 40px; top: -16px; right: 10px; }
 }
 
 /* 2. Cyberpunk · Night City */

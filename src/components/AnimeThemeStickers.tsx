@@ -148,8 +148,8 @@ export default function AnimeThemeStickers({
         <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">
           <Image className="anime-theme-sticker-img" src="/images/gaming/mc-logo.png" alt="" width={560} height={140} unoptimized loading="eager" />
         </div>
-        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-blaze">
-          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-blaze.png" alt="" width={300} height={360} unoptimized loading="eager" />
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-portal">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-nether-portal.png" alt="" width={260} height={380} unoptimized loading="eager" />
         </div>
       </div>
     );
@@ -160,8 +160,8 @@ export default function AnimeThemeStickers({
         <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">
           <Image className="anime-theme-sticker-img" src="/images/gaming/mc-logo.png" alt="" width={560} height={140} unoptimized loading="eager" />
         </div>
-        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-dragon">
-          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-ender-dragon.png" alt="" width={440} height={420} unoptimized loading="eager" />
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-end-portal">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-end-portal.png" alt="" width={420} height={260} unoptimized loading="eager" />
         </div>
       </div>
     );
