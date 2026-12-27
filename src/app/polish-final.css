@@ -4923,38 +4923,38 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 .app-shell.minecraft .nav-link.active { background: linear-gradient(100deg, rgba(94, 201, 79, 0.24), rgba(78, 225, 232, 0.08)) !important; box-shadow: inset 3px 0 #5ec94f !important; }
 .app-shell.minecraft .sujo-robot { background: linear-gradient(135deg, #5ec94f, #4ee1e8) !important; }
 
-/* 1b. Minecraft · Twilight (cozy lantern-lit spruce night mode — calm & distinct!) */
+/* 1b. Minecraft · Twilight (Obsidian night + XP Emerald + Enchanted Diamond!) */
 .app-shell.minecraft-twilight {
-  --bg: #0f1517;
-  --panel: #172024;
-  --panel-2: #1e292e;
-  --surface: #1b252a;
-  --surface-hover: #243238;
-  --line: #2c3d42;
-  --line-soft: #223136;
-  --text: #eef3ef;
-  --muted: #b6c7c2;
-  --quiet: #839792;
-  --purple: #ebb356;
-  --purple-hi: #f5c976;
-  --blue: #58c7d4;
-  --teal: #52b87c;
-  --amber: #ebb356;
-  --craft-accent: #ebb356;
-  --craft-accent-ink: #14110b;
-  --craft-accent-soft: rgba(235, 179, 86, 0.14);
-  --craft-hairline: rgba(235, 179, 86, 0.24);
-  --craft-surface-subtle: #141c20;
-  background: radial-gradient(ellipse at 14% 10%, rgba(235, 179, 86, 0.12), transparent 42%), radial-gradient(ellipse at 86% 12%, rgba(82, 184, 124, 0.11), transparent 38%), radial-gradient(ellipse at 50% 96%, rgba(88, 199, 212, 0.08), transparent 42%), #0f1517 !important;
+  --bg: #10111c;
+  --panel: #181a29;
+  --panel-2: #1f2236;
+  --surface: #1b1e30;
+  --surface-hover: #252940;
+  --line: #2f3854;
+  --line-soft: #252b42;
+  --text: #f2f7f5;
+  --muted: #bcc7d6;
+  --quiet: #8996ad;
+  --purple: #55d651;
+  --purple-hi: #73ea6e;
+  --blue: #4ee1e8;
+  --teal: #4ee1e8;
+  --amber: #f5b041;
+  --craft-accent: #55d651;
+  --craft-accent-ink: #09140a;
+  --craft-accent-soft: rgba(85, 214, 81, 0.16);
+  --craft-hairline: rgba(78, 225, 232, 0.28);
+  --craft-surface-subtle: #141624;
+  background: radial-gradient(ellipse at 12% 8%, rgba(85, 214, 81, 0.14), transparent 40%), radial-gradient(ellipse at 86% 12%, rgba(78, 225, 232, 0.12), transparent 38%), radial-gradient(ellipse at 52% 96%, rgba(168, 85, 247, 0.1), transparent 44%), #10111c !important;
 }
-.app-shell.minecraft-twilight .sidebar { background: linear-gradient(180deg, #131b1f, #0c1214) !important; border-right-color: rgba(235, 179, 86, 0.24) !important; }
-.app-shell.minecraft-twilight .studio-topbar { background: rgba(15, 21, 23, 0.94) !important; border-bottom-color: rgba(235, 179, 86, 0.2) !important; }
-.app-shell.minecraft-twilight .brand-mark { background: linear-gradient(145deg, #ebb356, #52b87c) !important; color: #14110b !important; }
-.app-shell.minecraft-twilight .primary-btn { background: linear-gradient(135deg, #ebb356, #cf9438) !important; border-color: #f5c976 !important; color: #14110b !important; }
-.app-shell.minecraft-twilight .surface, .app-shell.minecraft-twilight .theme-card { border-color: rgba(44, 61, 66, 0.95) !important; background-color: #172024 !important; }
-.app-shell.minecraft-twilight .theme-card.active { border-color: #ebb356 !important; box-shadow: 0 0 0 2px rgba(235, 179, 86, 0.4) !important; }
-.app-shell.minecraft-twilight .nav-link.active { background: linear-gradient(100deg, rgba(235, 179, 86, 0.2), rgba(82, 184, 124, 0.09)) !important; box-shadow: inset 3px 0 #ebb356 !important; }
-.app-shell.minecraft-twilight .sujo-robot { background: linear-gradient(135deg, #ebb356, #52b87c) !important; color: #14110b !important; }
+.app-shell.minecraft-twilight .sidebar { background: linear-gradient(180deg, #131522, #0c0d17) !important; border-right-color: rgba(78, 225, 232, 0.28) !important; }
+.app-shell.minecraft-twilight .studio-topbar { background: rgba(16, 17, 28, 0.94) !important; border-bottom-color: rgba(78, 225, 232, 0.24) !important; }
+.app-shell.minecraft-twilight .brand-mark { background: linear-gradient(145deg, #55d651, #4ee1e8) !important; color: #09140a !important; }
+.app-shell.minecraft-twilight .primary-btn { background: linear-gradient(135deg, #55d651, #36b032) !important; border-color: #73ea6e !important; color: #09140a !important; }
+.app-shell.minecraft-twilight .surface, .app-shell.minecraft-twilight .theme-card { border-color: rgba(78, 225, 232, 0.24) !important; background-color: #181a29 !important; }
+.app-shell.minecraft-twilight .theme-card.active { border-color: #55d651 !important; box-shadow: 0 0 0 2px rgba(85, 214, 81, 0.45) !important; }
+.app-shell.minecraft-twilight .nav-link.active { background: linear-gradient(100deg, rgba(85, 214, 81, 0.22), rgba(78, 225, 232, 0.1)) !important; box-shadow: inset 3px 0 #55d651 !important; }
+.app-shell.minecraft-twilight .sujo-robot { background: linear-gradient(135deg, #55d651, #4ee1e8) !important; color: #09140a !important; }
 .app-shell.minecraft-twilight .dash-v2-kpi { position: relative !important; overflow: visible !important; }
 
 /* 1c. Minecraft · Daylight (eye-friendly warm sandstone & oak — zero harsh white glare!) */
