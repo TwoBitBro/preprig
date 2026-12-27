@@ -300,20 +300,42 @@ export default function Home() {
   const [onboardTask, setOnboardTask] = useState("");
   const lastScrollTopRef = useRef(0);
   const toolstripRef = useRef<HTMLElement>(null);
+  const [stripScroll, setStripScroll] = useState({ canLeft: false, canRight: true, progress: 0 });
 
-  useEffect(() => {
+  const syncStripScroll = useCallback(() => {
     const el = toolstripRef.current;
     if (!el) return;
+    const max = Math.max(0, el.scrollWidth - el.clientWidth);
+    setStripScroll({
+      canLeft: el.scrollLeft > 4,
+      canRight: max - el.scrollLeft > 4,
+      progress: max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0,
+    });
+  }, []);
+
+  useEffect(() => {
     const onWheel = (event: WheelEvent) => {
-      if (el.scrollWidth <= el.clientWidth) return;
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      const target = event.target as Element | null;
+      const wrap = target?.closest?.(".studio-toolstrip-wrap");
+      if (!wrap) return;
+      const el = wrap.querySelector<HTMLElement>(".studio-toolstrip");
+      if (!el || el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(event.deltaY) >= Math.abs(event.deltaX) && event.deltaY !== 0) {
         event.preventDefault();
-        el.scrollLeft += event.deltaY;
+        event.stopPropagation();
+        el.scrollLeft += event.deltaY * 1.15;
+        syncStripScroll();
       }
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    window.addEventListener("resize", syncStripScroll);
+    const id = window.setTimeout(syncStripScroll, 120);
+    return () => {
+      window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("resize", syncStripScroll);
+      window.clearTimeout(id);
+    };
+  }, [syncStripScroll]);
 
   useEffect(() => {
     const syncOnline = () => setIsOffline(!navigator.onLine);
@@ -1388,26 +1410,55 @@ export default function Home() {
           </div>
         </div>
       )}
-      <nav ref={toolstripRef} className="studio-toolstrip" aria-label="All tools">
-        {nav.map((item) => (
-          <button
-            key={item.title}
-            type="button"
-            className={`studio-tool-pill${view === item.title ? " active" : ""}`}
-            aria-current={view === item.title ? "page" : undefined}
-            onClick={() => {
-              setView(item.title);
-              const nf = featureFor[item.title];
-              if (nf) setAiFeature(nf);
-              if (item.title === "Exam Mode" || item.title === "Revision Centre") setAiFeature("questions");
-              setNavDropdown(null);
-            }}
-          >
-            <Icon name={item.icon} size={14}/>
-            <span>{item.title.replace("AI ", "").replace(" and Settings", "").replace("Performance ", "")}</span>
-          </button>
-        ))}
-      </nav>
+      <div className="studio-toolstrip-wrap">
+        <button
+          type="button"
+          className={`studio-toolstrip-arrow is-left${stripScroll.canLeft ? " is-visible" : ""}`}
+          aria-label="Scroll tools left"
+          onClick={() => toolstripRef.current?.scrollBy({ left: -280, behavior: "smooth" })}
+        >
+          ‹
+        </button>
+        <nav
+          ref={toolstripRef}
+          className="studio-toolstrip"
+          aria-label="All tools"
+          onScroll={syncStripScroll}
+        >
+          {nav.map((item) => (
+            <button
+              key={item.title}
+              type="button"
+              className={`studio-tool-pill${view === item.title ? " active" : ""}`}
+              aria-current={view === item.title ? "page" : undefined}
+              onClick={() => {
+                setView(item.title);
+                const nf = featureFor[item.title];
+                if (nf) setAiFeature(nf);
+                if (item.title === "Exam Mode" || item.title === "Revision Centre") setAiFeature("questions");
+                setNavDropdown(null);
+              }}
+            >
+              <Icon name={item.icon} size={14}/>
+              <span>{item.title.replace("AI ", "").replace(" and Settings", "").replace("Performance ", "")}</span>
+            </button>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className={`studio-toolstrip-arrow is-right${stripScroll.canRight ? " is-visible" : ""}`}
+          aria-label="Scroll tools right"
+          onClick={() => toolstripRef.current?.scrollBy({ left: 280, behavior: "smooth" })}
+        >
+          ›
+        </button>
+        <div className="studio-toolstrip-progress" aria-hidden="true">
+          <span
+            className="studio-toolstrip-thumb"
+            style={{ transform: `translate3d(${stripScroll.progress * 300}%, 0, 0)` }}
+          />
+        </div>
+      </div>
       <div
         className="page-scroll"
         onScroll={(e) => {

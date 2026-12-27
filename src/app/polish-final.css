@@ -3806,6 +3806,78 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   margin-top: 4px;
 }
 
+.studio-toolstrip-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+.studio-toolstrip-wrap > .studio-toolstrip {
+  flex: 1 1 auto;
+  min-width: 0;
+  overscroll-behavior-x: contain;
+}
+.studio-toolstrip-arrow {
+  display: none;
+}
+@media (min-width: 901px) {
+  .studio-toolstrip-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--craft-hairline);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transform: translateY(-50%) scale(0.92);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .studio-toolstrip-arrow.is-left { left: 8px; }
+  .studio-toolstrip-arrow.is-right { right: 8px; }
+  .studio-toolstrip-arrow.is-visible {
+    opacity: 0.94;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+  }
+  .studio-toolstrip-arrow:hover {
+    background: var(--craft-accent);
+    color: var(--craft-accent-ink, #fff);
+    border-color: transparent;
+  }
+}
+.studio-toolstrip-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--craft-hairline) 80%, transparent);
+  overflow: hidden;
+  pointer-events: none;
+}
+.studio-toolstrip-thumb {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--craft-accent);
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
 /* 5-item balanced mobile bottom nav: Tasks | Focus Mode | Dashboard (center home anchor) | Notes | More */
 .mobile-bottom-nav--five {
   display: none;
