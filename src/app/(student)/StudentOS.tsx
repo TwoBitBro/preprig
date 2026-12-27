@@ -299,6 +299,21 @@ export default function Home() {
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
   const [onboardTask, setOnboardTask] = useState("");
   const lastScrollTopRef = useRef(0);
+  const toolstripRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = toolstripRef.current;
+    if (!el) return;
+    const onWheel = (event: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        event.preventDefault();
+        el.scrollLeft += event.deltaY;
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
 
   useEffect(() => {
     const syncOnline = () => setIsOffline(!navigator.onLine);
@@ -1373,7 +1388,7 @@ export default function Home() {
           </div>
         </div>
       )}
-      <nav className="studio-toolstrip" aria-label="All tools">
+      <nav ref={toolstripRef} className="studio-toolstrip" aria-label="All tools">
         {nav.map((item) => (
           <button
             key={item.title}

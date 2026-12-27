@@ -3808,11 +3808,16 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 
 /* 5-item balanced mobile bottom nav: Tasks | Focus Mode | Dashboard (center home anchor) | Notes | More */
 .mobile-bottom-nav--five {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  align-items: center !important;
-  gap: 4px !important;
-  padding: 6px 8px max(8px, env(safe-area-inset-bottom, 8px)) !important;
+  display: none;
+}
+@media (max-width: 900px) {
+  .mobile-bottom-nav--five {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 6px 8px max(8px, env(safe-area-inset-bottom, 8px)) !important;
+  }
 }
 .mobile-bottom-nav--five > button {
   position: relative !important;
