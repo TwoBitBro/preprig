@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "re
 import AIAnswer from "@/components/AIAnswer";
 import VisualStudyOutput from "@/components/VisualStudyOutput";
 import LazyStudyDiagram from "@/components/LazyStudyDiagram";
+import { InlineInteractiveLab, detectInteractiveLab } from "@/components/InteractiveLabs";
 import SujoLiveModal from "@/components/SujoLiveModal";
 import type { SujoLiveTurn } from "@/lib/sujo-live-client";
 import { readAPIResponse } from "@/lib/api-client";
@@ -956,6 +957,13 @@ export default function SujoAssistant({
                     {msg.role === "assistant" ? (
                       <>
                         <VisualStudyOutput content={msg.content} visualMode={msg.visualMode} disableImageRef />
+                        {(() => {
+                          const prevUser = activeConversation?.messages[activeConversation.messages.indexOf(msg) - 1]?.content || "";
+                          const askedForInteractive = /\b(interactive|simul(?:ate|ation|ator)|slider|lab|demo|play\s+with|try\s+it\s+live|try\s+changing)\b/i.test(prevUser);
+                          if (!askedForInteractive) return null;
+                          const lab = detectInteractiveLab(`${prevUser}\n${msg.content.slice(0, 220)}`);
+                          return lab ? <InlineInteractiveLab labId={lab} /> : null;
+                        })()}
                         <LazyStudyDiagram content={msg.content} enabled={msg.visualMode === "diagram"} />
                         <AIAnswer content={msg.content} />
                       </>

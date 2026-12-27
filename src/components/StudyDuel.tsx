@@ -168,10 +168,78 @@ export default function StudyDuel({
     [duels, activeCode],
   );
 
+const MAX_LOCAL_CHAT = 300;
+function chatStorageKey(code: string) {
+  return `student-os-duel-chat-${code.trim().toUpperCase()}`;
+}
+function loadLocalChat(code: string): LiveChatMessage[] {
+  if (!code || typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(chatStorageKey(code));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as LiveChatMessage[]) : [];
+  } catch {
+    return [];
+  }
+}
+function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
+  if (!code || typeof window === "undefined") return;
+  try {
+    localStorage.setItem(chatStorageKey(code), JSON.stringify(msgs.slice(-MAX_LOCAL_CHAT)));
+  } catch {
+    // Ignore quota errors.
+  }
+}
+
   // Subscribe to Supabase Realtime broadcast channel for the active 6-char room.
+  // Messages save locally on each phone; Supabase only holds undelivered ones in `study_duel_relay`
+  // until the receiver saves them locally and deletes the server copy.
   useEffect(() => {
-    if (!authUser || !activeCode || !isSupabaseConfigured()) return;
+    if (!activeCode) {
+      setMessages([]);
+      return;
+    }
+    setMessages(loadLocalChat(activeCode));
+    if (!authUser || !isSupabaseConfigured()) return;
     const supabase = createSupabaseBrowserClient();
+
+    // Flush any undelivered relay messages addressed to this user: save locally first, then delete from server.
+    void (async () => {
+      try {
+        const { data: pending, error: pendErr } = await supabase
+          .from("study_duel_relay")
+          .select("id, sender_id, sender_name, text, sent_at")
+          .eq("room_code", activeCode)
+          .eq("receiver_id", authUser.id)
+          .order("sent_at", { ascending: true });
+        if (pendErr || !pending || pending.length === 0) return;
+
+        const incoming: LiveChatMessage[] = pending.map((row) => ({
+          id: String(row.id),
+          senderId: String(row.sender_id),
+          senderName: String(row.sender_name),
+          text: String(row.text),
+          sentAt: String(row.sent_at),
+        }));
+
+        setMessages((curr) => {
+          const seen = new Set(curr.map((m) => m.id));
+          const merged = [...curr, ...incoming.filter((m) => !seen.has(m.id))].sort((a, b) =>
+            a.sentAt.localeCompare(b.sentAt),
+          );
+          saveLocalChat(activeCode, merged);
+          return merged;
+        });
+
+        // Delivered & saved locally — immediately delete from server relay!
+        const deliveredIds = pending.map((row) => String(row.id));
+        await supabase.from("study_duel_relay").delete().in("id", deliveredIds).eq("receiver_id", authUser.id);
+      } catch {
+        // Ignore transient offline errors; messages remain queued until next reconnect.
+      }
+    })();
+
     const channel = supabase.channel(`study-duel-${activeCode}`, {
       config: { broadcast: { self: false } },
     });
@@ -182,7 +250,14 @@ export default function StudyDuel({
       .on("broadcast", { event: "chat" }, ({ payload }) => {
         const msg = payload as LiveChatMessage;
         if (!msg?.id || !msg?.text) return;
-        setMessages((curr) => (curr.some((m) => m.id === msg.id) ? curr : [...curr, msg]));
+        setMessages((curr) => {
+          if (curr.some((m) => m.id === msg.id)) return curr;
+          const next = [...curr, msg];
+          saveLocalChat(activeCode, next);
+          return next;
+        });
+        // ACK & immediately delete the relay copy from server since we saved it locally!
+        void supabase.from("study_duel_relay").delete().eq("id", msg.id).eq("receiver_id", authUser.id);
       })
       .on("broadcast", { event: "question" }, ({ payload }) => {
         const q = payload as PairedQuestion;
@@ -365,9 +440,33 @@ export default function StudyDuel({
       text: text.slice(0, 400),
       sentAt: new Date().toISOString(),
     };
-    setMessages((curr) => [...curr, msg]);
+    setMessages((curr) => {
+      const next = [...curr, msg];
+      saveLocalChat(activeDuel.code, next);
+      return next;
+    });
     setDraft("");
     await broadcast("chat", msg);
+
+    // Also queue temporarily in `study_duel_relay` so if the partner is offline right now,
+    // it delivers when they open the room — and deletes itself right after they save it locally.
+    const receiverId = activeDuel.host_id === authUser.id ? activeDuel.guest_id : activeDuel.host_id;
+    if (receiverId && isSupabaseConfigured()) {
+      try {
+        const supabase = createSupabaseBrowserClient();
+        await supabase.from("study_duel_relay").insert({
+          id: msg.id,
+          room_code: activeDuel.code,
+          sender_id: authUser.id,
+          sender_name: msg.senderName,
+          receiver_id: receiverId,
+          text: msg.text,
+          sent_at: msg.sentAt,
+        });
+      } catch {
+        // Ignore relay insert error if live broadcast already succeeded or offline.
+      }
+    }
   }
 
   async function sendPairedQuestion(q: Omit<PairedQuestion, "id" | "senderId" | "senderName" | "sentAt">) {

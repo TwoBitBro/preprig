@@ -5271,6 +5271,409 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
     width: 38px;
   }
 }
+
+/* ============================================================
+   INTERACTIVE LABS (60fps offline physics & math simulations)
+   Strict 2-edge alignment, persistent slider labels, zero lag.
+   ============================================================ */
+.ilab-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.ilab-tabs::-webkit-scrollbar {
+  display: none;
+}
+.ilab-tabs > button {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.ilab-tabs > button span {
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.ilab-tabs > button small {
+  font-size: 11px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ilab-tabs > button.active {
+  background: var(--craft-accent-soft, color-mix(in srgb, var(--craft-accent) 16%, transparent));
+  border-color: var(--craft-accent);
+  color: var(--text);
+}
+.ilab-card {
+  margin-top: 12px;
+  padding: 16px !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--craft-hairline) !important;
+}
+.ilab-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.ilab-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--craft-accent);
+  margin-bottom: 3px;
+}
+.ilab-head h2,
+.ilab-head h3 {
+  margin: 0;
+  line-height: 1.22;
+}
+.ilab-head p,
+.ilab-head small {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  opacity: 0.76;
+}
+.ilab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ilab-canvas-wrap {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft, var(--craft-hairline));
+  background: color-mix(in srgb, var(--bg) 78%, var(--panel));
+  padding: 8px;
+  overflow: hidden;
+}
+.ilab-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ilab-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+.ilab-readouts > div {
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2, var(--panel));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ilab-readouts span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+.ilab-readouts b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ilab-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.ilab-controls--1 {
+  grid-template-columns: 1fr;
+}
+.ilab-controls--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 680px) {
+  .ilab-controls,
+  .ilab-controls--3 {
+    grid-template-columns: 1fr;
+  }
+}
+.ilab-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.ilab-controls label span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ilab-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--craft-accent);
+  cursor: pointer;
+}
+.ilab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ilab-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ilab-pills > button {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+.ilab-pills > button.active {
+  background: var(--craft-accent);
+  border-color: transparent;
+  color: var(--craft-accent-ink, #fff);
+  font-weight: 600;
+}
+.ilab-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============================================================
+   AI FEATURES FINAL POLISH (All AI Tools — Tutor, Summarizer,
+   Doubt Solver, Ask My Notes, Question Generator, Exam Mode,
+   Revision Centre). Leaves Sujo & Dashboard untouched.
+   Follows strict 2-edge alignment + persistent labels.
+   ============================================================ */
+.ai-layout {
+  align-items: start !important;
+  gap: 16px !important;
+}
+.ai-panel .ai-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ai-panel .ai-prompt-label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin: 2px 0 -4px !important;
+}
+.ai-panel .sujo-visual-modes {
+  margin-bottom: 0 !important;
+}
+.ai-panel .upload-zone {
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  align-items: center !important;
+  gap: 12px !important;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.ai-panel .upload-zone:hover {
+  border-color: var(--craft-accent) !important;
+  background: var(--craft-accent-soft, color-mix(in srgb, var(--craft-accent) 10%, transparent)) !important;
+}
+.ai-panel .attached-file {
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  align-items: center !important;
+}
+.ai-panel .ai-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px 14px !important;
+  padding-top: 4px !important;
+  border-top: 1px solid var(--craft-hairline);
+}
+.ai-panel .ai-actions > span {
+  font-size: 12px !important;
+  opacity: 0.76;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 600px) {
+  .ai-panel .ai-actions > .primary-btn {
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+}
+.ai-main-col .answer-panel {
+  border-radius: 18px !important;
+  border: 1px solid var(--craft-hairline) !important;
+  padding: 18px !important;
+}
+.ai-main-col .answer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ai-main-col .answer-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--craft-hairline) !important;
+  font-size: 12px !important;
+}
+.ai-main-col .tts-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.ai-side {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+.ai-side .ai-mode-list button {
+  border-radius: 12px !important;
+  min-height: 42px !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.ai-side .ai-mode-list button:hover {
+  transform: translateX(2px);
+}
+
+/* ============================================================
+   FIX: AI Visual Pills Wrap, Task/Vocab Form Overflow & Language Card
+   ============================================================ */
+
+/* 1. Show ALL 6 AI visual pills cleanly (never clip "Mind map"!) */
+.ai-panel .sujo-visual-modes {
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  gap: 6px !important;
+}
+.ai-panel .sujo-visual-modes > button {
+  padding: 6px 11px !important;
+  font-size: 12px !important;
+}
+
+/* 2. Prevent ANY form/grid/select overflow in To-do List & Vocabulary Builder */
+.page-content.tool-page .surface {
+  overflow: hidden;
+  max-width: 100%;
+}
+.page-content.tool-page form,
+.page-content.tool-page .task-form,
+.page-content.tool-page .vocab-form,
+.page-content.tool-page .field-row,
+.page-content.tool-page .form-row,
+.page-content.tool-page .two-col {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.page-content.tool-page .task-form .two-col,
+.page-content.tool-page .field-row,
+.page-content.tool-page .form-row,
+.page-content.tool-page .vocab-form .row,
+.page-content.tool-page .vocab-form > div[style*="grid"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.page-content.tool-page .task-form label,
+.page-content.tool-page .vocab-form label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+.page-content.tool-page .task-form input,
+.page-content.tool-page .task-form select,
+.page-content.tool-page .vocab-form input,
+.page-content.tool-page .vocab-form select {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.page-content.tool-page .task-form button[type="submit"],
+.page-content.tool-page .vocab-form button[type="submit"] {
+  width: 100% !important;
+  min-height: 44px !important;
+  margin-top: 4px !important;
+}
+
+/* 3. Clean App Language selector card in Settings */
+.app-lang-card .app-lang-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  opacity: 0.78;
+  line-height: 1.4;
+}
+.app-lang-card .app-lang-current {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--craft-accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--craft-accent-soft, color-mix(in srgb, var(--craft-accent) 14%, transparent));
+}
+.app-lang-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+.app-lang-pills > button {
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2, var(--panel));
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.app-lang-pills > button b {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.app-lang-pills > button small {
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+.app-lang-pills > button.active {
+  border-color: var(--craft-accent);
+  background: var(--craft-accent-soft, color-mix(in srgb, var(--craft-accent) 16%, transparent));
+  box-shadow: 0 0 0 1px var(--craft-accent);
+}
 @media (max-width: 720px) {
   .anime-theme-sticker-pair--minecraft {
     flex-wrap: wrap !important;

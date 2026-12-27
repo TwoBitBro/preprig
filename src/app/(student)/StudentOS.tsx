@@ -38,12 +38,15 @@ import { attachNativeAuthCallbackListener } from "@/lib/supabase/native-callback
 import StudyDuel from "@/components/StudyDuel";
 import VisualStudyOutput from "@/components/VisualStudyOutput";
 import LazyStudyDiagram from "@/components/LazyStudyDiagram";
+import InteractiveLabsHub, { InlineInteractiveLab, detectInteractiveLab } from "@/components/InteractiveLabs";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
 import TermsOfService from "@/components/TermsOfService";
 import StudentWellness from "@/components/StudentWellness";
 import StudentResourcesCentre from "@/components/StudentResourcesCentre";
 import CareerExplorer from "@/components/CareerExplorer";
 import SmartNotificationSettings from "@/components/SmartNotificationSettings";
+import AppLanguageCard from "@/components/AppLanguageCard";
+import { getLanguageAiName, getSavedAppLanguage, type AppLanguage } from "@/lib/app-language";
 import { clearOfflineProfile, loadOfflineProfile, saveOfflineProfile } from "@/lib/offline-profile";
 import SignOutAllDevicesButton from "@/components/SignOutAllDevicesButton";
 import AmbientMotionBg from "@/components/AmbientMotionBg";
@@ -116,6 +119,7 @@ const nav: { title: View; icon: string; group: string }[] = [
   { title: "Document Library", icon: "folder", group: "COMMUNITY & RESOURCES" },
   { title: "Student Resources Centre", icon: "book", group: "COMMUNITY & RESOURCES" },
   { title: "Career Explorer", icon: "award", group: "COMMUNITY & RESOURCES" },
+  { title: "Interactive Labs", icon: "brain", group: "STUDY TOOLS" },
   { title: "Notifications", icon: "bell", group: "COMMUNITY & RESOURCES" },
   { title: "Profile and Settings", icon: "settings", group: "PROFILE & SETTINGS" },
 ];
@@ -144,6 +148,7 @@ const pageDescriptions: Record<View, string> = {
   "Student Wellness": "Optional private routines, hydration, sleep, mood check-ins, and study-balance guidance.",
   "Student Resources Centre": "Curated verified learning portals, textbooks, Olympiads, and admissions links.",
   "Career Explorer": "Explore careers, academic streams, skills, and side-by-side education pathways.",
+  "Interactive Labs": "Interactive offline physics & math simulations with live sliders.",
   Notifications: "Review Student OS alerts and configure Sujo Smart Notifications.",
   "Privacy Policy": "Read how Student OS handles local-first storage, AI processing, device backups, and Android permissions.",
   "Terms and Conditions": "Read the terms for using Student OS, AI study tools, Google Drive backup, and Study Duel rooms.",
@@ -961,13 +966,17 @@ export default function Home() {
       }
     }
     let finalPrompt = aiPrompt;
+    const effectiveLang = getLanguageAiName(getSavedAppLanguage());
     if (view === "AI Question Generator") {
-      finalPrompt = `[Format: ${qCount} questions, Type: ${qType}, Difficulty: ${qDifficulty}, Language: ${aiLanguage}]\n${aiPrompt}`;
+      finalPrompt = `[Format: ${qCount} questions, Type: ${qType}, Difficulty: ${qDifficulty}, Language: ${effectiveLang}]\n${aiPrompt}`;
     } else if (view === "AI Summarizer") {
-      finalPrompt = `[Structure: ${summaryFormat}, Output language: ${aiLanguage}]\n${aiPrompt}`;
+      finalPrompt = `[Structure: ${summaryFormat}, Output language: ${effectiveLang}]\n${aiPrompt}`;
     } else if (view === "Ask My Notes" && selectedNoteIds.length) {
       const ctx = items.filter((item) => selectedNoteIds.includes(item.id)).map((item) => `--- ${item.title} ---\n${item.content.slice(0, 1800)}`).join("\n\n");
       finalPrompt = `Answer strictly using these selected notes (say clearly if the answer is not in them):\n${ctx}\n\nQuestion: ${aiPrompt}`;
+    }
+    if (effectiveLang !== "English" && view !== "AI Question Generator" && view !== "AI Summarizer") {
+      finalPrompt = `[Reply language: ${effectiveLang}]\n${finalPrompt}`;
     }
     if (aiVisualMode === "auto") {
       finalPrompt += "\n\nGive a crisp, fast answer first:\n- Start with `# <Topic Title>` and a clear direct explanation.\n- Use 3–5 concise `## <Key Idea>` headings with short `- bullet` points (so Mind Map / Diagram visuals render cleanly on the client).\n- Only add a 2-column numeric Markdown table (`| x | y |`) if this topic is genuinely quantitative/mathematical. Do NOT invent image URLs or long image descriptions.";
@@ -1848,7 +1857,7 @@ export default function Home() {
               {aiFile ? <div className="attached-file"><span className="attached-icon"><Icon name={aiFile.type === "application/pdf" ? "file" : "upload"} size={17}/></span><span><b>{aiFile.name}</b><small>{(aiFile.size / 1024 / 1024).toFixed(2)} MB · ready to attach</small></span><button type="button" className="icon-btn" onClick={() => { setAiFile(null); if (fileRef.current) fileRef.current.value = ""; }} aria-label="Remove file"><Icon name="close" size={15}/></button></div> : <button type="button" className="upload-zone" onClick={() => fileRef.current?.click()} onDragOver={(e)=>e.preventDefault()} onDrop={(e)=>{e.preventDefault();const selected=e.dataTransfer.files[0];if(selected)setAiFile(selected);}}><span className="upload-zone-icon"><Icon name="upload" size={18}/></span><span><b>Drop in a page, photo or PDF</b><small>Click to browse · PDF or image · up to 15 MB</small></span><span className="browse-label">Browse</span></button>}
               {aiError && <div className="inline-error">{aiError}</div>}<div className="ai-actions"><span><Icon name="settings" size={14}/> {!aiPrompt.trim() && !aiFile ? "Type a prompt or attach a file to enable AI." : "Files are used only for this request unless you save the output."}</span><button className="primary-btn" title={!aiPrompt.trim() && !aiFile ? "Type a prompt or attach a file first" : undefined} disabled={aiBusy || (!aiPrompt.trim() && !aiFile)}>{aiBusy ? <><span className="spinner"/> Thinking…</> : <>Let’s work on it <Icon name="arrow" size={15}/></>}</button></div>
             </form>
-          </section>{aiAnswer && <section ref={answerRef} className="surface answer-panel"><div className="section-head"><div><div className="section-kicker">YOUR STUDY NOTES</div><h3>Here’s a place to start</h3></div><button className="save-button" onClick={saveAnswer}><Icon name="folder" size={15}/> Save to library</button></div><div className="answer-content"><AIAnswer content={aiAnswer}/><LazyStudyDiagram content={aiAnswer} prompt={aiPrompt} enabled={aiVisualMode === "auto" || aiVisualMode === "diagram"}/><VisualStudyOutput content={aiAnswer} visualMode={aiVisualMode}/></div><div className="answer-foot"><span><Icon name="spark" size={14}/> {answerProvider} · check important details</span><div className="tts-actions"><button className="text-button" onClick={listenToAnswer}>Listen</button>{ttsActive&&<button className="text-button" onClick={ttsPaused?resumeListening:pauseListening}>{ttsPaused?"Resume":"Pause"}</button>}<button className="text-button" onClick={ttsActive ? stopListening : listenToAnswer}>{ttsActive ? "Stop" : "Replay"}</button><button className="text-button" onClick={()=>openAI(aiFeature,view)}>Ask a follow-up <Icon name="arrow" size={13}/></button></div></div></section>}</div><aside className="ai-side"><div className="surface ai-tip"><span className="tip-icon"><Icon name="spark" size={17}/></span><div className="section-kicker">A USEFUL LITTLE TIP</div><h3>Share what you’re looking at.</h3><p>A photo of a problem, a page from your notes, or a quick description all make a great starting point.</p><div className="tip-divider"/><div className="tip-trust"><Icon name="settings" size={15}/><span>AI responses can make mistakes. Double-check important details.</span></div>{view === "AI Personal Tutor" && <AotThemeStickers themeId={theme} placement="tutor-eren"/>}</div><div className="surface ai-mode-list"><div className="section-kicker">JUMP TO A TOOL</div>{[["tutor","Personal tutor","book"],["explain","Explain a page","book"],["summarize","Summarize notes","file"],["questions","Practice questions","brain"],["doubt","Solve a doubt","help"]].map(([id,label,icon])=><button key={id} className={aiFeature===id?"selected":""} onClick={()=>openAI(id, id==="tutor"||id==="explain"?"AI Personal Tutor":id==="summarize"?"AI Summarizer":id==="questions"?"AI Question Generator":"AI Doubt Solver")}><Icon name={icon} size={16}/>{label}<Icon name="arrow" size={14}/></button>)}</div></aside></div>
+          </section>{aiAnswer && <section ref={answerRef} className="surface answer-panel"><div className="section-head"><div><div className="section-kicker">YOUR STUDY NOTES</div><h3>Here’s a place to start</h3></div><button className="save-button" onClick={saveAnswer}><Icon name="folder" size={15}/> Save to library</button></div><div className="answer-content"><AIAnswer content={aiAnswer}/>{(() => { const lab = detectInteractiveLab(`${aiPrompt}\n${aiAnswer.slice(0, 240)}`); return lab ? <InlineInteractiveLab labId={lab}/> : null; })()}<LazyStudyDiagram content={aiAnswer} prompt={aiPrompt} enabled={aiVisualMode === "auto" || aiVisualMode === "diagram"}/><VisualStudyOutput content={aiAnswer} visualMode={aiVisualMode}/></div><div className="answer-foot"><span><Icon name="spark" size={14}/> {answerProvider} · check important details</span><div className="tts-actions"><button className="text-button" onClick={listenToAnswer}>Listen</button>{ttsActive&&<button className="text-button" onClick={ttsPaused?resumeListening:pauseListening}>{ttsPaused?"Resume":"Pause"}</button>}<button className="text-button" onClick={ttsActive ? stopListening : listenToAnswer}>{ttsActive ? "Stop" : "Replay"}</button><button className="text-button" onClick={()=>openAI(aiFeature,view)}>Ask a follow-up <Icon name="arrow" size={13}/></button></div></div></section>}</div><aside className="ai-side"><div className="surface ai-tip"><span className="tip-icon"><Icon name="spark" size={17}/></span><div className="section-kicker">A USEFUL LITTLE TIP</div><h3>Share what you’re looking at.</h3><p>A photo of a problem, a page from your notes, or a quick description all make a great starting point.</p><div className="tip-divider"/><div className="tip-trust"><Icon name="settings" size={15}/><span>AI responses can make mistakes. Double-check important details.</span></div>{view === "AI Personal Tutor" && <AotThemeStickers themeId={theme} placement="tutor-eren"/>}</div><div className="surface ai-mode-list"><div className="section-kicker">JUMP TO A TOOL</div>{[["tutor","Personal tutor","book"],["explain","Explain a page","book"],["summarize","Summarize notes","file"],["questions","Practice questions","brain"],["doubt","Solve a doubt","help"]].map(([id,label,icon])=><button key={id} className={aiFeature===id?"selected":""} onClick={()=>openAI(id, id==="tutor"||id==="explain"?"AI Personal Tutor":id==="summarize"?"AI Summarizer":id==="questions"?"AI Question Generator":"AI Doubt Solver")}><Icon name={icon} size={16}/>{label}<Icon name="arrow" size={14}/></button>)}</div></aside></div>
         </div>}
 
         {view === "Study Planner" && <Timetable/>}
@@ -2291,6 +2300,7 @@ export default function Home() {
             onOpenCareers={() => setView("Career Explorer")}
           />
         )}
+        {view === "Interactive Labs" && <InteractiveLabsHub/>}
         {view === "Career Explorer" && (
           <CareerExplorer
             onOpenResources={() => setView("Student Resources Centre")}
@@ -2329,9 +2339,18 @@ export default function Home() {
             <section className="surface settings-card" style={{ marginTop: 14 }}>
               <SmartNotificationSettings onStatus={setStatus} />
             </section>
+            <div style={{ marginTop: 14 }}>
+              <AppLanguageCard
+                onChange={(next: AppLanguage) => {
+                  const aiName = getLanguageAiName(next);
+                  setAiLanguage(aiName);
+                  setStatus(`Language updated to ${aiName}.`);
+                }}
+              />
+            </div>
           </div>
         )}
-        {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Student Wellness","Student Resources Centre","Career Explorer","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR STUDENT OS</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
+        {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Student Wellness","Student Resources Centre","Career Explorer","Interactive Labs","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR STUDENT OS</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
         </motion.div>
         <div className={`mobile-bottom-nav mobile-bottom-nav--five${dockCompact ? " is-compact" : ""}`} role="navigation" aria-label="Quick navigation">
           {([
