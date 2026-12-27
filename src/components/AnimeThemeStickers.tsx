@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import {
   getAnimeThemeSticker,
   type AnimeStickerPlacement,
 } from "@/lib/anime-theme-stickers";
+import { triggerStickerFx } from "@/lib/sticker-fx";
 
 /**
  * Strictly theme-scoped sticker badges for Naruto, One Piece, and Bleach.
@@ -199,10 +202,25 @@ export default function AnimeThemeStickers({
     );
   }
 
+  const isInteractive = placement === "footer-left";
   return (
     <div
-      className={`anime-theme-sticker anime-theme-sticker--${placement} anime-theme-sticker--${themeId}`}
-      aria-hidden="true"
+      className={`anime-theme-sticker anime-theme-sticker--${placement} anime-theme-sticker--${themeId}${isInteractive ? " is-fx-trigger" : ""}`}
+      role={isInteractive ? "button" : undefined}
+      tabIndex={isInteractive ? 0 : undefined}
+      aria-label={isInteractive ? "Tap for theme effect" : undefined}
+      aria-hidden={isInteractive ? undefined : true}
+      onClick={isInteractive ? () => triggerStickerFx(themeId) : undefined}
+      onKeyDown={
+        isInteractive
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                triggerStickerFx(themeId);
+              }
+            }
+          : undefined
+      }
     >
       <Image
         className="anime-theme-sticker-img"

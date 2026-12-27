@@ -22,6 +22,8 @@ import BtsThemeStickers from "@/components/BtsThemeStickers";
 import DemonSlayerThemeStickers from "@/components/DemonSlayerThemeStickers";
 import AotThemeStickers from "@/components/AotThemeStickers";
 import AnimeThemeStickers from "@/components/AnimeThemeStickers";
+import ThemeStickerFxLayer from "@/components/ThemeStickerFxLayer";
+import { triggerStickerFx } from "@/lib/sticker-fx";
 import { isNewAnimeTheme } from "@/lib/anime-theme-stickers";
 import DocumentLibrary, { type LibraryItem } from "@/components/DocumentLibrary";
 import Timetable from "@/components/Timetable";
@@ -2465,7 +2467,19 @@ export default function Home() {
     {view === "Dashboard" && <DemonSlayerThemeStickers themeId={theme} placement="peeking"/>}
     {view !== "Dashboard" && <AotThemeStickers themeId={theme} placement="footer"/>}
     {theme === "aot" && (
-      <div className="anime-theme-sticker anime-theme-sticker--footer-left anime-theme-sticker--aot-wall" aria-hidden="true">
+      <div
+        className="anime-theme-sticker anime-theme-sticker--footer-left anime-theme-sticker--aot-wall is-fx-trigger"
+        role="button"
+        tabIndex={0}
+        aria-label="Tap Wall Titan for effect"
+        onClick={() => triggerStickerFx("aot")}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerStickerFx("aot");
+          }
+        }}
+      >
         <img
           className="anime-theme-sticker-img"
           src="/images/aot/aot-wall-titan.png"
@@ -2476,6 +2490,7 @@ export default function Home() {
       </div>
     )}
     {isNewAnimeTheme(theme) && <AnimeThemeStickers themeId={theme} placement="footer-left" />}
+    <ThemeStickerFxLayer />
     {menuOpen && <button aria-label="Close menu overlay" className="menu-scrim" onClick={()=>setMenuOpen(false)}/>}
     <SujoRobot isOpen={sujoOpen} onOpen={() => openSujo()} />
     <SujoAssistant

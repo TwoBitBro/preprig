@@ -6184,3 +6184,154 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
     padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* Interactive Bottom-Left Theme Sticker FX */
+.anime-theme-sticker--footer-left.is-fx-trigger {
+  pointer-events: auto !important;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.anime-theme-sticker--footer-left.is-fx-trigger:hover {
+  transform: scale(1.09) rotate(-3deg);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+.anime-theme-sticker--footer-left.is-fx-trigger:active {
+  transform: scale(0.92);
+}
+
+.sticker-fx-stage {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 76px;
+  height: 76px;
+  pointer-events: none;
+  z-index: 9990;
+}
+@media (max-width: 780px) {
+  .sticker-fx-stage {
+    left: 10px;
+    bottom: 84px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.sticker-fx-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  border: 3px solid var(--fx-color, #22c55e);
+  box-shadow: 0 0 22px var(--fx-color, #22c55e);
+  animation: sosFxRing 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sticker-fx-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.sticker-fx-burst i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--fx-color, #22c55e);
+  box-shadow: 0 0 10px var(--fx-color, #22c55e);
+  animation: sosFxParticle 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.sticker-fx-burst i:nth-child(1) { --dx: -54px; --dy: -48px; }
+.sticker-fx-burst i:nth-child(2) { --dx: 58px; --dy: -44px; }
+.sticker-fx-burst i:nth-child(3) { --dx: -12px; --dy: -72px; }
+.sticker-fx-burst i:nth-child(4) { --dx: 68px; --dy: 6px; }
+.sticker-fx-burst i:nth-child(5) { --dx: -62px; --dy: 10px; }
+.sticker-fx-burst i:nth-child(6) { --dx: 32px; --dy: -66px; }
+
+.sticker-fx-pop {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  transform: translate(-50%, 0);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fx-color, #22c55e);
+  color: #0b0d10;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  animation: sosFxPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sticker-fx-toast {
+  position: fixed;
+  left: 108px;
+  bottom: 34px;
+  max-width: min(72vw, 320px);
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(14, 16, 22, 0.92);
+  border: 1px solid color-mix(in srgb, var(--fx-color, #22c55e) 65%, transparent);
+  color: #f4f4f6;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  animation: sosFxToast 2.2s ease forwards;
+}
+@media (max-width: 780px) {
+  .sticker-fx-toast {
+    left: 74px;
+    bottom: 92px;
+    font-size: 12px;
+  }
+}
+
+.sticker-fx--boom .sticker-fx-burst i {
+  border-radius: 0;
+  width: 12px;
+  height: 12px;
+}
+.sticker-fx--hearts .sticker-fx-burst i {
+  border-radius: 999px;
+}
+.sticker-fx--slash .sticker-fx-ring {
+  border-radius: 4px;
+  transform: rotate(-38deg) scaleX(1.8);
+}
+
+@keyframes sosFxRing {
+  0% { transform: scale(0.7); opacity: 1; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+@keyframes sosFxParticle {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx, 0), var(--dy, -40px)) scale(0.15) rotate(120deg); opacity: 0; }
+}
+@keyframes sosFxPop {
+  0% { transform: translate(-50%, 10px) scale(0.5); opacity: 0; }
+  18% { transform: translate(-50%, -18px) scale(1.16); opacity: 1; }
+  72% { transform: translate(-50%, -26px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -38px) scale(0.92); opacity: 0; }
+}
+@keyframes sosFxToast {
+  0% { transform: translateY(10px); opacity: 0; }
+  10% { transform: translateY(0); opacity: 1; }
+  82% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(6px); opacity: 0; }
+}
+@keyframes sosFxShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 2px, 0); }
+  40% { transform: translate3d(5px, -2px, 0); }
+  60% { transform: translate3d(-3px, 1px, 0); }
+  80% { transform: translate3d(3px, -1px, 0); }
+}
+body.sos-fx-shake {
+  animation: sosFxShake 0.34s ease;
+}
