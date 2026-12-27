@@ -484,12 +484,12 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
     await broadcast("chat", msg);
 
     // Also queue temporarily in `study_duel_relay` so if the partner is offline right now,
-    // it delivers when they open the room — and deletes itself right after they save it locally.
+    // it delivers when they come back online — and deletes itself right after they save it locally.
     const receiverId = activeDuel.host_id === authUser.id ? activeDuel.guest_id : activeDuel.host_id;
     if (receiverId && isSupabaseConfigured()) {
       try {
         const supabase = createSupabaseBrowserClient();
-        await supabase.from("study_duel_relay").insert({
+        const { error: relayErr } = await supabase.from("study_duel_relay").insert({
           id: msg.id,
           room_code: activeDuel.code,
           sender_id: authUser.id,
@@ -498,8 +498,12 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
           text: msg.text,
           sent_at: msg.sentAt,
         });
-      } catch {
-        // Ignore relay insert error if live broadcast already succeeded or offline.
+        if (relayErr) {
+          console.error("study_duel_relay insert failed:", relayErr.message);
+          onStatus?.("Message sent live (offline queue unavailable).");
+        }
+      } catch (err) {
+        console.error("study_duel_relay insert error:", err);
       }
     }
   }

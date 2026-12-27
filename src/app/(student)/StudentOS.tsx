@@ -49,6 +49,7 @@ import CareerExplorer from "@/components/CareerExplorer";
 import SmartNotificationSettings from "@/components/SmartNotificationSettings";
 import AppLanguageCard from "@/components/AppLanguageCard";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
+import SmartReminderEngine from "@/components/SmartReminderEngine";
 import { getLanguageAiName, getSavedAppLanguage, type AppLanguage } from "@/lib/app-language";
 import { clearOfflineProfile, loadOfflineProfile, saveOfflineProfile } from "@/lib/offline-profile";
 import SignOutAllDevicesButton from "@/components/SignOutAllDevicesButton";
@@ -1252,6 +1253,10 @@ export default function Home() {
       userId={authUser?.id}
       activeView={view}
       onOpenChat={() => setView("Student Community")}
+    />
+    <SmartReminderEngine
+      tasks={tasks}
+      inFocusMode={view === "Focus Mode" && Boolean(focusSession)}
     />
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>student<span>OS</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
