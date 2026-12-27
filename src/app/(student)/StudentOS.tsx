@@ -1561,6 +1561,16 @@ export default function Home() {
                   <AotThemeStickers themeId={theme} placement="theme-eren"/>
                 </div>
               )}
+              {theme === "demon-slayer-tanjiro" && (
+                <div className="demon-slayer-header-badge" aria-hidden="true">
+                  <img
+                    src="/images/demon-slayer/ds-logo.png"
+                    alt=""
+                    width={694}
+                    height={660}
+                  />
+                </div>
+              )}
               {isNewAnimeTheme(theme) && (
                 <AnimeThemeStickers themeId={theme} placement="header-badge" />
               )}

@@ -53,7 +53,7 @@ const PREVIEW_STICKERS: Record<string, { src: string; wide?: boolean }> = {
   "one-piece": { src: "/images/one-piece/op-hat.png" },
   bleach: { src: "/images/bleach/bleach-blade.png" },
   aot: { src: "/images/aot/the-yegar-transparent.png" },
-  "demon-slayer-tanjiro": { src: "/images/demon-slayer/bgclear_transparent_600x600.png" },
+  "demon-slayer-tanjiro": { src: "/images/demon-slayer/ds-logo.png" },
   army: { src: "/images/bts/bts-army-orbit.png" },
   "army-love-yourself": { src: "/images/bts/bts-pastel-logo.png" },
   "army-map-soul": { src: "/images/bts/bts-army-orbit.png" },

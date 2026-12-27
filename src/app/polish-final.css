@@ -5989,3 +5989,35 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
     height: 20px !important;
   }
 }
+
+/* Demon Slayer header logo — crisp white interior + red/black ring with luminous halo for dark background */
+.demon-slayer-header-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 78px;
+  height: 74px;
+  margin-left: 10px;
+  pointer-events: none;
+  user-select: none;
+}
+.demon-slayer-header-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.24))
+    drop-shadow(0 4px 14px rgba(201, 42, 42, 0.45));
+}
+.theme-dashboard-preview.demon-slayer-tanjiro .theme-preview-sticker {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.32));
+}
+@media (max-width: 720px) {
+  .demon-slayer-header-badge {
+    width: 56px;
+    height: 54px;
+    margin-left: 4px;
+  }
+}
