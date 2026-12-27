@@ -1,0 +1,149 @@
+package app.vercel.sakaluosstudent;
+
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
+
+import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+
+@CapacitorPlugin(
+    name = "NativeNotifications",
+    permissions = {
+        @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS })
+    }
+)
+public class NativeNotificationsPlugin extends Plugin {
+    public static final String CHANNEL_MESSAGES = "studentos_messages";
+    public static final String CHANNEL_REMINDERS = "studentos_reminders";
+
+    @Override
+    public void load() {
+        super.load();
+        ensureChannels(getContext());
+    }
+
+    public static void ensureChannels(Context ctx) {
+        if (ctx == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+
+        NotificationChannel messages = new NotificationChannel(
+            CHANNEL_MESSAGES,
+            "Study Messages",
+            NotificationManager.IMPORTANCE_HIGH
+        );
+        messages.setDescription("Live Study Duel & room chat messages.");
+        messages.enableVibration(true);
+        nm.createNotificationChannel(messages);
+
+        NotificationChannel reminders = new NotificationChannel(
+            CHANNEL_REMINDERS,
+            "Study Reminders",
+            NotificationManager.IMPORTANCE_HIGH
+        );
+        reminders.setDescription("Tasks, timetable, exam, and Sujo study reminders.");
+        reminders.enableVibration(true);
+        nm.createNotificationChannel(reminders);
+    }
+
+    private boolean isPostGranted() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true;
+        return ContextCompat.checkSelfPermission(
+            getContext(),
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @PluginMethod
+    public void hasPermission(PluginCall call) {
+        JSObject res = new JSObject();
+        res.put("granted", isPostGranted());
+        call.resolve(res);
+    }
+
+    @PluginMethod
+    public void requestPermission(PluginCall call) {
+        if (isPostGranted()) {
+            JSObject res = new JSObject();
+            res.put("granted", true);
+            call.resolve(res);
+            return;
+        }
+        requestPermissionForAlias("notifications", call, "permissionResult");
+    }
+
+    @PermissionCallback
+    private void permissionResult(PluginCall call) {
+        if (call == null) return;
+        JSObject res = new JSObject();
+        boolean granted = isPostGranted() || getPermissionState("notifications") == PermissionState.GRANTED;
+        res.put("granted", granted);
+        call.resolve(res);
+    }
+
+    @PluginMethod
+    public void show(PluginCall call) {
+        if (!isPostGranted()) {
+            JSObject res = new JSObject();
+            res.put("delivered", false);
+            res.put("reason", "permission-denied");
+            call.resolve(res);
+            return;
+        }
+
+        String title = call.getString("title", "Student OS");
+        String body = call.getString("body", "");
+        String channelKey = call.getString("channel", "reminders");
+        String tag = call.getString("tag", "studentos-" + System.currentTimeMillis());
+
+        Context ctx = getContext();
+        ensureChannels(ctx);
+        String channelId = "messages".equalsIgnoreCase(channelKey) ? CHANNEL_MESSAGES : CHANNEL_REMINDERS;
+
+        Intent launchIntent = new Intent(ctx, MainActivity.class);
+        launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+            ctx,
+            tag.hashCode(),
+            launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(ctx, channelId)
+            .setSmallIcon(ctx.getApplicationInfo().icon)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .setContentIntent(pendingIntent);
+
+        try {
+            NotificationManagerCompat.from(ctx).notify(tag.hashCode(), builder.build());
+            JSObject res = new JSObject();
+            res.put("delivered", true);
+            call.resolve(res);
+        } catch (SecurityException ex) {
+            JSObject res = new JSObject();
+            res.put("delivered", false);
+            res.put("reason", "permission-denied");
+            call.resolve(res);
+        }
+    }
+}

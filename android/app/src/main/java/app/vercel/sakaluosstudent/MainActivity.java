@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -31,6 +32,7 @@ public class MainActivity extends BridgeActivity {
     private static final String AUTH_SCHEME = "app.vercel.sakaluosstudent";
     private static final String AUTH_HOST = "auth";
     private static final int REQ_RECORD_AUDIO = 4102;
+    private static final int REQ_POST_NOTIFICATIONS = 4103;
     private PermissionRequest pendingWebPermission;
 
     @Override
@@ -38,7 +40,20 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(NativeFocusPlugin.class);
         registerPlugin(NativeBackupPlugin.class);
         registerPlugin(NativeSpeechPlugin.class);
+        registerPlugin(NativeNotificationsPlugin.class);
         super.onCreate(savedInstanceState);
+
+        // Create notification channels and ask for Android 13+ notification permission once.
+        NativeNotificationsPlugin.ensureChannels(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(
+                    this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    REQ_POST_NOTIFICATIONS
+            );
+        }
 
         // Enforce proper safe-area padding on Android 15+ edge-to-edge so status bar
         // and 3-button / gesture nav bar NEVER overlap sidebar, topbar, or footer.

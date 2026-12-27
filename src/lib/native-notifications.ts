@@ -1,0 +1,44 @@
+import { Capacitor, registerPlugin } from "@capacitor/core";
+
+type NativeNotificationsBridge = {
+  hasPermission(): Promise<{ granted: boolean }>;
+  requestPermission(): Promise<{ granted: boolean }>;
+  show(options: {
+    title: string;
+    body: string;
+    channel?: "messages" | "reminders";
+    tag?: string;
+  }): Promise<{ delivered: boolean; reason?: string }>;
+};
+
+const NativeNotifications = registerPlugin<NativeNotificationsBridge>("NativeNotifications");
+
+export function isAndroidNativeNotificationsAvailable(): boolean {
+  return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
+}
+
+export async function requestNativeNotificationPermission(): Promise<boolean> {
+  if (!isAndroidNativeNotificationsAvailable()) return false;
+  try {
+    const res = await NativeNotifications.requestPermission();
+    return Boolean(res?.granted);
+  } catch {
+    return false;
+  }
+}
+
+export async function showNativeNotification(options: {
+  title: string;
+  body: string;
+  channel?: "messages" | "reminders";
+  tag?: string;
+}): Promise<{ delivered: boolean; reason?: string }> {
+  if (!isAndroidNativeNotificationsAvailable()) {
+    return { delivered: false, reason: "unsupported" };
+  }
+  try {
+    return await NativeNotifications.show(options);
+  } catch {
+    return { delivered: false, reason: "native-error" };
+  }
+}

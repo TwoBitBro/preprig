@@ -22,6 +22,11 @@ const CATEGORY_LABELS: { id: NotificationCategory; label: string }[] = [
   { id: "sujo", label: "Sujo check-ins" },
 ];
 
+import {
+  isAndroidNativeNotificationsAvailable,
+  requestNativeNotificationPermission,
+} from "@/lib/native-notifications";
+
 export default function SmartNotificationSettings({
   onStatus,
 }: {
@@ -35,8 +40,12 @@ export default function SmartNotificationSettings({
   }
 
   async function toggleMaster() {
-    if (!prefs.enabled && typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
-      await Notification.requestPermission().catch(() => undefined);
+    if (!prefs.enabled) {
+      if (isAndroidNativeNotificationsAvailable()) {
+        await requestNativeNotificationPermission();
+      } else if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
+        await Notification.requestPermission().catch(() => undefined);
+      }
     }
     update({ ...prefs, enabled: !prefs.enabled });
   }

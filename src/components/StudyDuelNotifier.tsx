@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import {
+  isAndroidNativeNotificationsAvailable,
+  showNativeNotification,
+} from "@/lib/native-notifications";
 
 type IncomingAlert = {
   id: string;
@@ -90,25 +94,33 @@ export default function StudyDuelNotifier({
             timerRef.current = window.setTimeout(() => setAlert(null), 5500);
           }
 
-          // Fire native OS/Browser notification when permitted & away/hidden.
-          if (
-            typeof Notification !== "undefined" &&
-            Notification.permission === "granted" &&
-            (document.hidden || activeView !== "Student Community")
-          ) {
-            try {
-              const n = new Notification(`${senderName} · Room ${roomCode}`, {
-                body: text.slice(0, 120),
-                icon: "/branding/icon-192.png",
+          // Fire native Android OS notification (or browser Notification on web).
+          if (document.hidden || activeView !== "Student Community") {
+            if (isAndroidNativeNotificationsAvailable()) {
+              void showNativeNotification({
+                title: `${senderName} · Room ${roomCode}`,
+                body: text.slice(0, 140),
+                channel: "messages",
                 tag: `duel-${roomCode}`,
               });
-              n.onclick = () => {
-                window.focus();
-                onOpenChat();
-                n.close();
-              };
-            } catch {
-              // Ignore notification errors in restricted WebViews.
+            } else if (
+              typeof Notification !== "undefined" &&
+              Notification.permission === "granted"
+            ) {
+              try {
+                const n = new Notification(`${senderName} · Room ${roomCode}`, {
+                  body: text.slice(0, 120),
+                  icon: "/branding/icon-192.png",
+                  tag: `duel-${roomCode}`,
+                });
+                n.onclick = () => {
+                  window.focus();
+                  onOpenChat();
+                  n.close();
+                };
+              } catch {
+                // Ignore notification errors in restricted WebViews.
+              }
             }
           }
         },

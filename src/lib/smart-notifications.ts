@@ -166,7 +166,31 @@ export async function dispatchLocalNotification({
     if (wasRecentlySent(dedupeKey)) return { delivered: false, reason: "duplicate" };
   }
 
-  if (typeof window === "undefined" || !("Notification" in window)) {
+  if (typeof window === "undefined") {
+    return { delivered: false, reason: "unsupported" };
+  }
+
+  // Native Android APK path (uses real NotificationChannel + POST_NOTIFICATIONS).
+  const {
+    isAndroidNativeNotificationsAvailable,
+    requestNativeNotificationPermission,
+    showNativeNotification,
+  } = await import("./native-notifications");
+
+  if (isAndroidNativeNotificationsAvailable()) {
+    const granted = await requestNativeNotificationPermission();
+    if (!granted) return { delivered: false, reason: "permission-denied" };
+    const result = await showNativeNotification({
+      title,
+      body,
+      channel: category === "community" ? "messages" : "reminders",
+      tag: dedupeKey,
+    });
+    if (result.delivered && !forcePreview) markSent(dedupeKey);
+    return result;
+  }
+
+  if (!("Notification" in window)) {
     return { delivered: false, reason: "unsupported" };
   }
   if (Notification.permission === "default") {
