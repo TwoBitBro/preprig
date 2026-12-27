@@ -1,4 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { buildApiCorsHeaders, preflightResponse } from "@/lib/api-cors";
+
+export async function OPTIONS(request: NextRequest) {
+  return preflightResponse(request);
+}
 
 const MAX_AUDIO_BYTES = 10 * 1024 * 1024; // 10 MB cap (~5+ minutes opus)
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -154,10 +159,11 @@ async function transcribeWithGemini(
 }
 
 export async function POST(request: NextRequest) {
+  const cors = buildApiCorsHeaders(request);
   if (process.env.AI_DISABLED === "true") {
     return NextResponse.json(
       { error: "Voice dictation is temporarily disabled by the administrator." },
-      { status: 503 },
+      { status: 503, headers: cors },
     );
   }
 
@@ -169,7 +175,7 @@ export async function POST(request: NextRequest) {
   if (!checkRateLimit(clientIp)) {
     return NextResponse.json(
       { error: "Too many dictation requests. Please wait a minute and try again." },
-      { status: 429 },
+      { status: 429, headers: cors },
     );
   }
 
@@ -177,27 +183,27 @@ export async function POST(request: NextRequest) {
   try {
     form = await request.formData();
   } catch {
-    return NextResponse.json({ error: "Invalid multipart audio upload." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid multipart audio upload." }, { status: 400, headers: cors });
   }
 
   const audio = form.get("audio");
   const language = String(form.get("language") || "auto");
   if (!(audio instanceof File)) {
-    return NextResponse.json({ error: "Missing audio file." }, { status: 400 });
+    return NextResponse.json({ error: "Missing audio file." }, { status: 400, headers: cors });
   }
   if (audio.size < 256) {
-    return NextResponse.json({ text: "", provider: "none", model: "none" });
+    return NextResponse.json({ text: "", provider: "none", model: "none" }, { headers: cors });
   }
   if (audio.size > MAX_AUDIO_BYTES) {
     return NextResponse.json(
       { error: "Recording is too large (max 10 MB). Please record a shorter clip." },
-      { status: 413 },
+      { status: 413, headers: cors },
     );
   }
   if (audio.type && !isAllowedAudioMime(audio.type)) {
     return NextResponse.json(
       { error: `Unsupported audio format: ${audio.type}` },
-      { status: 415 },
+      { status: 415, headers: cors },
     );
   }
 
@@ -207,7 +213,7 @@ export async function POST(request: NextRequest) {
   if (process.env.GROQ_API_KEY) {
     try {
       const result = await transcribeWithGroq(audio, language);
-      return NextResponse.json(result);
+      return NextResponse.json(result, { headers: cors });
     } catch (err) {
       const status = (err as { status?: number }).status;
       console.error("Groq Whisper dictation failed, falling back:", status || "error");
@@ -218,25 +224,25 @@ export async function POST(request: NextRequest) {
   if (process.env.GEMINI_API_KEY) {
     try {
       const result = await transcribeWithGemini(audioBytes, audio.type, language);
-      return NextResponse.json(result);
+      return NextResponse.json(result, { headers: cors });
     } catch (err) {
       const status = (err as { status?: number }).status;
       if (status === 429) {
         return NextResponse.json(
           { error: "Dictation quota is temporarily busy. Please try again in a moment." },
-          { status: 429 },
+          { status: 429, headers: cors },
         );
       }
       console.error("Gemini dictation failed:", status || "error");
       return NextResponse.json(
         { error: "Could not transcribe audio right now. Please try again." },
-        { status: 502 },
+        { status: 502, headers: cors },
       );
     }
   }
 
   return NextResponse.json(
     { error: "No transcription provider is configured on the server." },
-    { status: 503 },
+    { status: 503, headers: cors },
   );
 }

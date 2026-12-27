@@ -1,4 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { buildApiCorsHeaders, preflightResponse } from "@/lib/api-cors";
+
+export async function OPTIONS(request: NextRequest) {
+  return preflightResponse(request);
+}
 
 const MAX_TEXT_CHARS = 2200;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -131,10 +136,11 @@ async function synthesizeWithModel(
 }
 
 export async function POST(request: NextRequest) {
+  const cors = buildApiCorsHeaders(request);
   if (process.env.AI_DISABLED === "true") {
     return NextResponse.json(
       { error: "Neural voice synthesis is temporarily disabled." },
-      { status: 503 },
+      { status: 503, headers: cors },
     );
   }
 
@@ -142,7 +148,7 @@ export async function POST(request: NextRequest) {
   if (!apiKey) {
     return NextResponse.json(
       { error: "Gemini API is not configured on this server." },
-      { status: 503 },
+      { status: 503, headers: cors },
     );
   }
 
@@ -154,7 +160,7 @@ export async function POST(request: NextRequest) {
   if (!checkRateLimit(clientIp)) {
     return NextResponse.json(
       { error: "Voice preview/playback limit reached briefly. Please try again shortly." },
-      { status: 429 },
+      { status: 429, headers: cors },
     );
   }
 
@@ -162,12 +168,12 @@ export async function POST(request: NextRequest) {
   try {
     body = (await request.json()) as { text?: string; voiceName?: string; language?: string };
   } catch {
-    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400, headers: cors });
   }
 
   const cleaned = cleanTextForSpeech(String(body.text || ""));
   if (!cleaned) {
-    return NextResponse.json({ error: "No speakable text provided." }, { status: 400 });
+    return NextResponse.json({ error: "No speakable text provided." }, { status: 400, headers: cors });
   }
 
   const voiceName = ALLOWED_VOICES.has(String(body.voiceName || ""))
@@ -187,6 +193,7 @@ export async function POST(request: NextRequest) {
       return new NextResponse(new Uint8Array(wav), {
         status: 200,
         headers: {
+          ...cors,
           "content-type": "audio/wav",
           "cache-control": "no-store",
           "x-tts-model": model,
@@ -207,6 +214,6 @@ export async function POST(request: NextRequest) {
           ? "Neural voice quota is temporarily busy. Falling back to device voice."
           : "Could not generate neural voice right now. Falling back to device voice.",
     },
-    { status: lastStatus === 429 ? 429 : 502 },
+    { status: lastStatus === 429 ? 429 : 502, headers: cors },
   );
 }
