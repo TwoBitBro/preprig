@@ -1116,7 +1116,10 @@ export default function Home() {
   useEffect(() => {
     const activeTheme = themes.find((item) => item.id === theme);
     if (!activeTheme) return;
-    void syncNativeNotificationTheme(activeTheme.colors.accent, activeTheme.name);
+    void syncNativeNotificationTheme(activeTheme.colors.accent, activeTheme.name, {
+      surface: activeTheme.colors.surface,
+      text: activeTheme.colors.text,
+    });
   }, [theme]);
 
   const feature = featureFor[view] || (view === "Exam Mode" ? "questions" : view === "Revision Centre" ? "questions" : "tutor");

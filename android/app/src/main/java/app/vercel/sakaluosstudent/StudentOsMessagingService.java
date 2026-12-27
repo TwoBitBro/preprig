@@ -61,19 +61,13 @@ public class StudentOsMessagingService extends FirebaseMessagingService {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        int accentColor = NativeNotificationsPlugin.getAccentColor(this);
-        String themeLabel = NativeNotificationsPlugin.getThemeLabel(this);
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(getApplicationInfo().icon)
-            .setColor(accentColor)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setSubText(themeLabel != null && !themeLabel.isEmpty() ? themeLabel : "Student OS")
-            .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setAutoCancel(true)
-            .setContentIntent(pendingIntent);
+        NotificationCompat.Builder builder = NativeNotificationsPlugin.buildThemedNotification(
+            this,
+            channelId,
+            title,
+            body,
+            pendingIntent
+        );
 
         try {
             NotificationManagerCompat.from(this).notify(tag.hashCode(), builder.build());

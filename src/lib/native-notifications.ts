@@ -17,7 +17,7 @@ type NativeNotificationsBridge = {
     triggerAtMs: number;
   }): Promise<{ scheduled: boolean }>;
   cancelReminder(options: { id: string }): Promise<{ cancelled: boolean }>;
-  setTheme(options: { accent: string; label?: string }): Promise<{ saved: boolean }>;
+  setTheme(options: { accent: string; surface?: string; text?: string; label?: string }): Promise<{ saved: boolean }>;
   getFcmToken(): Promise<{ token: string }>;
 };
 
@@ -78,10 +78,19 @@ export async function cancelNativeReminder(id: string): Promise<void> {
   }
 }
 
-export async function syncNativeNotificationTheme(accent: string, label?: string): Promise<void> {
+export async function syncNativeNotificationTheme(
+  accent: string,
+  label?: string,
+  palette?: { surface?: string; text?: string },
+): Promise<void> {
   if (!isAndroidNativeNotificationsAvailable()) return;
   try {
-    await NativeNotifications.setTheme({ accent, label: label || "" });
+    await NativeNotifications.setTheme({
+      accent,
+      surface: palette?.surface || "#141820",
+      text: palette?.text || "#f4f4f6",
+      label: label || "",
+    });
   } catch {
     // Ignore theme sync errors safely.
   }
