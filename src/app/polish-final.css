@@ -5051,32 +5051,46 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   z-index: 3;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
-.mc-action-mob {
-  object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-  margin-right: 6px;
-}
-.mc-action-mob--blaze { width: 42px; height: 48px; }
-.mc-action-mob--dragon { width: 58px; height: 52px; }
 .mc-settings-ghast {
   position: absolute;
   top: -22px;
   right: 16px;
-  width: 48px;
-  height: 54px;
+  width: 52px;
+  height: 58px;
   object-fit: contain;
   pointer-events: none;
   z-index: 3;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.48));
 }
+.mc-settings-blaze {
+  position: absolute;
+  top: -20px;
+  right: 16px;
+  width: 48px;
+  height: 56px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(249, 115, 22, 0.45));
+}
+.mc-settings-dragon {
+  position: absolute;
+  top: -28px;
+  right: 14px;
+  width: 68px;
+  height: 62px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 14px rgba(192, 132, 252, 0.45));
+}
 @media (max-width: 600px) {
   .mc-dim-mob--wither { width: 52px; height: 56px; }
   .mc-dim-mob--shulker { width: 46px; height: 46px; }
   .theme-studio-mc-steve { width: 48px; right: 10px; }
-  .mc-action-mob--blaze { width: 32px; height: 36px; }
-  .mc-action-mob--dragon { width: 44px; height: 40px; }
-  .mc-settings-ghast { width: 36px; height: 40px; top: -16px; right: 10px; }
+  .mc-settings-ghast { width: 40px; height: 44px; top: -16px; right: 10px; }
+  .mc-settings-blaze { width: 38px; height: 44px; top: -16px; right: 10px; }
+  .mc-settings-dragon { width: 52px; height: 48px; top: -20px; right: 10px; }
 }
 
 /* 2. Cyberpunk · Night City */
