@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+
+type IncomingAlert = {
+  id: string;
+  roomCode: string;
+  senderName: string;
+  text: string;
+};
+
+function playMessageChime() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, now);
+    osc.frequency.setValueAtTime(880, now + 0.08);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+    window.setTimeout(() => { void ctx.close(); }, 350);
+  } catch {
+    // Autoplay may be blocked before first gesture — fail silently.
+  }
+}
+
+/**
+ * Global WhatsApp-style Live Study Chat notifier.
+ * Listens for new rows in `study_duel_relay` addressed to the signed-in user
+ * on ANY page of Student OS, shows a crisp floating alert banner, plays a gentle chime,
+ * and triggers a browser/OS Notification when permitted.
+ */
+export default function StudyDuelNotifier({
+  userId,
+  activeView,
+  onOpenChat,
+}: {
+  userId?: string | null;
+  activeView: string;
+  onOpenChat: () => void;
+}) {
+  const [alert, setAlert] = useState<IncomingAlert | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const seenRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!userId || !isSupabaseConfigured()) return;
+    const supabase = createSupabaseBrowserClient();
+
+    const channel = supabase
+      .channel(`duel-inbox-${userId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "study_duel_relay",
+          filter: `receiver_id=eq.${userId}`,
+        },
+        (payload: { new?: Record<string, unknown> }) => {
+          const row = (payload.new || {}) as {
+            id?: string;
+            room_code?: string;
+            sender_name?: string;
+            text?: string;
+          };
+          if (!row?.id || !row?.text || seenRef.current.has(row.id)) return;
+          seenRef.current.add(row.id);
+
+          const senderName = String(row.sender_name || "Study Partner");
+          const roomCode = String(row.room_code || "");
+          const text = String(row.text);
+
+          // Skip in-app banner if already staring at Student Community while tab is visible.
+          const insideVisibleChat = activeView === "Student Community" && !document.hidden;
+          if (!insideVisibleChat) {
+            setAlert({ id: row.id, roomCode, senderName, text });
+            playMessageChime();
+            if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+            timerRef.current = window.setTimeout(() => setAlert(null), 5500);
+          }
+
+          // Fire native OS/Browser notification when permitted & away/hidden.
+          if (
+            typeof Notification !== "undefined" &&
+            Notification.permission === "granted" &&
+            (document.hidden || activeView !== "Student Community")
+          ) {
+            try {
+              const n = new Notification(`${senderName} · Room ${roomCode}`, {
+                body: text.slice(0, 120),
+                icon: "/branding/icon-192.png",
+                tag: `duel-${roomCode}`,
+              });
+              n.onclick = () => {
+                window.focus();
+                onOpenChat();
+                n.close();
+              };
+            } catch {
+              // Ignore notification errors in restricted WebViews.
+            }
+          }
+        },
+      )
+      .subscribe();
+
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      void supabase.removeChannel(channel);
+    };
+  }, [userId, activeView, onOpenChat]);
+
+  if (!alert) return null;
+
+  return (
+    <button
+      type="button"
+      className="duel-toast-alert"
+      onClick={() => {
+        setAlert(null);
+        onOpenChat();
+      }}
+      role="status"
+      aria-live="polite"
+    >
+      <span className="duel-toast-dot" aria-hidden="true" />
+      <span className="duel-toast-body">
+        <b>{alert.senderName} · {alert.roomCode}</b>
+        <small>{alert.text}</small>
+      </span>
+      <span className="duel-toast-cta">Open</span>
+    </button>
+  );
+}
