@@ -4994,6 +4994,20 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 .app-shell.minecraft-end .dash-v2-kpi:nth-child(even) strong { color: #c084fc !important; }
 .app-shell.minecraft-end .sujo-robot { background: linear-gradient(135deg, #c084fc, #dcd79e) !important; color: #12091c !important; }
 .app-shell.minecraft-end .dash-v2-kpi { position: relative !important; overflow: visible !important; }
+.app-shell.minecraft-end .mobile-bottom-nav--five > button.on {
+  border-color: rgba(220, 215, 158, 0.85) !important;
+  box-shadow: inset 0 3px 0 #dcd79e, 0 8px 20px rgba(192, 132, 252, 0.28) !important;
+}
+.app-shell.minecraft-end .mobile-bottom-nav--five > button.on svg {
+  color: #dcd79e !important;
+}
+.app-shell.minecraft-end .mobile-bottom-nav--five > button.is-center-home:not(.on) {
+  border-color: rgba(220, 215, 158, 0.45) !important;
+  box-shadow: inset 0 2px 0 rgba(220, 215, 158, 0.65), 0 4px 12px rgba(192, 132, 252, 0.16) !important;
+}
+.app-shell.minecraft-end .mobile-bottom-nav--five > button.is-center-home:not(.on) svg {
+  color: #dcd79e !important;
+}
 
 /* Dimension sticker sizing (Nether & The End) + Steve sitting in Theme Studio */
 .anime-theme-sticker--mc-portal { width: 48px !important; height: 64px !important; }
