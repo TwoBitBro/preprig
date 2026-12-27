@@ -42,6 +42,25 @@ function isComicsTheme(id: string): boolean {
   return id === "spiderverse" || id === "gotham-noir";
 }
 
+const PREVIEW_STICKERS: Record<string, { src: string; wide?: boolean }> = {
+  "minecraft-end": { src: "/images/gaming/mc-end-portal.png" },
+  "minecraft-nether": { src: "/images/gaming/mc-nether-portal.png" },
+  minecraft: { src: "/images/gaming/mc-pickaxe.png" },
+  cyberpunk: { src: "/images/gaming/cp-logo.png", wide: true },
+  spiderverse: { src: "/images/comics/spidey-drip.png" },
+  "gotham-noir": { src: "/images/comics/gotham-drip.png" },
+  naruto: { src: "/images/naruto/naruto-emblem.png" },
+  "one-piece": { src: "/images/one-piece/op-hat.png" },
+  bleach: { src: "/images/bleach/bleach-blade.png" },
+  aot: { src: "/images/aot/the-yegar-transparent.png" },
+  "demon-slayer-tanjiro": { src: "/images/demon-slayer/bgclear_transparent_600x600.png" },
+  army: { src: "/images/bts/bts-army-orbit.png" },
+  "army-love-yourself": { src: "/images/bts/bts-pastel-logo.png" },
+  "army-map-soul": { src: "/images/bts/bts-army-orbit.png" },
+  "army-spring-day": { src: "/images/bts/bts-pastel-logo.png" },
+  "army-dynamite": { src: "/images/bts/bts-black-logo.png" },
+};
+
 export default function ThemeStudio({
   themes,
   selectedId,
@@ -149,12 +168,13 @@ export default function ThemeStudio({
                       : item.colors.accent,
                   }}
                 >
-                  {item.id === "minecraft-end" && <img src="/images/gaming/mc-end-portal.png" alt="" className="theme-preview-sticker" />}
-                  {item.id === "minecraft-nether" && <img src="/images/gaming/mc-nether-portal.png" alt="" className="theme-preview-sticker" />}
-                  {item.id === "minecraft" && <img src="/images/gaming/mc-pickaxe.png" alt="" className="theme-preview-sticker" />}
-                  {item.id === "cyberpunk" && <img src="/images/gaming/cp-logo.png" alt="" className="theme-preview-sticker theme-preview-sticker--wide" />}
-                  {item.id === "spiderverse" && <img src="/images/comics/spidey-drip.png" alt="" className="theme-preview-sticker" />}
-                  {item.id === "gotham-noir" && <img src="/images/comics/gotham-drip.png" alt="" className="theme-preview-sticker" />}
+                  {PREVIEW_STICKERS[item.id] && (
+                    <img
+                      src={PREVIEW_STICKERS[item.id].src}
+                      alt=""
+                      className={`theme-preview-sticker${PREVIEW_STICKERS[item.id].wide ? " theme-preview-sticker--wide" : ""}`}
+                    />
+                  )}
                 </i>
                 <i className="theme-preview-title" style={{ backgroundColor: item.colors.text }} />
                 <span className="theme-preview-stats">
