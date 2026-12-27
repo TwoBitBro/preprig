@@ -4893,3 +4893,14 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   padding: 10px 12px;
   vertical-align: middle;
 }
+
+/* AI main column: answer appears directly below prompt + auto-scrolls cleanly */
+.ai-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.ai-main-col .answer-panel {
+  scroll-margin-top: 76px;
+}
