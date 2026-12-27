@@ -141,7 +141,21 @@ export default function ThemeStudio({
             <div className={`theme-dashboard-preview ${item.id}`} style={{ backgroundColor: item.colors.background, color: item.colors.text, borderColor: item.colors.border }} aria-hidden="true">
               <span className="theme-preview-main">
                 <i className="theme-preview-top" style={{ backgroundColor: item.colors.surface, borderColor: item.colors.border }} />
-                <i className="theme-preview-banner" style={{ background: item.category === "special" ? `linear-gradient(110deg, ${item.colors.accent}, ${item.colors.surface})` : item.colors.accent }} />
+                <i
+                  className="theme-preview-banner"
+                  style={{
+                    background: item.category === "special"
+                      ? `linear-gradient(115deg, ${item.colors.accent} 0%, ${item.colors.secondary} 48%, ${item.colors.surface} 100%)`
+                      : item.colors.accent,
+                  }}
+                >
+                  {item.id === "minecraft-end" && <img src="/images/gaming/mc-end-portal.png" alt="" className="theme-preview-sticker" />}
+                  {item.id === "minecraft-nether" && <img src="/images/gaming/mc-nether-portal.png" alt="" className="theme-preview-sticker" />}
+                  {item.id === "minecraft" && <img src="/images/gaming/mc-pickaxe.png" alt="" className="theme-preview-sticker" />}
+                  {item.id === "cyberpunk" && <img src="/images/gaming/cp-logo.png" alt="" className="theme-preview-sticker theme-preview-sticker--wide" />}
+                  {item.id === "spiderverse" && <img src="/images/comics/spidey-drip.png" alt="" className="theme-preview-sticker" />}
+                  {item.id === "gotham-noir" && <img src="/images/comics/gotham-drip.png" alt="" className="theme-preview-sticker" />}
+                </i>
                 <i className="theme-preview-title" style={{ backgroundColor: item.colors.text }} />
                 <span className="theme-preview-stats">
                   <i style={{ backgroundColor: item.colors.surface, borderColor: item.colors.border }}><b style={{ backgroundColor: item.colors.accent }} /></i>

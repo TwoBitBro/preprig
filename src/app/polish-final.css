@@ -5114,6 +5114,39 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 }
 .mc-clear-mob--blaze { width: 40px; height: 46px; }
 .mc-clear-mob--dragon { width: 58px; height: 52px; }
+
+/* Upgraded Theme Studio Special Edition preview cards (3-color banner + crisp mini sticker + clean badge) */
+.theme-preview-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
+.theme-preview-sticker {
+  height: 82%;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+.theme-preview-sticker--wide {
+  height: 62%;
+  max-width: 58%;
+}
+.theme-dashboard-preview .army-preview-mark {
+  top: 7px !important;
+  right: 8px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  background: rgba(0, 0, 0, 0.52) !important;
+  color: #f8fafc !important;
+  line-height: 1.2 !important;
+}
 @media (max-width: 600px) {
   .mc-dim-mob--wither { width: 52px; height: 56px; }
   .mc-dim-mob--shulker { width: 46px; height: 46px; }
