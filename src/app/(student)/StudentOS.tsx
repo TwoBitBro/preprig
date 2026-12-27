@@ -2294,12 +2294,7 @@ export default function Home() {
                     <b>{items.length} items</b>
                   </div>
                 </div>
-                <div style={{ position: "relative" }}>
-                  {theme === "minecraft-nether" && (
-                    <img src="/images/gaming/mc-blaze.png" alt="" aria-hidden="true" className="mc-settings-blaze" />
-                  )}
-                  <BackupManager onStatus={setStatus} authUser={authUser} />
-                </div>
+                <BackupManager onStatus={setStatus} authUser={authUser} />
                 <div className="settings-row">
                   <span><b>Legal policies</b><small>Review how Student OS protects your data and terms of use.</small></span>
                   <div className="demon-slayer-alert-actions">
@@ -2311,7 +2306,15 @@ export default function Home() {
                   <span><b>Clear this device</b><small>Permanently remove local study data from this browser.</small></span>
                   <div className="demon-slayer-alert-actions">
                     <DemonSlayerThemeStickers themeId={theme} placement="nezuko"/>
+                  <div className="mc-clear-data-wrap">
+                    {theme === "minecraft-nether" && (
+                      <img src="/images/gaming/mc-blaze.png" alt="" aria-hidden="true" className="mc-clear-mob mc-clear-mob--blaze" />
+                    )}
+                    {theme === "minecraft-end" && (
+                      <img src="/images/gaming/mc-ender-dragon.png" alt="" aria-hidden="true" className="mc-clear-mob mc-clear-mob--dragon" />
+                    )}
                     <button className="danger-button" onClick={clearLocalData}>Clear data</button>
+                  </div>
                   </div>
                 </div>
               </section>
@@ -2369,9 +2372,6 @@ export default function Home() {
             <div style={{ marginTop: 14, position: "relative" }}>
               {theme === "minecraft-nether" && (
                 <img src="/images/gaming/mc-ghast.png" alt="" aria-hidden="true" className="mc-settings-ghast" />
-              )}
-              {theme === "minecraft-end" && (
-                <img src="/images/gaming/mc-ender-dragon.png" alt="" aria-hidden="true" className="mc-settings-dragon" />
               )}
               <AppLanguageCard
                 onChange={(next: AppLanguage) => {

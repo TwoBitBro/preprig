@@ -4957,38 +4957,39 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 .app-shell.minecraft-nether .sujo-robot { background: linear-gradient(135deg, #f97316, #ef4444) !important; color: #fff !important; }
 .app-shell.minecraft-nether .dash-v2-kpi { position: relative !important; overflow: visible !important; }
 
-/* 1c. Minecraft · The End (Void obsidian + Ender magenta + End-portal teal!) */
+/* 1c. Minecraft · The End (Obsidian End Sky + Ender Violet + Pale End Stone!) */
 .app-shell.minecraft-end {
-  --bg: #0d0914;
-  --panel: #171022;
-  --panel-2: #1f162e;
-  --surface: #1b1328;
-  --surface-hover: #261b38;
-  --line: #3d295c;
-  --line-soft: #2e1f47;
-  --text: #f6f2ff;
-  --muted: #cec0e6;
-  --quiet: #9c8bb8;
+  --bg: #0e0a15;
+  --panel: #191323;
+  --panel-2: #221b30;
+  --surface: #1d1629;
+  --surface-hover: #292038;
+  --line: #4d4660;
+  --line-soft: #362e49;
+  --text: #f2efda;
+  --muted: #d6cfa6;
+  --quiet: #a39b78;
   --purple: #c084fc;
   --purple-hi: #d8b4fe;
-  --blue: #2dd4bf;
-  --teal: #2dd4bf;
-  --amber: #e5dfa8;
+  --blue: #dcd79e;
+  --teal: #57c5b6;
+  --amber: #dcd79e;
   --craft-accent: #c084fc;
-  --craft-accent-ink: #12081c;
-  --craft-accent-soft: rgba(192, 132, 252, 0.18);
-  --craft-hairline: rgba(192, 132, 252, 0.32);
-  --craft-surface-subtle: #120c1c;
-  background: radial-gradient(ellipse at 14% 8%, rgba(192, 132, 252, 0.18), transparent 42%), radial-gradient(ellipse at 86% 12%, rgba(45, 212, 191, 0.14), transparent 38%), radial-gradient(ellipse at 50% 96%, rgba(229, 223, 168, 0.08), transparent 42%), #0d0914 !important;
+  --craft-accent-ink: #12091c;
+  --craft-accent-soft: rgba(192, 132, 252, 0.16);
+  --craft-hairline: rgba(220, 215, 158, 0.28);
+  --craft-surface-subtle: #140f1e;
+  background: radial-gradient(ellipse at 14% 8%, rgba(192, 132, 252, 0.17), transparent 42%), radial-gradient(ellipse at 86% 12%, rgba(220, 215, 158, 0.11), transparent 38%), radial-gradient(ellipse at 50% 96%, rgba(87, 197, 182, 0.09), transparent 42%), #0e0a15 !important;
 }
-.app-shell.minecraft-end .sidebar { background: linear-gradient(180deg, #120c1c, #09060f) !important; border-right-color: rgba(192, 132, 252, 0.3) !important; }
-.app-shell.minecraft-end .studio-topbar { background: rgba(13, 9, 20, 0.94) !important; border-bottom-color: rgba(192, 132, 252, 0.26) !important; }
-.app-shell.minecraft-end .brand-mark { background: linear-gradient(145deg, #c084fc, #2dd4bf) !important; color: #12081c !important; }
+.app-shell.minecraft-end .sidebar { background: linear-gradient(180deg, #130e1c, #0a0710) !important; border-right-color: rgba(220, 215, 158, 0.26) !important; }
+.app-shell.minecraft-end .studio-topbar { background: rgba(14, 10, 21, 0.94) !important; border-bottom-color: rgba(220, 215, 158, 0.22) !important; }
+.app-shell.minecraft-end .brand-mark { background: linear-gradient(145deg, #c084fc, #dcd79e) !important; color: #12091c !important; }
 .app-shell.minecraft-end .primary-btn { background: linear-gradient(135deg, #c084fc, #9333ea) !important; border-color: #d8b4fe !important; color: #fff !important; }
-.app-shell.minecraft-end .surface, .app-shell.minecraft-end .theme-card { border-color: rgba(192, 132, 252, 0.26) !important; background-color: #171022 !important; }
-.app-shell.minecraft-end .theme-card.active { border-color: #c084fc !important; box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.46) !important; }
-.app-shell.minecraft-end .nav-link.active { background: linear-gradient(100deg, rgba(192, 132, 252, 0.24), rgba(45, 212, 191, 0.1)) !important; box-shadow: inset 3px 0 #c084fc !important; }
-.app-shell.minecraft-end .sujo-robot { background: linear-gradient(135deg, #c084fc, #2dd4bf) !important; color: #12081c !important; }
+.app-shell.minecraft-end .surface, .app-shell.minecraft-end .theme-card { border-color: rgba(220, 215, 158, 0.24) !important; background-color: #191323 !important; }
+.app-shell.minecraft-end .theme-card.active { border-color: #dcd79e !important; box-shadow: 0 0 0 2px rgba(220, 215, 158, 0.42) !important; }
+.app-shell.minecraft-end .nav-link.active { background: linear-gradient(100deg, rgba(192, 132, 252, 0.24), rgba(220, 215, 158, 0.1)) !important; box-shadow: inset 3px 0 #dcd79e !important; }
+.app-shell.minecraft-end .eyebrow { color: #dcd79e !important; }
+.app-shell.minecraft-end .sujo-robot { background: linear-gradient(135deg, #c084fc, #dcd79e) !important; color: #12091c !important; }
 .app-shell.minecraft-end .dash-v2-kpi { position: relative !important; overflow: visible !important; }
 
 /* Dimension sticker sizing (Nether & The End) + Steve sitting in Theme Studio */
@@ -5062,28 +5063,18 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   z-index: 3;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.48));
 }
-.mc-settings-blaze {
-  position: absolute;
-  top: -20px;
-  right: 16px;
-  width: 48px;
-  height: 56px;
+.mc-clear-data-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.mc-clear-mob {
   object-fit: contain;
   pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 6px 12px rgba(249, 115, 22, 0.45));
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
 }
-.mc-settings-dragon {
-  position: absolute;
-  top: -28px;
-  right: 14px;
-  width: 68px;
-  height: 62px;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 6px 14px rgba(192, 132, 252, 0.45));
-}
+.mc-clear-mob--blaze { width: 40px; height: 46px; }
+.mc-clear-mob--dragon { width: 58px; height: 52px; }
 @media (max-width: 600px) {
   .mc-dim-mob--wither { width: 52px; height: 56px; }
   .mc-dim-mob--shulker { width: 46px; height: 46px; }

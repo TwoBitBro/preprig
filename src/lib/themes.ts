@@ -37,7 +37,7 @@ export const themes: ThemeOption[] = [
   { id: "bleach", name: "Bleach · Bankai", category: "special", colors: { background: "#08090C", surface: "#11141B", accent: "#38BDF8", secondary: "#DC2626", text: "#F1F5F9", border: "#1E3A5F" } },
   { id: "minecraft", name: "Minecraft · Overworld", category: "special", colors: { background: "#161b14", surface: "#20271d", accent: "#5ec94f", secondary: "#4ee1e8", text: "#f4f7f1", border: "#354632" } },
   { id: "minecraft-nether", name: "Minecraft · Nether", category: "special", colors: { background: "#190b0c", surface: "#261114", accent: "#f97316", secondary: "#ef4444", text: "#fff4ed", border: "#5c2123" } },
-  { id: "minecraft-end", name: "Minecraft · The End", category: "special", colors: { background: "#0d0914", surface: "#171022", accent: "#c084fc", secondary: "#2dd4bf", text: "#f6f2ff", border: "#3d295c" } },
+  { id: "minecraft-end", name: "Minecraft · The End", category: "special", colors: { background: "#0e0a15", surface: "#191323", accent: "#c084fc", secondary: "#dcd79e", text: "#f2efda", border: "#4d4660" } },
   { id: "cyberpunk", name: "Cyberpunk · Night City", category: "special", colors: { background: "#0a0c14", surface: "#131624", accent: "#fcee0a", secondary: "#00f0ff", text: "#f8fafc", border: "#2a304d" } },
   { id: "spiderverse", name: "Spider-Verse · Brooklyn", category: "special", colors: { background: "#0b0e1c", surface: "#13182e", accent: "#ef233c", secondary: "#00bbf9", text: "#f8fafc", border: "#263156" } },
   { id: "gotham-noir", name: "Gotham Noir · Signal", category: "special", colors: { background: "#0c0e13", surface: "#151821", accent: "#f5c518", secondary: "#8ea4c8", text: "#f3f4f6", border: "#262b38" } },
