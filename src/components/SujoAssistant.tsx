@@ -661,8 +661,15 @@ export default function SujoAssistant({
 
     stopSpeech();
     const baseText = composer;
+    const dictationLang = voiceLang.startsWith("bn")
+      ? "bn-BD"
+      : voiceLang.startsWith("hi")
+        ? "hi-IN"
+        : voiceLang.startsWith("en")
+          ? "en-US"
+          : "auto";
     await studentOSVoiceDictation.start({
-      language: "auto",
+      language: dictationLang,
       mode: "smart",
       callbacks: {
         onStateChange: (next) => {

@@ -56,6 +56,15 @@ function buildLanguageHint(lang: string): string {
   return "Auto-detect the spoken language (English, Bengali/বাংলা, Banglish, Hindi/हिन्दी, or Hinglish). Preserve the original language and script. Keep technical terms, names, and numbers exact. Do NOT translate.";
 }
 
+function buildWhisperPrompt(lang: string): string {
+  const clean = (lang || "auto").toLowerCase();
+  if (clean.startsWith("bn")) return "বাংলা বা Banglish study question. বাংলা এবং English শব্দ ঠিকভাবে লিখুন।";
+  if (clean === "banglish") return "Banglish study question written in English letters mixed with English terms.";
+  if (clean.startsWith("hi")) return "हिन्दी या Hinglish study question. Preserve Hindi and English technical words.";
+  if (clean.startsWith("en")) return "Clear English student study question with punctuation.";
+  return "Student study question in English, বাংলা (Bengali), Banglish, हिन्दी (Hindi), or Hinglish.";
+}
+
 async function transcribeWithGroq(
   audioFile: File,
   language: string,
@@ -69,13 +78,14 @@ async function transcribeWithGroq(
   form.append("model", model);
   form.append("response_format", "json");
   form.append("temperature", "0");
+  form.append("prompt", buildWhisperPrompt(language));
   const langCode = language.toLowerCase().slice(0, 2);
   if (["en", "bn", "hi"].includes(langCode)) {
     form.append("language", langCode);
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 10000);
   let res: Response;
   try {
     res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
@@ -113,7 +123,7 @@ async function transcribeWithGemini(
   ].join(" ");
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
+  const timer = setTimeout(() => controller.abort(), 12000);
   let res: Response;
   try {
     res = await fetch(

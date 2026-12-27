@@ -6163,3 +6163,11 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
     width: 54px;
   }
 }
+
+/* Mobile drawer safe-area fallback (works alongside native Android WindowInsets padding) */
+@media (max-width: 780px) {
+  .sidebar {
+    padding-top: max(10px, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

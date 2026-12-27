@@ -131,9 +131,9 @@ export async function generateWithProvider(provider: ProviderId, featureInstruct
   const systemPrompt = persona === "sujo" ? sujoSafety : studyOnlySafety;
   if (provider === "gemini") return generateGemini(featureInstruction, prompt, file, systemPrompt);
   if (provider === "openrouter") return generateOpenRouter(featureInstruction, prompt, file, systemPrompt);
-  if (provider === "groq") return generateGroqModel(process.env.GROQ_SUJO_MODEL || "qwen/qwen3.8-27b", featureInstruction, prompt, systemPrompt);
-  if (provider === "groq_backup") return generateGroqModel(process.env.GROQ_SUJO_BACKUP_MODEL || "openai/gpt-oss-120b", featureInstruction, prompt, systemPrompt);
-  if (provider === "groq_study") return generateGroqModel(process.env.GROQ_STUDY_MODEL || "openai/gpt-oss-20b", featureInstruction, prompt, systemPrompt);
+  if (provider === "groq") return generateGroqModel(process.env.GROQ_SUJO_MODEL || "qwen/qwen3.8-27b", featureInstruction, prompt, systemPrompt, 8000, 1024);
+  if (provider === "groq_backup") return generateGroqModel(process.env.GROQ_SUJO_BACKUP_MODEL || "openai/gpt-oss-120b", featureInstruction, prompt, systemPrompt, 8000, 1024);
+  if (provider === "groq_study") return generateGroqModel(process.env.GROQ_STUDY_MODEL || "openai/gpt-oss-20b", featureInstruction, prompt, systemPrompt, 14000, 4096);
   throw new Error("Unsupported AI provider.");
 }
 
@@ -296,6 +296,8 @@ async function generateOpenAICompatible(
   featureInstruction: string,
   prompt: string,
   file?: StudyFile,
+  timeoutMs = 14000,
+  maxTokens = 4096,
 ): Promise<AIResult> {
   const userText = `${featureInstruction}\n${file ? `File attached: ${file.name}.\n` : ""}Student request: ${prompt || "Use the uploaded material."}`;
   const userContent = file && file.mimeType.startsWith("image/")
@@ -306,7 +308,7 @@ async function generateOpenAICompatible(
     : userText;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 14000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   let response: Response;
   try {
     response = await fetch(endpoint, {
@@ -323,7 +325,7 @@ async function generateOpenAICompatible(
           { role: "user", content: userContent },
         ],
         temperature: 0.55,
-        max_tokens: 4096,
+        max_tokens: maxTokens,
       }),
     });
   } finally {
@@ -353,7 +355,14 @@ async function generateOpenAICompatible(
   };
 }
 
-async function generateGroqModel(model: string, featureInstruction: string, prompt: string, systemPrompt: string): Promise<AIResult> {
+async function generateGroqModel(
+  model: string,
+  featureInstruction: string,
+  prompt: string,
+  systemPrompt: string,
+  timeoutMs = 14000,
+  maxTokens = 4096,
+): Promise<AIResult> {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error("PROVIDER_NOT_CONFIGURED");
   return generateOpenAICompatible(
@@ -364,5 +373,8 @@ async function generateGroqModel(model: string, featureInstruction: string, prom
     systemPrompt,
     featureInstruction,
     prompt,
+    undefined,
+    timeoutMs,
+    maxTokens,
   );
 }

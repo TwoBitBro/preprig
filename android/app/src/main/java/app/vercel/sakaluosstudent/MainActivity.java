@@ -3,10 +3,12 @@ package app.vercel.sakaluosstudent;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.webkit.PermissionRequest;
 import android.webkit.WebView;
 
@@ -14,6 +16,11 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebChromeClient;
@@ -32,6 +39,29 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(NativeBackupPlugin.class);
         registerPlugin(NativeSpeechPlugin.class);
         super.onCreate(savedInstanceState);
+
+        // Enforce proper safe-area padding on Android 15+ edge-to-edge so status bar
+        // and 3-button / gesture nav bar NEVER overlap sidebar, topbar, or footer.
+        View rootContent = findViewById(android.R.id.content);
+        if (rootContent != null) {
+            rootContent.setBackgroundColor(Color.parseColor("#0b0f0c"));
+            ViewCompat.setOnApplyWindowInsetsListener(rootContent, (view, windowInsets) -> {
+                Insets bars = windowInsets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                );
+                Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+                int bottom = Math.max(bars.bottom, ime.bottom);
+                view.setPadding(bars.left, bars.top, bars.right, bottom);
+                return WindowInsetsCompat.CONSUMED;
+            });
+            ViewCompat.requestApplyInsets(rootContent);
+        }
+        WindowInsetsControllerCompat insetsController =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (insetsController != null) {
+            insetsController.setAppearanceLightStatusBars(false);
+            insetsController.setAppearanceLightNavigationBars(false);
+        }
 
         if (getBridge() != null && getBridge().getWebView() != null) {
             WebView webView = getBridge().getWebView();
