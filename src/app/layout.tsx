@@ -38,7 +38,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: {
-    google: "reUsvrG6lFf33oo_WVhvoxtI8KQR9fXN6qAyw0ceCz4",
+    google: [
+      "reUsvrG6lFf33oo_WVhvoxtI8KQR9fXN6qAyw0ceCz4",
+      "9v4mBuiITQl-Om1kJaK2G8rdpOYEA-epfWwBtkq8MFE",
+    ],
   },
   openGraph: {
     type: "website",
