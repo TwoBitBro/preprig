@@ -4684,3 +4684,212 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   font-size: 14px !important;
   border-radius: 12px !important;
 }
+
+/* ============================================================
+   BATCH 2: OCD-GRADE UNIFORM ALIGNMENT & POLISH
+   Applies to ALL inner .tool-page sections (Timetable, To-do,
+   Syllabus, Mistake Notebook, Vocabulary, Notes, Flashcards,
+   Library, Analytics, Wellness, Resources, Career, Community,
+   Notifications, Settings).
+   Leaves Dashboard (.dashboard-page) & Sujo chat untouched.
+   ============================================================ */
+
+/* 1. Uniform outer rhythm & strict box-sizing */
+.page-content.tool-page,
+.page-content.tool-page * {
+  box-sizing: border-box;
+}
+.page-content.tool-page {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 901px) {
+  .page-content.tool-page {
+    gap: 16px;
+  }
+}
+
+/* 2. Crisp aligned page headers (title left, badge/CTA right) */
+.page-content.tool-page .tool-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 2px !important;
+}
+.page-content.tool-page .tool-heading > div {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.page-content.tool-page .tool-heading .eyebrow {
+  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.08em;
+}
+.page-content.tool-page .tool-heading h1 {
+  margin: 0 0 4px;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+.page-content.tool-page .tool-heading p {
+  margin: 0;
+  max-width: 64ch;
+  line-height: 1.42;
+}
+
+/* 3. Uniform surface card geometry */
+.page-content.tool-page .surface {
+  border-radius: 18px !important;
+  border: 1px solid var(--craft-hairline) !important;
+  padding: 16px !important;
+}
+@media (max-width: 720px) {
+  .page-content.tool-page .surface {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* 4. Uniform section headers inside cards */
+.page-content.tool-page .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.page-content.tool-page .section-head h2,
+.page-content.tool-page .section-head h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+.page-content.tool-page .section-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-bottom: 2px;
+}
+
+/* 5. Uniform 44px input / select / textarea geometry */
+.page-content.tool-page input[type="text"],
+.page-content.tool-page input[type="number"],
+.page-content.tool-page input[type="search"],
+.page-content.tool-page input[type="email"],
+.page-content.tool-page input[type="date"],
+.page-content.tool-page input[type="time"],
+.page-content.tool-page input[type="url"],
+.page-content.tool-page select {
+  min-height: 44px;
+  height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.25;
+  width: 100%;
+  max-width: 100%;
+}
+.page-content.tool-page textarea {
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14px;
+  line-height: 1.48;
+  width: 100%;
+  max-width: 100%;
+}
+.page-content.tool-page label {
+  font-size: 13px;
+  line-height: 1.3;
+  min-width: 0;
+}
+.page-content.tool-page form {
+  min-width: 0;
+}
+
+/* 6. Uniform button heights, radii & icon alignment */
+.page-content.tool-page .primary-btn,
+.page-content.tool-page .subtle-button,
+.page-content.tool-page .save-button {
+  min-height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 7. Clean symmetrical spacing for multi-column tool layouts */
+.page-content.tool-page .planner-layout,
+.page-content.tool-page .settings-grid,
+.page-content.tool-page .library-grid,
+.page-content.tool-page .analytics-grid,
+.page-content.tool-page .kpi-grid {
+  gap: 14px !important;
+  align-items: start;
+}
+@media (min-width: 901px) {
+  .page-content.tool-page .planner-layout,
+  .page-content.tool-page .settings-grid,
+  .page-content.tool-page .library-grid,
+  .page-content.tool-page .analytics-grid,
+  .page-content.tool-page .kpi-grid {
+    gap: 16px !important;
+  }
+}
+
+/* 8. Horizontal alignment & clean scrolling for filter/tab strips */
+.page-content.tool-page .filter-row,
+.page-content.tool-page .chip-row,
+.page-content.tool-page .tab-row,
+.page-content.tool-page .ai-source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .page-content.tool-page .tab-row,
+  .page-content.tool-page .ai-source-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .page-content.tool-page .tab-row::-webkit-scrollbar,
+  .page-content.tool-page .ai-source-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 9. Clean, zero-overflow empty states & tables */
+.page-content.tool-page .module-placeholder {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 20px !important;
+}
+.page-content.tool-page table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.page-content.tool-page th,
+.page-content.tool-page td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
