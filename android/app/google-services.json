@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "881036918245",
+    "project_id": "com-example-studentos-962e2",
+    "storage_bucket": "com-example-studentos-962e2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881036918245:android:bc11d46edc5adca2a9030c",
+        "android_client_info": {
+          "package_name": "app.vercel.sakaluosstudent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCD8v1qdyeKoTTCbiPCqNvQjvGBvPUuzao"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

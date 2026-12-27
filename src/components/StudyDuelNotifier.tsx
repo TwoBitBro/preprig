@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import {
+  getNativeFcmToken,
   isAndroidNativeNotificationsAvailable,
   showNativeNotification,
 } from "@/lib/native-notifications";
@@ -80,6 +81,27 @@ export default function StudyDuelNotifier({
     if (!userId || !isSupabaseConfigured()) return;
     const supabase = createSupabaseBrowserClient();
     let active = true;
+
+    // Register this Android device's FCM token in Supabase so closed-app pushes reach it.
+    if (isAndroidNativeNotificationsAvailable()) {
+      void (async () => {
+        const token = await getNativeFcmToken();
+        if (!active || !token) return;
+        try {
+          await supabase.from("device_tokens").upsert(
+            {
+              user_id: userId,
+              token,
+              platform: "android",
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id,token" },
+          );
+        } catch {
+          // Ignore transient offline token sync errors.
+        }
+      })();
+    }
 
     const notifyRow = (row: {
       id?: string;

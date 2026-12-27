@@ -23,6 +23,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 @CapacitorPlugin(
     name = "NativeNotifications",
@@ -233,5 +234,34 @@ public class NativeNotificationsPlugin extends Plugin {
         JSObject res = new JSObject();
         res.put("saved", true);
         call.resolve(res);
+    }
+
+    @PluginMethod
+    public void getFcmToken(PluginCall call) {
+        try {
+            FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    JSObject res = new JSObject();
+                    if (task.isSuccessful() && task.getResult() != null) {
+                        String token = task.getResult();
+                        getContext()
+                            .getSharedPreferences(StudentOsMessagingService.PREFS_NAME, Context.MODE_PRIVATE)
+                            .edit()
+                            .putString(StudentOsMessagingService.KEY_TOKEN, token)
+                            .apply();
+                        res.put("token", token);
+                    } else {
+                        String cached = getContext()
+                            .getSharedPreferences(StudentOsMessagingService.PREFS_NAME, Context.MODE_PRIVATE)
+                            .getString(StudentOsMessagingService.KEY_TOKEN, "");
+                        res.put("token", cached == null ? "" : cached);
+                    }
+                    call.resolve(res);
+                });
+        } catch (Exception ex) {
+            JSObject res = new JSObject();
+            res.put("token", "");
+            call.resolve(res);
+        }
     }
 }
