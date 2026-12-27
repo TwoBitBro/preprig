@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AIAnswer from "@/components/AIAnswer";
 import VisualStudyOutput from "@/components/VisualStudyOutput";
+import LazyStudyDiagram from "@/components/LazyStudyDiagram";
 import SujoLiveModal from "@/components/SujoLiveModal";
 import type { SujoLiveTurn } from "@/lib/sujo-live-client";
 import { readAPIResponse } from "@/lib/api-client";
@@ -955,6 +956,7 @@ export default function SujoAssistant({
                     {msg.role === "assistant" ? (
                       <>
                         <VisualStudyOutput content={msg.content} visualMode={msg.visualMode} disableImageRef />
+                        <LazyStudyDiagram content={msg.content} enabled={msg.visualMode === "diagram"} />
                         <AIAnswer content={msg.content} />
                       </>
                     ) : <p>{msg.content}</p>}
