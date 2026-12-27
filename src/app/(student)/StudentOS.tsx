@@ -1679,6 +1679,7 @@ export default function Home() {
                   <span>Library</span>
                   <strong>{items.length}</strong>
                   <small>Saved items</small>
+                  {theme === "minecraft" && <img src="/images/gaming/mc-bookshelf.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--bookshelf" />}
                 </button>
               </div>
 
