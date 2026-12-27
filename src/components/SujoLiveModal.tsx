@@ -6,6 +6,7 @@ import {
   SujoLiveClient,
   type SujoLiveState,
   type SujoLiveTurn,
+  type SujoNoiseMode,
 } from "@/lib/sujo-live-client";
 
 const STATE_LABELS: Record<SujoLiveState, string> = {
@@ -44,6 +45,10 @@ export default function SujoLiveModal({
   const [turns, setTurns] = useState<SujoLiveTurn[]>([]);
   const [error, setError] = useState("");
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [noiseMode, setNoiseMode] = useState<SujoNoiseMode>(() => {
+    if (typeof window === "undefined") return "balanced";
+    return window.localStorage.getItem("sujo-live-noise-mode") === "strict" ? "strict" : "balanced";
+  });
 
   const clientRef = useRef<SujoLiveClient | null>(null);
   const orbRef = useRef<HTMLDivElement | null>(null);
@@ -79,6 +84,7 @@ export default function SujoLiveModal({
         orbRef.current.style.setProperty("--live-scale", scale.toFixed(3));
       },
     });
+    client.setNoiseMode(noiseMode);
     clientRef.current = client;
 
     return () => {
@@ -126,6 +132,17 @@ export default function SujoLiveModal({
     const next = !muted;
     setMuted(next);
     clientRef.current?.setMuted(next);
+  }
+
+  function handleToggleNoiseMode() {
+    const next: SujoNoiseMode = noiseMode === "balanced" ? "strict" : "balanced";
+    setNoiseMode(next);
+    clientRef.current?.setNoiseMode(next);
+    try {
+      window.localStorage.setItem("sujo-live-noise-mode", next);
+    } catch {
+      // Ignore storage errors.
+    }
   }
 
   function handleEnd() {
@@ -274,6 +291,16 @@ export default function SujoLiveModal({
             Interrupt
           </button>
         )}
+
+        <button
+          type="button"
+          className={`sujo-live-ctl${noiseMode === "strict" ? " is-active" : ""}`}
+          onClick={handleToggleNoiseMode}
+          title={noiseMode === "strict" ? "Strict noise filter: noisy room mode" : "Balanced noise filter: normal room"}
+          aria-pressed={noiseMode === "strict"}
+        >
+          {noiseMode === "strict" ? "Filter: Strict" : "Filter: Balanced"}
+        </button>
 
         <button
           type="button"

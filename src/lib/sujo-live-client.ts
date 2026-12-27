@@ -1,3 +1,5 @@
+export type SujoNoiseMode = "balanced" | "strict";
+
 export type SujoLiveState =
   | "idle"
   | "connecting"
@@ -111,6 +113,10 @@ export class SujoLiveClient {
   private interruptedTimer: number | null = null;
   private resumeMicAfterMs = 0;
   private turnCompleteSeen = false;
+  private noiseMode: SujoNoiseMode = "balanced";
+  private noiseFloor = 0.008;
+  private speechStreak = 0;
+  private gateOpenUntilMs = 0;
 
   private turns: SujoLiveTurn[] = [];
   private currentUserBuf = "";
@@ -140,6 +146,16 @@ export class SujoLiveClient {
     this.micStream?.getAudioTracks().forEach((track) => {
       track.enabled = !muted;
     });
+  }
+
+  public setNoiseMode(mode: SujoNoiseMode) {
+    this.noiseMode = mode;
+    this.speechStreak = 0;
+    this.gateOpenUntilMs = 0;
+  }
+
+  public getNoiseMode(): SujoNoiseMode {
+    return this.noiseMode;
   }
 
   public getTurns(): SujoLiveTurn[] {
@@ -371,16 +387,46 @@ export class SujoLiveClient {
       }
       const inputData = event.inputBuffer.getChannelData(0);
 
-      // Throttled mic RMS level for orb visualizer (~16fps max to avoid React churn).
-      if (this.callbacks.onAudioLevel) {
-        const now = performance.now();
-        if (now - this.lastLevelEmit > 90) {
-          let sum = 0;
-          for (let i = 0; i < inputData.length; i += 8) sum += inputData[i] * inputData[i];
-          const rms = Math.sqrt(sum / (inputData.length / 8));
-          this.callbacks.onAudioLevel(Math.min(1, rms * 5));
-          this.lastLevelEmit = now;
+      // Compute chunk RMS energy for adaptive noise gate + orb visualizer.
+      let sum = 0;
+      const step = 4;
+      let count = 0;
+      for (let i = 0; i < inputData.length; i += step) {
+        sum += inputData[i] * inputData[i];
+        count += 1;
+      }
+      const rms = count ? Math.sqrt(sum / count) : 0;
+
+      // Adaptive room noise floor: drops quickly when quiet, rises slowly on steady hum (fan/AC).
+      const isStrict = this.noiseMode === "strict";
+      const minSpeechFloor = isStrict ? 0.042 : 0.022;
+      const ratio = isStrict ? 3.8 : 2.6;
+      const threshold = Math.max(minSpeechFloor, this.noiseFloor * ratio);
+      const nowMs = performance.now();
+
+      if (rms < threshold * 0.85) {
+        this.noiseFloor = this.noiseFloor * 0.94 + rms * 0.06;
+        this.speechStreak = 0;
+      } else if (rms >= threshold) {
+        this.speechStreak += 1;
+        // Require ~190ms (3 consecutive 64ms chunks) of real voice to open the gate.
+        // Instantly blocks clicks, desk taps, coughs, and brief background noises.
+        if (this.speechStreak >= 3 || nowMs < this.gateOpenUntilMs) {
+          this.gateOpenUntilMs = nowMs + 700; // 700ms hangover keeps pauses/endings natural.
         }
+      }
+
+      const gateOpen = nowMs < this.gateOpenUntilMs;
+
+      // Throttled mic level for orb visualizer (~11fps max).
+      if (this.callbacks.onAudioLevel && nowMs - this.lastLevelEmit > 90) {
+        this.callbacks.onAudioLevel(gateOpen ? Math.min(1, rms * 5) : Math.min(0.08, rms * 1.5));
+        this.lastLevelEmit = nowMs;
+      }
+
+      // Skip sending silent/background-noise chunks so Gemini Live never replies to room noise.
+      if (!gateOpen) {
+        return;
       }
 
       const pcm = floatToInt16PCM(inputData, inputCtx.sampleRate, INPUT_SAMPLE_RATE);
