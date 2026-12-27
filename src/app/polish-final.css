@@ -3806,36 +3806,63 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   margin-top: 4px;
 }
 
-/* 5-item balanced mobile bottom nav: Tasks | Focus Mode | Dashboard (center) | Notes | More */
+/* 5-item balanced mobile bottom nav: Tasks | Focus Mode | Dashboard (center home anchor) | Notes | More */
 .mobile-bottom-nav--five {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   align-items: center !important;
-  gap: 2px !important;
+  gap: 4px !important;
   padding: 6px 8px max(8px, env(safe-area-inset-bottom, 8px)) !important;
 }
 .mobile-bottom-nav--five > button {
+  position: relative !important;
   min-width: 0 !important;
+  min-height: 48px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 3px !important;
   padding: 6px 2px !important;
+  border-radius: 16px !important;
   font-size: 10.5px !important;
   white-space: nowrap !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease !important;
 }
-.mobile-bottom-nav--five > button.is-center-home {
-  margin-top: -14px;
-  min-height: 52px;
-  border-radius: 16px;
+/* Hide flat inner pill since the selected button itself elevates cleanly */
+.mobile-bottom-nav--five > button .sos-dock-pill {
+  display: none !important;
+}
+/* Subtle default "home button" presence on center Dashboard even when inactive */
+.mobile-bottom-nav--five > button.is-center-home:not(.on) {
+  transform: translateY(-3px) !important;
+  background: color-mix(in srgb, var(--craft-accent) 16%, var(--panel-2)) !important;
+  border: 1px solid color-mix(in srgb, var(--craft-accent) 42%, transparent) !important;
+  color: var(--craft-accent) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--craft-accent) 16%, transparent) !important;
+}
+.mobile-bottom-nav--five > button.is-center-home:not(.on) svg,
+.mobile-bottom-nav--five > button.is-center-home:not(.on) span {
+  color: var(--craft-accent) !important;
+}
+/* Whichever tab is SELECTED elevates and fills with the active theme's accent */
+.mobile-bottom-nav--five > button.on {
+  transform: translateY(-10px) !important;
+  min-height: 54px !important;
   background: var(--craft-accent) !important;
   color: var(--craft-accent-ink, #ffffff) !important;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--craft-accent) 36%, transparent);
+  border: 1px solid transparent !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--craft-accent) 40%, transparent) !important;
+  z-index: 2 !important;
 }
-.mobile-bottom-nav--five > button.is-center-home svg,
-.mobile-bottom-nav--five > button.is-center-home span {
+.mobile-bottom-nav--five > button.on svg,
+.mobile-bottom-nav--five > button.on span {
   color: var(--craft-accent-ink, #ffffff) !important;
+  font-weight: 700 !important;
+}
+.mobile-bottom-nav--five > button.is-center-home.on {
+  transform: translateY(-12px) !important;
+  min-height: 56px !important;
 }
 
 /* Shared module styles for Wellness, Resources Centre, Career Explorer & Notifications */
