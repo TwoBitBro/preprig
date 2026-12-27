@@ -1815,9 +1815,17 @@ export default function Home() {
               />
             )}
             {theme === "minecraft-nether" && (
-              <div className="mc-dim-footer-mobs" aria-hidden="true">
-                <img src="/images/gaming/mc-wither.png" alt="" className="mc-dim-mob mc-dim-mob--wither" />
-              </div>
+              <>
+                <img
+                  src="/images/gaming/mc-ghast.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="mc-nether-footer-ghast"
+                />
+                <div className="mc-dim-footer-mobs" aria-hidden="true">
+                  <img src="/images/gaming/mc-wither.png" alt="" className="mc-dim-mob mc-dim-mob--wither" />
+                </div>
+              </>
             )}
             {theme === "minecraft-end" && (
               <div className="mc-dim-footer-mobs" aria-hidden="true">
