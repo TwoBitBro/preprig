@@ -122,8 +122,17 @@ export async function GET(request: NextRequest) {
     }
 
     if (!best) {
+      // Fallback only when no existing Wikimedia Commons diagram matches:
+      // Return a lazy-loaded free AI-generated educational diagram URL (no API key required).
+      const genPrompt = `Clean labeled educational textbook diagram of ${cleaned}, white background, crisp flat vector illustration, clear scientific labels, no watermark`;
+      const fallbackUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(genPrompt)}?width=960&height=600&nologo=true`;
       return NextResponse.json(
-        { imageUrl: null },
+        {
+          imageUrl: fallbackUrl,
+          title: `${cleaned} (generated diagram — double-check labels)`,
+          pageUrl: fallbackUrl,
+          source: "AI-generated",
+        },
         { headers: { ...cors, "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
       );
     }
