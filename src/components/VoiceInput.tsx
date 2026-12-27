@@ -61,50 +61,21 @@ export default function VoiceInput({
   }
 
   return (
-    <div className="voice-input">
-      <label className="voice-language-label">
-        <span>Language</span>
-        <select
-          className="voice-language"
-          value={language}
-          disabled={busy}
-          onChange={(event) => setLanguage(event.target.value as DictationLanguage)}
-          aria-label="Voice dictation language"
-        >
-          {DICTATION_LANGUAGES.map((lang) => (
-            <option key={lang.value} value={lang.value}>
-              {lang.label}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="voice-language-label">
-        <span>Mode</span>
-        <select
-          className="voice-language"
-          value={mode}
-          disabled={busy}
-          onChange={(event) => setMode(event.target.value as DictationMode)}
-          aria-label="Transcript cleanup mode"
-        >
-          <option value="smart">Smart dictation</option>
-          <option value="exact">Exact transcription</option>
-        </select>
-      </label>
-
+    <div className="voice-input voice-input--compact">
       <button
         type="button"
         className={`voice-button${state === "recording" ? " active" : ""}`}
         onClick={handleToggle}
         disabled={state === "transcribing"}
         aria-pressed={state === "recording"}
+        aria-label="Voice input (auto language, smart punctuation)"
+        title="Speak your question — auto-detects language & cleans up punctuation"
       >
         {state === "recording"
-          ? "Stop & transcribe"
+          ? "● Stop & transcribe"
           : state === "transcribing"
             ? "Transcribing…"
-            : "Dictate"}
+            : "🎤 Voice input"}
       </button>
 
       {status && (

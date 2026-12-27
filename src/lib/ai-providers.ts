@@ -104,15 +104,8 @@ export function configuredProviders(persona?: string) {
     return providers;
   }
 
-  // Dedicated Study Tools pool (Tutor, Summarizer, Doubt Solver, Ask My Notes, Question Gen)
-  // Put fast Groq text model first for text-only requests (~700ms); file requests auto-route to Gemini -> OpenRouter.
-  if (process.env.GROQ_API_KEY) providers.push({
-    id: "groq_study",
-    name: "Groq · Study Fast",
-    model: process.env.GROQ_STUDY_MODEL || "openai/gpt-oss-20b",
-    supportsFiles: false,
-    note: "Fast primary text model for study tools; files route automatically to Gemini/OpenRouter.",
-  });
+  // Dedicated Study Tools pool (strictly separate from Sujo's models!)
+  // Gemini -> OpenRouter -> Groq Study Backup (openai/gpt-oss-20b)
   if (process.env.GEMINI_API_KEY) providers.push({
     id: "gemini", name: "Google Gemini", model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
     supportsFiles: true, note: "AI provider access is managed by Student OS.",
@@ -123,6 +116,13 @@ export function configuredProviders(persona?: string) {
     model: process.env.OPENROUTER_MODEL || "openrouter/free",
     supportsFiles: true,
     note: "OpenRouter routes to a free model; the selected model provider may receive the prompt and file under its terms.",
+  });
+  if (process.env.GROQ_API_KEY) providers.push({
+    id: "groq_study",
+    name: "Groq · Study Backup",
+    model: process.env.GROQ_STUDY_MODEL || "openai/gpt-oss-20b",
+    supportsFiles: false,
+    note: "Fast automatic text failover model for study tools (separate from Sujo).",
   });
   return providers;
 }
@@ -216,7 +216,7 @@ async function generateGemini(featureInstruction: string, prompt: string, file: 
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const endpoint = process.env.GEMINI_API_URL || `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 55000);
+  const timeout = setTimeout(() => controller.abort(), 18000);
   let response: Response;
   try {
     response = await fetch(endpoint, {
@@ -228,7 +228,7 @@ async function generateGemini(featureInstruction: string, prompt: string, file: 
           ...(file ? [{ inline_data: { mime_type: file.mimeType, data: file.base64 } }] : []),
           { text: `${featureInstruction}\n${file ? `File attached: ${file.name}.\n` : ""}Student request: ${prompt || "Use the uploaded material."}` },
         ] }],
-        generationConfig: { maxOutputTokens: 65536, temperature: 0.55 },
+        generationConfig: { maxOutputTokens: 8192, temperature: 0.55 },
       }),
     });
   } finally { clearTimeout(timeout); }
@@ -258,7 +258,7 @@ async function generateOpenRouter(featureInstruction: string, prompt: string, fi
   }
   inputContent.push({ type: "input_text", text: `${featureInstruction}\n${file ? `File attached: ${file.name}.\n` : ""}Student request: ${prompt || "Use the uploaded material."}` });
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 55000);
+  const timeout = setTimeout(() => controller.abort(), 16000);
   let response: Response;
   try {
     response = await fetch(process.env.OPENROUTER_API_URL || "https://openrouter.ai/api/v1/responses", {
@@ -306,7 +306,7 @@ async function generateOpenAICompatible(
     : userText;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 45000);
+  const timeout = setTimeout(() => controller.abort(), 14000);
   let response: Response;
   try {
     response = await fetch(endpoint, {

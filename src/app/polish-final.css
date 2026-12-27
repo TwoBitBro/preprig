@@ -4571,49 +4571,28 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   padding: 8px 10px !important;
   width: 100% !important;
 }
-.ai-panel .voice-input {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  align-items: end !important;
-  gap: 10px !important;
+.ai-panel .voice-input,
+.ai-panel .voice-input--compact {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
   margin-top: 8px !important;
 }
-.ai-panel .voice-language-label {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 5px !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  font-size: 12.5px !important;
-}
-.ai-panel .voice-language {
-  width: 100% !important;
-  min-height: 42px !important;
-  height: 42px !important;
-  padding: 8px 10px !important;
-  font-size: 13.5px !important;
-  border-radius: 12px !important;
-}
 .ai-panel .voice-button {
-  grid-column: 1 / -1 !important;
-  width: 100% !important;
+  width: auto !important;
   min-height: 40px !important;
+  padding: 0 16px !important;
   border-radius: 12px !important;
   font-size: 13.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
 }
 .ai-panel .voice-status {
-  grid-column: 1 / -1 !important;
-}
-@media (min-width: 720px) {
-  .ai-panel .voice-input {
-    grid-template-columns: 1fr 1fr auto !important;
-  }
-  .ai-panel .voice-button {
-    grid-column: auto !important;
-    width: auto !important;
-    padding: 0 18px !important;
-    min-height: 42px !important;
-  }
+  font-size: 12px !important;
+  opacity: 0.8 !important;
 }
 @media (max-width: 900px) {
   .ai-panel {
