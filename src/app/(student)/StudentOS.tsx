@@ -2451,6 +2451,17 @@ export default function Home() {
     )}
     {view === "Dashboard" && <DemonSlayerThemeStickers themeId={theme} placement="peeking"/>}
     {view !== "Dashboard" && <AotThemeStickers themeId={theme} placement="footer"/>}
+    {theme === "aot" && (
+      <div className="anime-theme-sticker anime-theme-sticker--footer-left anime-theme-sticker--aot-wall" aria-hidden="true">
+        <img
+          className="anime-theme-sticker-img"
+          src="/images/aot/aot-wall-titan.png"
+          alt=""
+          width={368}
+          height={544}
+        />
+      </div>
+    )}
     {isNewAnimeTheme(theme) && <AnimeThemeStickers themeId={theme} placement="footer-left" />}
     {menuOpen && <button aria-label="Close menu overlay" className="menu-scrim" onClick={()=>setMenuOpen(false)}/>}
     <SujoRobot isOpen={sujoOpen} onOpen={() => openSujo()} />
