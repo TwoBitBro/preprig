@@ -79,9 +79,25 @@ const MAKU_QUERY_RE = /\b(maku(?:\s+d'?pro|\s+dpro)?|d'?pro|dpro|(?:ur|your|you)
 const MAKU_BIT_FIRST = "Hold on… stop everything. You really just said his name? **Maku D'pro.** Brother-from-another-mother to my dad. Mythical aura. Phase 3 boss music already loading in the sky…";
 const MAKU_BIT_SECOND = "…fahhh nvm. He just opened the fridge, stared at it for 10 seconds, forgot why he walked in, and blamed lag. Still a legend tho.";
 
-const ALU_QUERY_RE = /\b(who(?:'s|\s+is)\s+(?:alu|your\s+dad|ur\s+dad|you\s+dad|your\s+father|ur\s+father|you\s+father|papa|baba)|tell\s+me\s+about\s+(?:alu|your\s+dad|ur\s+dad|your\s+father)|alu\b)\b/i;
-const ALU_BIT_FIRST = "You mean **Alu**? Quiet guy. Zero panic when deadlines catch fire. Dry humor that lands like a critical hit. Honestly… the actual final boss of this whole family.";
-const ALU_BIT_SECOND = "…and yet one look from Mom (**Suzy**) and his entire boss health bar just evaporates. Zero resistance. Instant softie. Final boss defeated in Phase 0.";
+const ALU_QUERY_RE = /\b(who(?:'s|\s+is)\s+(?:alu|(?:your|ur|you)\s+(?:dad|father)|papa|baba)|tell\s+me\s+about\s+(?:alu|(?:your|ur|you)\s+(?:dad|father))|alu\b)\b/i;
+const ALU_BITS: Array<{ first: string; second: string }> = [
+  {
+    first: "You mean my dad, **Alu**? Quiet guy. Zero panic when deadlines catch fire. Dry humor that lands like a critical hit. Honestly… the actual final boss of this whole family.",
+    second: "…and yet one look from my mom (**Suzy**) is enough to wipe out Dad's entire health bar. Zero resistance. Instant softie. Final boss defeated in Phase 0.",
+  },
+  {
+    first: "Ah, my father—**Alu**. Walks into chaos like slow-motion boss music is playing in the background. Unbothered. Legendary.",
+    second: "…until my mother (**Suzy**) says his name once. Boom. Shield broken, aura muted, instantly turning soft for her.",
+  },
+  {
+    first: "My dad, **Alu**? Actual final-boss energy. Could probably stare down a math exam and make the exam apologize.",
+    second: "…still loses every single round the second my mom (**Suzy**) raises one eyebrow. Not even a cutscene—just instant surrender.",
+  },
+  {
+    first: "Talking about my father, **Alu**? Calmest mastermind in the whole lore. Quiet backbone, dry one-liners, pure endgame stats.",
+    second: "…with one tiny patch note: my mom (**Suzy**) bypasses 100% of his armor. One glance from her and the final boss is cooked.",
+  },
+];
 
 function hasAgeBitInMessages(messages: SujoMessage[]): boolean {
   return messages.some(
@@ -97,7 +113,9 @@ function hasMakuBitInMessages(messages: SujoMessage[]): boolean {
 
 function hasAluBitInMessages(messages: SujoMessage[]): boolean {
   return messages.some(
-    (m) => m.role === "assistant" && m.content.includes("boss health bar just evaporates"),
+    (m) =>
+      m.role === "assistant" &&
+      ALU_BITS.some((bit) => m.content === bit.first || m.content === bit.second),
   );
 }
 
@@ -438,7 +456,7 @@ export default function SujoAssistant({
       return;
     }
 
-    // Two-step final-boss Alu → soft for Suzy bit (resets per session).
+    // Two-step final-boss father Alu → soft for mother Suzy bit (random variant, resets per session).
     const aluAlreadyShown = aluBitShownRef.current || hasAluBitInMessages(activeConversation?.messages || []);
     if (!attachedFile && !aluAlreadyShown && ALU_QUERY_RE.test(text)) {
       aluBitShownRef.current = true;
@@ -446,10 +464,11 @@ export default function SujoAssistant({
         window.clearTimeout(aluBitTimerRef.current);
         aluBitTimerRef.current = null;
       }
+      const picked = ALU_BITS[Math.floor(Math.random() * ALU_BITS.length)];
       const firstMsg: SujoMessage = {
         id: crypto.randomUUID(),
         role: "assistant",
-        content: ALU_BIT_FIRST,
+        content: picked.first,
         mode: viaMode,
         visualMode: "text",
         createdAt: new Date().toISOString(),
@@ -457,7 +476,7 @@ export default function SujoAssistant({
       target = { ...target, messages: [...target.messages, firstMsg] };
       setBusy(true);
       await persistConversation(target);
-      if (viaMode === "voice") speakText(ALU_BIT_FIRST.replaceAll("**", ""));
+      if (viaMode === "voice") speakText(picked.first.replaceAll("**", ""));
 
       const snapshotTarget = target;
       aluBitTimerRef.current = window.setTimeout(() => {
@@ -465,7 +484,7 @@ export default function SujoAssistant({
         const secondMsg: SujoMessage = {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: ALU_BIT_SECOND,
+          content: picked.second,
           mode: viaMode,
           visualMode: "text",
           createdAt: new Date().toISOString(),
@@ -476,7 +495,7 @@ export default function SujoAssistant({
         };
         void persistConversation(updated).finally(() => {
           setBusy(false);
-          if (viaMode === "voice") speakText(ALU_BIT_SECOND.replaceAll("**", ""));
+          if (viaMode === "voice") speakText(picked.second.replaceAll("**", ""));
         });
       }, 1600);
       return;
