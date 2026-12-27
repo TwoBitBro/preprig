@@ -132,32 +132,42 @@ export default function AnimeThemeStickers({
     );
   }
 
-  // Minecraft: clean header pair = colorful MINECRAFT logo + Steve sitting by diamond ore.
-  // Pickaxe, Heart, and Sword live purposefully on the KPI cards!
-  if ((themeId === "minecraft" || themeId === "minecraft-twilight" || themeId === "minecraft-daylight") && placement === "header-badge") {
+  // Minecraft dimensions: keep MINECRAFT logo in header; Steve moved to Theme Studio!
+  if (themeId === "minecraft" && placement === "header-badge") {
     return (
       <div className="anime-theme-sticker-pair anime-theme-sticker-pair--minecraft" aria-hidden="true">
         <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">
-          <Image
-            className="anime-theme-sticker-img"
-            src="/images/gaming/mc-logo.png"
-            alt=""
-            width={560}
-            height={140}
-            unoptimized
-            loading="eager"
-          />
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-logo.png" alt="" width={560} height={140} unoptimized loading="eager" />
         </div>
-        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-steve">
-          <Image
-            className="anime-theme-sticker-img"
-            src="/images/gaming/mc-steve-sit.png"
-            alt=""
-            width={440}
-            height={400}
-            unoptimized
-            loading="eager"
-          />
+      </div>
+    );
+  }
+  if (themeId === "minecraft-nether" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--minecraft" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-logo.png" alt="" width={560} height={140} unoptimized loading="eager" />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-portal">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-nether-portal.png" alt="" width={260} height={380} unoptimized loading="eager" />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-blaze">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-blaze.png" alt="" width={300} height={360} unoptimized loading="eager" />
+        </div>
+      </div>
+    );
+  }
+  if (themeId === "minecraft-end" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--minecraft" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-logo.png" alt="" width={560} height={140} unoptimized loading="eager" />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-end-portal">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-end-portal.png" alt="" width={420} height={260} unoptimized loading="eager" />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-dragon">
+          <Image className="anime-theme-sticker-img" src="/images/gaming/mc-ender-dragon.png" alt="" width={440} height={420} unoptimized loading="eager" />
         </div>
       </div>
     );

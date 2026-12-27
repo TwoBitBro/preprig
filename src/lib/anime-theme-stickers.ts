@@ -6,7 +6,7 @@ export type AnimeStickerAsset = {
   height: number;
 };
 
-type AnimeThemeId = "naruto" | "one-piece" | "bleach" | "minecraft" | "minecraft-twilight" | "minecraft-daylight" | "cyberpunk" | "spiderverse" | "gotham-noir";
+type AnimeThemeId = "naruto" | "one-piece" | "bleach" | "minecraft" | "minecraft-nether" | "minecraft-end" | "cyberpunk" | "spiderverse" | "gotham-noir";
 
 const animeStickers: Record<AnimeThemeId, Record<AnimeStickerPlacement, AnimeStickerAsset>> = {
   naruto: {
@@ -25,13 +25,13 @@ const animeStickers: Record<AnimeThemeId, Record<AnimeStickerPlacement, AnimeSti
     "header-badge": { src: "/images/gaming/mc-logo.png", width: 560, height: 140 },
     "footer-left": { src: "/images/gaming/mc-creeper.png", width: 420, height: 420 },
   },
-  "minecraft-twilight": {
+  "minecraft-nether": {
     "header-badge": { src: "/images/gaming/mc-logo.png", width: 560, height: 140 },
-    "footer-left": { src: "/images/gaming/mc-creeper.png", width: 420, height: 420 },
+    "footer-left": { src: "/images/gaming/mc-magma.png", width: 320, height: 320 },
   },
-  "minecraft-daylight": {
+  "minecraft-end": {
     "header-badge": { src: "/images/gaming/mc-logo.png", width: 560, height: 140 },
-    "footer-left": { src: "/images/gaming/mc-creeper.png", width: 420, height: 420 },
+    "footer-left": { src: "/images/gaming/mc-baby-dragon.png", width: 380, height: 380 },
   },
   cyberpunk: {
     "header-badge": { src: "/images/gaming/cp-logo.png", width: 600, height: 220 },
@@ -53,8 +53,8 @@ export function isNewAnimeTheme(themeId: string): themeId is AnimeThemeId {
     themeId === "one-piece" ||
     themeId === "bleach" ||
     themeId === "minecraft" ||
-    themeId === "minecraft-twilight" ||
-    themeId === "minecraft-daylight" ||
+    themeId === "minecraft-nether" ||
+    themeId === "minecraft-end" ||
     themeId === "cyberpunk" ||
     themeId === "spiderverse" ||
     themeId === "gotham-noir"

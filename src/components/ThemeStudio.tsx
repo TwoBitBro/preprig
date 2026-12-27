@@ -35,7 +35,7 @@ function isAnimeTheme(id: string): boolean {
 }
 
 function isGamingTheme(id: string): boolean {
-  return id === "minecraft" || id === "minecraft-twilight" || id === "minecraft-daylight" || id === "cyberpunk";
+  return id === "minecraft" || id === "minecraft-nether" || id === "minecraft-end" || id === "cyberpunk";
 }
 
 function isComicsTheme(id: string): boolean {
@@ -120,6 +120,14 @@ export default function ThemeStudio({
           className="theme-studio-hanging-spidey"
         />
       )}
+      {(selectedId === "minecraft" || selectedId === "minecraft-nether" || selectedId === "minecraft-end") && (
+        <img
+          src="/images/gaming/mc-steve-sit.png"
+          alt=""
+          aria-hidden="true"
+          className="theme-studio-mc-steve"
+        />
+      )}
       <div className="theme-grid">
         {visibleThemes.map((item) => (
           <button
@@ -155,10 +163,10 @@ export default function ThemeStudio({
                             ? "SOUL REAPER"
                             : item.id === "minecraft"
                               ? "OVERWORLD"
-                              : item.id === "minecraft-twilight"
-                                ? "TWILIGHT"
-                                : item.id === "minecraft-daylight"
-                                  ? "DAYLIGHT"
+                              : item.id === "minecraft-nether"
+                                ? "NETHER"
+                                : item.id === "minecraft-end"
+                                  ? "THE END"
                                   : item.id === "cyberpunk"
                                 ? "NIGHT CITY"
                                 : item.id === "spiderverse"

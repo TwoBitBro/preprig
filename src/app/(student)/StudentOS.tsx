@@ -1075,8 +1075,8 @@ export default function Home() {
   const isArmyTheme = theme.startsWith("army");
   const hasBtsStickers = hasBtsThemeStickers(theme);
   const platform = Capacitor.getPlatform() === "android" ? "android" : "web";
-  const isLightLikeTheme = activeTheme.category === "light" || activeTheme.category === "neutral" || theme === "minecraft-daylight";
-  const isMinecraftTheme = theme === "minecraft" || theme === "minecraft-twilight" || theme === "minecraft-daylight";
+  const isLightLikeTheme = activeTheme.category === "light" || activeTheme.category === "neutral";
+  const isMinecraftTheme = theme === "minecraft" || theme === "minecraft-nether" || theme === "minecraft-end";
   const filteredTasks = tasks.filter((task) => taskFilter === "all" ? true : taskFilter === "open" ? !task.completed : task.completed);
 
   useEffect(() => {
@@ -1523,8 +1523,8 @@ export default function Home() {
                     "one-piece": "Set sail, Pirate",
                     bleach: "Ready your blade, Soul Reaper",
                     minecraft: "Welcome, Crafter",
-                    "minecraft-twilight": "Welcome, Crafter",
-                    "minecraft-daylight": "Good morning, Crafter",
+                    "minecraft-nether": "Enter the Nether, Crafter",
+                    "minecraft-end": "Welcome to The End, Crafter",
                     cyberpunk: "Wake up, Edgerunner",
                     spiderverse: "Swing in, Hero",
                     "gotham-noir": "Welcome to the night, Detective",
@@ -1538,8 +1538,8 @@ export default function Home() {
                     spiderverse: "Even Spider-Man earned his degree — swing through your notes.",
                     "gotham-noir": "Every detective solves the toughest problem by studying the clues.",
                     minecraft: "Mine one chapter at a time. Your diamond grade won't craft itself.",
-                    "minecraft-twilight": "Night falls in the Overworld — stay focused and light the way with notes.",
-                    "minecraft-daylight": "Fresh morning spawn! Craft a calm, productive study day.",
+                    "minecraft-nether": "Survive the fire — forge focus stronger than Netherite.",
+                    "minecraft-end": "Face the final boss of exams — calm mind, sharp aim.",
                     cyberpunk: "Upgrade your neural deck — real edgerunners master the fundamentals.",
                     naruto: "Hard work beats talent. Your ninja way starts with today's revision.",
                     "one-piece": "Chart your study course — every great voyage starts with one page.",
@@ -1813,6 +1813,17 @@ export default function Home() {
                 aria-hidden="true"
                 className="spidey-miles-footer"
               />
+            )}
+            {theme === "minecraft-nether" && (
+              <div className="mc-dim-footer-mobs" aria-hidden="true">
+                <img src="/images/gaming/mc-ghast.png" alt="" className="mc-dim-mob mc-dim-mob--ghast" />
+                <img src="/images/gaming/mc-wither.png" alt="" className="mc-dim-mob mc-dim-mob--wither" />
+              </div>
+            )}
+            {theme === "minecraft-end" && (
+              <div className="mc-dim-footer-mobs" aria-hidden="true">
+                <img src="/images/gaming/mc-shulker.png" alt="" className="mc-dim-mob mc-dim-mob--shulker" />
+              </div>
             )}
             <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/></footer>
         </GsapReveal>}
