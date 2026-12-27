@@ -39,6 +39,11 @@ import StudyDuel from "@/components/StudyDuel";
 import VisualStudyOutput from "@/components/VisualStudyOutput";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
 import TermsOfService from "@/components/TermsOfService";
+import StudentWellness from "@/components/StudentWellness";
+import StudentResourcesCentre from "@/components/StudentResourcesCentre";
+import CareerExplorer from "@/components/CareerExplorer";
+import SmartNotificationSettings from "@/components/SmartNotificationSettings";
+import { clearOfflineProfile, loadOfflineProfile, saveOfflineProfile } from "@/lib/offline-profile";
 import SignOutAllDevicesButton from "@/components/SignOutAllDevicesButton";
 import AmbientMotionBg from "@/components/AmbientMotionBg";
 import GsapReveal from "@/components/GsapReveal";
@@ -89,25 +94,28 @@ const nav: { title: View; icon: string; group: string }[] = [
   { title: "Dashboard", icon: "grid", group: "LEARN" },
   { title: "Notes Editor", icon: "file", group: "LEARN" },
   { title: "AI Personal Tutor", icon: "book", group: "LEARN" },
-  { title: "Study Planner", icon: "calendar", group: "PLAN" },
-  { title: "To-do List", icon: "check", group: "PLAN" },
-  { title: "Focus Mode", icon: "timer", group: "PLAN" },
+  { title: "Study Planner", icon: "calendar", group: "PLAN & ORGANIZE" },
+  { title: "To-do List", icon: "check", group: "PLAN & ORGANIZE" },
+  { title: "Focus Mode", icon: "timer", group: "PLAN & ORGANIZE" },
   { title: "AI Question Generator", icon: "brain", group: "STUDY TOOLS" },
   { title: "AI Summarizer", icon: "file", group: "STUDY TOOLS" },
   { title: "Ask My Notes", icon: "search", group: "STUDY TOOLS" },
   { title: "Smart Flashcards", icon: "layers", group: "STUDY TOOLS" },
   { title: "Vocabulary Builder", icon: "book", group: "STUDY TOOLS" },
-  { title: "Mistake Notebook", icon: "help", group: "STUDY TOOLS" },
-  { title: "Exam Mode", icon: "award", group: "STUDY TOOLS" },
-  { title: "Syllabus Tracker", icon: "list", group: "INSIGHTS" },
-  { title: "Performance Analytics", icon: "chart", group: "INSIGHTS" },
-  { title: "Scholarship Finder", icon: "award", group: "INSIGHTS" },
-  { title: "AI Doubt Solver", icon: "help", group: "INSIGHTS" },
-  { title: "Revision Centre", icon: "refresh", group: "INSIGHTS" },
-  { title: "Student Community", icon: "users", group: "MORE" },
-  { title: "Document Library", icon: "folder", group: "MORE" },
-  { title: "Notifications", icon: "bell", group: "MORE" },
-  { title: "Profile and Settings", icon: "settings", group: "MORE" },
+  { title: "Revision Centre", icon: "refresh", group: "REVISION & ASSESSMENT" },
+  { title: "Exam Mode", icon: "award", group: "REVISION & ASSESSMENT" },
+  { title: "Mistake Notebook", icon: "help", group: "REVISION & ASSESSMENT" },
+  { title: "AI Doubt Solver", icon: "help", group: "REVISION & ASSESSMENT" },
+  { title: "Syllabus Tracker", icon: "list", group: "ACADEMIC PROGRESS" },
+  { title: "Performance Analytics", icon: "chart", group: "ACADEMIC PROGRESS" },
+  { title: "Scholarship Finder", icon: "award", group: "ACADEMIC PROGRESS" },
+  { title: "Student Wellness", icon: "spark", group: "STUDENT WELLNESS" },
+  { title: "Student Community", icon: "users", group: "COMMUNITY & RESOURCES" },
+  { title: "Document Library", icon: "folder", group: "COMMUNITY & RESOURCES" },
+  { title: "Student Resources Centre", icon: "book", group: "COMMUNITY & RESOURCES" },
+  { title: "Career Explorer", icon: "award", group: "COMMUNITY & RESOURCES" },
+  { title: "Notifications", icon: "bell", group: "COMMUNITY & RESOURCES" },
+  { title: "Profile and Settings", icon: "settings", group: "PROFILE & SETTINGS" },
 ];
 
 const pageDescriptions: Record<View, string> = {
@@ -131,7 +139,10 @@ const pageDescriptions: Record<View, string> = {
   "Revision Centre": "Prepare for revision with questions based on the material you share.",
   "Student Community": "Explore the Student OS workspace and its study tools.",
   "Document Library": "Browse and manage notes and study materials saved on this device.",
-  Notifications: "Review Student OS status messages and keep your workspace up to date.",
+  "Student Wellness": "Optional private routines, hydration, sleep, mood check-ins, and study-balance guidance.",
+  "Student Resources Centre": "Curated verified learning portals, textbooks, Olympiads, and admissions links.",
+  "Career Explorer": "Explore careers, academic streams, skills, and side-by-side education pathways.",
+  Notifications: "Review Student OS alerts and configure Sujo Smart Notifications.",
   "Privacy Policy": "Read how Student OS handles local-first storage, AI processing, device backups, and Android permissions.",
   "Terms and Conditions": "Read the terms for using Student OS, AI study tools, Google Drive backup, and Study Duel rooms.",
   "Profile and Settings": "Manage your private device workspace, backups, and Student OS themes.",
@@ -733,7 +744,23 @@ export default function Home() {
     };
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduceMotion && typeof docWithVT.startViewTransition === "function") {
+    const isNativeApk = platform === "android";
+
+    // On Android APK: keep theme switching instant & 100% lag-free with a crisp opacity fade.
+    // On Website: keep the full beloved textured multi-layer wavy splash transition!
+    if (reduceMotion || isNativeApk) {
+      if (!reduceMotion && isNativeApk) {
+        const shell = document.querySelector(".app-shell") as HTMLElement | null;
+        shell?.animate?.([{ opacity: 0.72 }, { opacity: 1 }], {
+          duration: 190,
+          easing: "ease-out",
+        });
+      }
+      commitTheme();
+      return;
+    }
+
+    if (typeof docWithVT.startViewTransition === "function") {
       document.documentElement.dataset.sosThemeVt = "1";
       document.documentElement.style.setProperty("--sos-vt-accent", nextTheme.colors.accent);
       themeTransitionRef.current = request;
@@ -1032,7 +1059,15 @@ export default function Home() {
   const aiTitle: Record<string, string> = { tutor: "Your personal tutor", explain: "Explain this material", summarize: "A clearer set of notes", questions: "Practice that sticks", notes: "Answers from your notes", doubt: "Let’s solve this together" };
   const aiDesc: Record<string, string> = { tutor: "Ask anything. We’ll take it one step at a time.", explain: "Upload a page, diagram or worksheet to unpack it together.", summarize: "Turn a dense chapter into focused revision notes.", questions: "Build a practice set from your class material.", notes: "Ask a question and get a grounded answer from the document you share.", doubt: "Show us where you got stuck. We’ll work through it together." };
   const isAiView = ["AI Personal Tutor", "AI Question Generator", "AI Summarizer", "Ask My Notes", "AI Doubt Solver", "Exam Mode", "Revision Centre"].includes(view);
+  const [authUserOffline, setAuthUserOffline] = useState(false);
   useEffect(() => {
+    // Restore cached non-secret profile immediately while offline or initializing.
+    const cached = loadOfflineProfile();
+    if (cached && typeof navigator !== "undefined" && !navigator.onLine) {
+      setAuthUser({ id: cached.id, email: cached.email, displayName: cached.displayName });
+      setAuthUserOffline(true);
+    }
+
     if (!isSupabaseConfigured()) return;
     let active = true;
     const supabase = createSupabaseBrowserClient();
@@ -1040,7 +1075,16 @@ export default function Home() {
     async function hydrateUser(user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> } | null) {
       if (!active) return;
       if (!user) {
+        if (typeof navigator !== "undefined" && !navigator.onLine) {
+          const fallback = loadOfflineProfile();
+          if (fallback) {
+            setAuthUser({ id: fallback.id, email: fallback.email, displayName: fallback.displayName });
+            setAuthUserOffline(true);
+            return;
+          }
+        }
         setAuthUser(null);
+        setAuthUserOffline(false);
         return;
       }
       const metaName =
@@ -1048,11 +1092,13 @@ export default function Home() {
         (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
         (user.email ? user.email.split("@")[0] : "Student");
 
+      setAuthUserOffline(false);
       setAuthUser({
         id: user.id,
         email: user.email || "",
         displayName: metaName,
       });
+      saveOfflineProfile({ id: user.id, email: user.email || "", displayName: metaName });
 
       const { data: profileRow } = await supabase
         .from("profiles")
@@ -1063,16 +1109,46 @@ export default function Home() {
         setAuthUser((prev) =>
           prev && prev.id === user.id ? { ...prev, displayName: profileRow.display_name } : prev,
         );
+        saveOfflineProfile({ id: user.id, email: user.email || "", displayName: profileRow.display_name });
       }
     }
 
-    void supabase.auth.getUser().then(({ data }) => {
+    void supabase.auth.getUser().then(({ data, error }) => {
+      if (error && typeof navigator !== "undefined" && !navigator.onLine) {
+        const fallback = loadOfflineProfile();
+        if (fallback && active) {
+          setAuthUser({ id: fallback.id, email: fallback.email, displayName: fallback.displayName });
+          setAuthUserOffline(true);
+        }
+        return;
+      }
       void hydrateUser(data.user);
     });
 
-    const { data: authSub } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authSub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        clearOfflineProfile();
+        setAuthUser(null);
+        setAuthUserOffline(false);
+        return;
+      }
       void hydrateUser(session?.user ?? null);
     });
+
+    const onOnline = () => {
+      void supabase.auth.getUser().then(({ data }) => {
+        void hydrateUser(data.user);
+      });
+    };
+    const onOffline = () => {
+      const fallback = loadOfflineProfile();
+      if (fallback && active) {
+        setAuthUser({ id: fallback.id, email: fallback.email, displayName: fallback.displayName });
+        setAuthUserOffline(true);
+      }
+    };
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
 
     const detachNativeAuth = attachNativeAuthCallbackListener(() => {
       void supabase.auth.getUser().then(({ data }) => {
@@ -1083,6 +1159,8 @@ export default function Home() {
 
     return () => {
       active = false;
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
       detachNativeAuth();
       authSub.subscription.unsubscribe();
     };
@@ -1230,8 +1308,8 @@ export default function Home() {
           </button>
           <button className="icon-btn notification-btn" onClick={() => setView("Notifications")} aria-label="Notifications" title="Notifications"><Icon name="bell"/></button>
           {authUser ? (
-            <button type="button" className="studio-login-btn" onClick={() => setView("Profile and Settings")} title={`Signed in as ${authUser.email} — open Settings`}>
-              {authUser.displayName}
+            <button type="button" className="studio-login-btn" onClick={() => setView("Profile and Settings")} title={authUserOffline ? `Offline profile (${authUser.email}) — reconnect to sync` : `Signed in as ${authUser.email} — open Settings`}>
+              {authUser.displayName}{authUserOffline ? " · Offline" : ""}
             </button>
           ) : (
             <Link href="/login" className="studio-login-btn" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>
@@ -1257,6 +1335,40 @@ export default function Home() {
                   <small>{item.group}</small>
                 </button>
               ))}
+              {query.trim() && (() => {
+                const q = query.trim().toLowerCase();
+                const matchedTasks = tasks.filter((t) => t.title.toLowerCase().includes(q) || (t.subject || "").toLowerCase().includes(q)).slice(0, 5);
+                const matchedCards = flashcards.filter((c) => String(c.front || "").toLowerCase().includes(q) || String(c.back || "").toLowerCase().includes(q)).slice(0, 4);
+                const matchedDocs = items.filter((d) => String(d.title || "").toLowerCase().includes(q) || String(d.content || "").toLowerCase().includes(q)).slice(0, 4);
+                return (
+                  <>
+                    {matchedTasks.length > 0 && <div className="studio-cmd-group-label">Tasks</div>}
+                    {matchedTasks.map((t) => (
+                      <button key={`task-${t.id}`} type="button" onClick={() => { setView("To-do List"); setCmdOpen(false); setQuery(""); }}>
+                        <Icon name="check" size={16}/>
+                        <span>{t.title}</span>
+                        <small>{t.completed ? "Done" : t.subject || "Task"}</small>
+                      </button>
+                    ))}
+                    {matchedCards.length > 0 && <div className="studio-cmd-group-label">Flashcards</div>}
+                    {matchedCards.map((c) => (
+                      <button key={`card-${c.id}`} type="button" onClick={() => { setView("Smart Flashcards"); setCmdOpen(false); setQuery(""); }}>
+                        <Icon name="layers" size={16}/>
+                        <span>{String(c.front || "")}</span>
+                        <small>Flashcard</small>
+                      </button>
+                    ))}
+                    {matchedDocs.length > 0 && <div className="studio-cmd-group-label">Documents</div>}
+                    {matchedDocs.map((d) => (
+                      <button key={`doc-${d.id}`} type="button" onClick={() => { setView("Document Library"); setCmdOpen(false); setQuery(""); }}>
+                        <Icon name="folder" size={16}/>
+                        <span>{d.title}</span>
+                        <small>{d.kind}</small>
+                      </button>
+                    ))}
+                  </>
+                );
+              })()}
             </div>
           </div>
         </div>
@@ -2049,13 +2161,28 @@ export default function Home() {
             </div>
           </div>
         )}
+        {view === "Student Wellness" && (
+          <StudentWellness onStatus={setStatus} />
+        )}
+        {view === "Student Resources Centre" && (
+          <StudentResourcesCentre
+            onOpenScholarships={() => setView("Scholarship Finder")}
+            onOpenCareers={() => setView("Career Explorer")}
+          />
+        )}
+        {view === "Career Explorer" && (
+          <CareerExplorer
+            onOpenResources={() => setView("Student Resources Centre")}
+            onOpenScholarships={() => setView("Scholarship Finder")}
+          />
+        )}
         {view === "Notifications" && (
           <div className="page-content tool-page">
             <div className="page-heading tool-heading">
               <div>
                 <div className="eyebrow"><span className="live-dot"/> WORKSPACE ALERTS</div>
                 <h1 className="editorial-heading">Notifications</h1>
-                <p>Generated locally from your tasks and flashcards. Push notifications are not enabled in this release.</p>
+                <p>Generated locally from your tasks and flashcards. Configure Sujo Smart Notifications below.</p>
               </div>
             </div>
             <section className="surface all-tasks">
@@ -2078,11 +2205,42 @@ export default function Home() {
                 </article>
               </div>
             </section>
+            <section className="surface settings-card" style={{ marginTop: 14 }}>
+              <SmartNotificationSettings onStatus={setStatus} />
+            </section>
           </div>
         )}
-        {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR STUDENT OS</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
+        {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Student Wellness","Student Resources Centre","Career Explorer","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR STUDENT OS</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
         </motion.div>
-        <div className={`mobile-bottom-nav${dockCompact ? " is-compact" : ""}`} role="navigation" aria-label="Quick navigation">{[["Dashboard","grid"],["To-do List","check"],["Focus Mode","timer"],["Notes Editor","file"]].map(([v,icon])=>{const active=view===v;return <button className={active?"on":""} aria-current={active?"page":undefined} key={v} onClick={()=>setView(v as View)}>{active&&<motion.span layoutId="sos-dock-pill" className="sos-dock-pill" transition={{type:"spring",stiffness:500,damping:36,mass:0.7}} aria-hidden="true"/>}<Icon name={icon} size={19}/><span>{v==="To-do List"?"Tasks":v==="Notes Editor"?"Notes":v}</span></button>;})}<button type="button" onClick={() => setCmdOpen(true)} aria-label="Search tools"><Icon name="search" size={19}/><span>Find</span></button><button onClick={()=>setMenuOpen(true)}><Icon name="menu" size={19}/><span>More</span></button></div>
+        <div className={`mobile-bottom-nav mobile-bottom-nav--five${dockCompact ? " is-compact" : ""}`} role="navigation" aria-label="Quick navigation">
+          {([
+            ["To-do List", "check", "Tasks"],
+            ["Focus Mode", "timer", "Focus Mode"],
+            ["Dashboard", "grid", "Dashboard"],
+            ["Notes Editor", "file", "Notes"],
+          ] as [View, string, string][]).map(([v, icon, label]) => {
+            const active = view === v;
+            const isCenter = v === "Dashboard";
+            return (
+              <button
+                className={`${active ? "on" : ""}${isCenter ? " is-center-home" : ""}`}
+                aria-current={active ? "page" : undefined}
+                key={v}
+                onClick={() => setView(v)}
+              >
+                {active && !isCenter && (
+                  <motion.span layoutId="sos-dock-pill" className="sos-dock-pill" transition={{ type: "spring", stiffness: 500, damping: 36, mass: 0.7 }} aria-hidden="true" />
+                )}
+                <Icon name={icon} size={isCenter ? 21 : 19} />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+          <button type="button" onClick={() => setMenuOpen(true)} aria-label="More tools">
+            <Icon name="menu" size={19} />
+            <span>More</span>
+          </button>
+        </div>
       </div>
     </main>
     {flashcardImportOpen && view === "Smart Flashcards" && (
@@ -2119,11 +2277,18 @@ export default function Home() {
           setStatus(`Username set to @${next.username}.`);
         }}
         onAuthNameSaved={(displayName) => {
-          setAuthUser((prev) => (prev ? { ...prev, displayName } : prev));
+          setAuthUser((prev) => {
+            if (!prev) return prev;
+            const next = { ...prev, displayName };
+            saveOfflineProfile({ id: next.id, email: next.email, displayName: next.displayName });
+            return next;
+          });
           setStatus(`Display name updated to ${displayName}.`);
         }}
         onSignedOut={() => {
+          clearOfflineProfile();
           setAuthUser(null);
+          setAuthUserOffline(false);
           setStatus("Signed out of this device.");
         }}
       />

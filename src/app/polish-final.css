@@ -3772,6 +3772,326 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   }
 }
 
+/* ==========================================================================
+   Phase 2, 3, 7, 9, 10 & 13: 5-Item Centered Bottom Nav, Global Search Fix,
+   Student Wellness, Resources Centre, Career Explorer & Smart Notifications
+   Strictly theme-token driven (zero hardcoded theme colors).
+   ========================================================================== */
+
+/* Search field alignment & zero overflow on all widths */
+.nav-search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.nav-search input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+.studio-cmd-group-label {
+  padding: 8px 12px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  border-top: 1px solid var(--craft-hairline);
+  margin-top: 4px;
+}
+
+/* 5-item balanced mobile bottom nav: Tasks | Focus Mode | Dashboard (center) | Notes | More */
+.mobile-bottom-nav--five {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 6px 8px max(8px, env(safe-area-inset-bottom, 8px)) !important;
+}
+.mobile-bottom-nav--five > button {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding: 6px 2px !important;
+  font-size: 10.5px !important;
+  white-space: nowrap !important;
+}
+.mobile-bottom-nav--five > button.is-center-home {
+  margin-top: -14px;
+  min-height: 52px;
+  border-radius: 16px;
+  background: var(--craft-accent) !important;
+  color: var(--craft-accent-ink, #ffffff) !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--craft-accent) 36%, transparent);
+}
+.mobile-bottom-nav--five > button.is-center-home svg,
+.mobile-bottom-nav--five > button.is-center-home span {
+  color: var(--craft-accent-ink, #ffffff) !important;
+}
+
+/* Shared module styles for Wellness, Resources Centre, Career Explorer & Notifications */
+.sos-module-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sos-disclaimer-banner {
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--craft-accent-soft);
+  border-color: color-mix(in srgb, var(--craft-accent) 32%, transparent);
+}
+.sos-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.sos-module-span2 {
+  grid-column: 1 / -1;
+}
+.sos-module-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sos-module-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.sos-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.sos-select-chip {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.sos-select-chip.active {
+  background: var(--craft-accent);
+  color: var(--craft-accent-ink, #ffffff);
+  border-color: transparent;
+}
+.sos-module-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--craft-hairline);
+  font-size: 13px;
+}
+.sos-module-subrow select,
+.sos-notif-grid select,
+.sos-notif-grid input {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 13px;
+}
+.sos-module-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.sos-module-inline-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+  flex: 1 1 180px;
+}
+.sos-module-inline-form input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 13.5px;
+}
+.sos-habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sos-habit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2);
+  color: var(--text);
+  text-align: left;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.sos-habit-row.is-done {
+  border-color: var(--craft-accent);
+  background: var(--craft-accent-soft);
+}
+.sos-habit-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.sos-habit-row.is-done .sos-habit-check {
+  background: var(--craft-accent);
+  color: var(--craft-accent-ink, #ffffff);
+  border-color: transparent;
+}
+.sos-ai-reply-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2);
+}
+.sos-module-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--craft-hairline);
+}
+.sos-filter-bar {
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sos-filter-bar select {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12.5px;
+}
+.sos-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+.sos-resource-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sos-resource-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+}
+.sos-resource-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.sos-resource-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sos-resource-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sos-resource-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sos-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sos-compare-col {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--craft-hairline);
+  font-size: 13px;
+}
+.sos-notif-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sos-notif-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+.sos-notif-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.sos-insight-note {
+  margin: 0;
+  font-size: 12.5px;
+}
+.is-active-chip {
+  border-color: var(--craft-accent) !important;
+  background: var(--craft-accent-soft) !important;
+}
+
+@media (max-width: 780px) {
+  .sos-module-grid,
+  .sos-compare-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 @media (max-height: 540px) and (orientation: landscape) {
   .sujo-workspace {
     grid-template-columns: 185px minmax(0, 1fr) !important;
