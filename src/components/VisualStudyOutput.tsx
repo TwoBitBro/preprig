@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 function triggerDownload(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -519,25 +519,43 @@ export default function VisualStudyOutput({
   disableImageRef?: boolean;
 }) {
   const showVisual = visualMode !== "text";
-  const mindMap = useMemo(() => (showVisual ? parseMindMap(content) : null), [content, showVisual]);
+  const [lazyReady, setLazyReady] = useState(false);
+
+  useEffect(() => {
+    setLazyReady(false);
+    if (!showVisual || !content.trim()) return;
+    const timer = window.setTimeout(() => {
+      setLazyReady(true);
+    }, 160);
+    return () => window.clearTimeout(timer);
+  }, [content, showVisual, visualMode]);
+
+  const mindMap = useMemo(() => (showVisual && lazyReady ? parseMindMap(content) : null), [content, showVisual, lazyReady]);
   const graphData = useMemo(
-    () => (!disableGraph && (visualMode === "auto" || visualMode === "graph") ? parseTableSeries(content) : null),
-    [content, visualMode, disableGraph],
+    () => (lazyReady && !disableGraph && (visualMode === "auto" || visualMode === "graph") ? parseTableSeries(content) : null),
+    [content, visualMode, disableGraph, lazyReady],
   );
   const cheatItems = useMemo(
-    () => (visualMode === "auto" || visualMode === "summary"
+    () => (lazyReady && (visualMode === "auto" || visualMode === "summary")
       ? extractSection(content, /cheat\s*sheet|quick\s*recall|key\s*terms|formulas?|takeaway/i)
       : []),
-    [content, visualMode],
+    [content, visualMode, lazyReady],
   );
   const imageRefItems = useMemo(
-    () => (!disableImageRef && visualMode === "auto"
+    () => (lazyReady && !disableImageRef && visualMode === "auto"
       ? extractSection(content, /(image|visual)\s*(reference|explanation|guide)|diagram\s*to\s*look/i)
       : []),
-    [content, visualMode, disableImageRef],
+    [content, visualMode, disableImageRef, lazyReady],
   );
 
   if (!showVisual || !content.trim()) return null;
+  if (!lazyReady) {
+    return (
+      <div className="visual-study-card" style={{ padding: "10px 14px", fontSize: 12.5, opacity: 0.78 }} role="status">
+        Loading study visuals…
+      </div>
+    );
+  }
 
   // Explicit single-mode overrides
   if (visualMode === "graph") {

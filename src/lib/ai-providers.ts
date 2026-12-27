@@ -105,6 +105,14 @@ export function configuredProviders(persona?: string) {
   }
 
   // Dedicated Study Tools pool (Tutor, Summarizer, Doubt Solver, Ask My Notes, Question Gen)
+  // Put fast Groq text model first for text-only requests (~700ms); file requests auto-route to Gemini -> OpenRouter.
+  if (process.env.GROQ_API_KEY) providers.push({
+    id: "groq_study",
+    name: "Groq · Study Fast",
+    model: process.env.GROQ_STUDY_MODEL || "openai/gpt-oss-20b",
+    supportsFiles: false,
+    note: "Fast primary text model for study tools; files route automatically to Gemini/OpenRouter.",
+  });
   if (process.env.GEMINI_API_KEY) providers.push({
     id: "gemini", name: "Google Gemini", model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
     supportsFiles: true, note: "AI provider access is managed by Student OS.",
@@ -115,13 +123,6 @@ export function configuredProviders(persona?: string) {
     model: process.env.OPENROUTER_MODEL || "openrouter/free",
     supportsFiles: true,
     note: "OpenRouter routes to a free model; the selected model provider may receive the prompt and file under its terms.",
-  });
-  if (process.env.GROQ_API_KEY) providers.push({
-    id: "groq_study",
-    name: "Groq · Study Backup",
-    model: process.env.GROQ_STUDY_MODEL || "openai/gpt-oss-20b",
-    supportsFiles: false,
-    note: "Fast automatic text failover model for study tools.",
   });
   return providers;
 }
