@@ -75,9 +75,19 @@ const AGE_QUERY_RE = /\b(how\s+old|your\s+age|ur\s+age|you\s+age|what'?s\s+your\
 const AGE_BIT_FIRST = "Huh—ayo, I forgot. Lemme ask my mom.";
 const AGE_BIT_SECOND = "Okay, update: it's 17. Mom says I'm not allowed to lose track of my own lore again.";
 
+const MAKU_QUERY_RE = /\b(maku(?:\s+d'?pro|\s+dpro)?|d'?pro|dpro|(?:ur|your|you)\s+uncle|uncle\s+maku|chacha|kaka)\b/i;
+const MAKU_BIT_FIRST = "Hold on… stop everything. You really just said his name? **Maku D'pro.** Brother-from-another-mother to my dad. Mythical aura. Phase 3 boss music already loading in the sky…";
+const MAKU_BIT_SECOND = "…fahhh nvm. He just opened the fridge, stared at it for 10 seconds, forgot why he walked in, and blamed lag. Still a legend tho.";
+
 function hasAgeBitInMessages(messages: SujoMessage[]): boolean {
   return messages.some(
     (m) => m.role === "assistant" && m.content.includes("Lemme ask my mom"),
+  );
+}
+
+function hasMakuBitInMessages(messages: SujoMessage[]): boolean {
+  return messages.some(
+    (m) => m.role === "assistant" && m.content.includes("Phase 3 boss music already loading"),
   );
 }
 
@@ -152,6 +162,8 @@ export default function SujoAssistant({
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const ageBitTimerRef = useRef<number | null>(null);
   const ageBitShownRef = useRef<boolean>(false);
+  const makuBitTimerRef = useRef<number | null>(null);
+  const makuBitShownRef = useRef<boolean>(false);
 
   // Auto-grow composer textarea smoothly between 1 and 4 lines.
   useEffect(() => {
@@ -161,12 +173,16 @@ export default function SujoAssistant({
     el.style.height = `${Math.min(el.scrollHeight, 108)}px`;
   }, [composer]);
 
-  // Clean up any pending two-step age gag timer on unmount.
+  // Clean up any pending two-step gag timers on unmount.
   useEffect(() => {
     return () => {
       if (ageBitTimerRef.current !== null) {
         window.clearTimeout(ageBitTimerRef.current);
         ageBitTimerRef.current = null;
+      }
+      if (makuBitTimerRef.current !== null) {
+        window.clearTimeout(makuBitTimerRef.current);
+        makuBitTimerRef.current = null;
       }
     };
   }, []);
@@ -362,6 +378,50 @@ export default function SujoAssistant({
       return;
     }
 
+    // Two-step dramatic hype → funny drop bit for Uncle Maku D'pro (resets per session).
+    const makuAlreadyShown = makuBitShownRef.current || hasMakuBitInMessages(activeConversation?.messages || []);
+    if (!attachedFile && !makuAlreadyShown && MAKU_QUERY_RE.test(text)) {
+      makuBitShownRef.current = true;
+      if (makuBitTimerRef.current !== null) {
+        window.clearTimeout(makuBitTimerRef.current);
+        makuBitTimerRef.current = null;
+      }
+      const firstMsg: SujoMessage = {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        content: MAKU_BIT_FIRST,
+        mode: viaMode,
+        visualMode: "text",
+        createdAt: new Date().toISOString(),
+      };
+      target = { ...target, messages: [...target.messages, firstMsg] };
+      setBusy(true);
+      await persistConversation(target);
+      if (viaMode === "voice") speakText(MAKU_BIT_FIRST.replaceAll("**", ""));
+
+      const snapshotTarget = target;
+      makuBitTimerRef.current = window.setTimeout(() => {
+        makuBitTimerRef.current = null;
+        const secondMsg: SujoMessage = {
+          id: crypto.randomUUID(),
+          role: "assistant",
+          content: MAKU_BIT_SECOND,
+          mode: viaMode,
+          visualMode: "text",
+          createdAt: new Date().toISOString(),
+        };
+        const updated: SujoConversation = {
+          ...snapshotTarget,
+          messages: [...snapshotTarget.messages, secondMsg],
+        };
+        void persistConversation(updated).finally(() => {
+          setBusy(false);
+          if (viaMode === "voice") speakText(MAKU_BIT_SECOND);
+        });
+      }, 1900);
+      return;
+    }
+
     setBusy(true);
     try {
       await persistConversation(target);
@@ -428,7 +488,12 @@ export default function SujoAssistant({
       window.clearTimeout(ageBitTimerRef.current);
       ageBitTimerRef.current = null;
     }
+    if (makuBitTimerRef.current !== null) {
+      window.clearTimeout(makuBitTimerRef.current);
+      makuBitTimerRef.current = null;
+    }
     ageBitShownRef.current = false;
+    makuBitShownRef.current = false;
     setBusy(false);
     setActiveId("");
     setError("");
@@ -457,7 +522,12 @@ export default function SujoAssistant({
         window.clearTimeout(ageBitTimerRef.current);
         ageBitTimerRef.current = null;
       }
+      if (makuBitTimerRef.current !== null) {
+        window.clearTimeout(makuBitTimerRef.current);
+        makuBitTimerRef.current = null;
+      }
       ageBitShownRef.current = false;
+      makuBitShownRef.current = false;
       setBusy(false);
       setActiveId("");
     }
@@ -472,7 +542,12 @@ export default function SujoAssistant({
       window.clearTimeout(ageBitTimerRef.current);
       ageBitTimerRef.current = null;
     }
+    if (makuBitTimerRef.current !== null) {
+      window.clearTimeout(makuBitTimerRef.current);
+      makuBitTimerRef.current = null;
+    }
     ageBitShownRef.current = false;
+    makuBitShownRef.current = false;
     setBusy(false);
     setConversations([]);
     setActiveId("");
