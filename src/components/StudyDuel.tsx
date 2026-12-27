@@ -205,7 +205,9 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
     const supabase = createSupabaseBrowserClient();
 
     // Flush any undelivered relay messages addressed to this user: save locally first, then delete from server.
-    void (async () => {
+    let active = true;
+    const flushRelay = async () => {
+      if (!active) return;
       try {
         const { data: pending, error: pendErr } = await supabase
           .from("study_duel_relay")
@@ -213,7 +215,7 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
           .eq("room_code", activeCode)
           .eq("receiver_id", authUser.id)
           .order("sent_at", { ascending: true });
-        if (pendErr || !pending || pending.length === 0) return;
+        if (!active || pendErr || !pending || pending.length === 0) return;
 
         const incoming: LiveChatMessage[] = pending.map((row) => ({
           id: String(row.id),
@@ -238,7 +240,21 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
       } catch {
         // Ignore transient offline errors; messages remain queued until next reconnect.
       }
-    })();
+    };
+
+    void flushRelay();
+
+    const onOnline = () => {
+      void flushRelay();
+    };
+    const onVisible = () => {
+      if (!document.hidden) void flushRelay();
+    };
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
+    const pollTimer = window.setInterval(() => {
+      if (!document.hidden && navigator.onLine) void flushRelay();
+    }, 15000);
 
     const channel = supabase.channel(`study-duel-${activeCode}`, {
       config: { broadcast: { self: false } },
@@ -247,6 +263,20 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
     setRealtimeReady(false);
 
     channel
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "study_duel_relay",
+          filter: `receiver_id=eq.${authUser.id}`,
+        },
+        (payload: { new?: Record<string, unknown> }) => {
+          const row = payload.new || {};
+          if (String(row.room_code || "").toUpperCase() !== activeCode.toUpperCase()) return;
+          void flushRelay();
+        },
+      )
       .on("broadcast", { event: "chat" }, ({ payload }) => {
         const msg = payload as LiveChatMessage;
         if (!msg?.id || !msg?.text) return;
@@ -271,9 +301,14 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
       })
       .subscribe((status) => {
         setRealtimeReady(status === "SUBSCRIBED");
+        if (status === "SUBSCRIBED") void flushRelay();
       });
 
     return () => {
+      active = false;
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(pollTimer);
       void supabase.removeChannel(channel);
       channelRef.current = null;
       setRealtimeReady(false);

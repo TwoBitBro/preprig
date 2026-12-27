@@ -60,6 +60,89 @@ export default function StudyDuelNotifier({
   useEffect(() => {
     if (!userId || !isSupabaseConfigured()) return;
     const supabase = createSupabaseBrowserClient();
+    let active = true;
+
+    const notifyRow = (row: {
+      id?: string;
+      room_code?: string;
+      sender_name?: string;
+      text?: string;
+    }) => {
+      if (!row?.id || !row?.text || seenRef.current.has(row.id)) return;
+      seenRef.current.add(row.id);
+
+      const senderName = String(row.sender_name || "Study Partner");
+      const roomCode = String(row.room_code || "");
+      const text = String(row.text);
+
+      // Skip in-app banner if already staring at Student Community while tab is visible.
+      const insideVisibleChat = activeView === "Student Community" && !document.hidden;
+      if (!insideVisibleChat) {
+        setAlert({ id: row.id, roomCode, senderName, text });
+        playMessageChime();
+        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => setAlert(null), 5500);
+      }
+
+      // Fire native Android OS notification (or browser Notification on web).
+      if (document.hidden || activeView !== "Student Community") {
+        if (isAndroidNativeNotificationsAvailable()) {
+          void showNativeNotification({
+            title: `${senderName} · Room ${roomCode}`,
+            body: text.slice(0, 140),
+            channel: "messages",
+            tag: `duel-${roomCode}`,
+          });
+        } else if (
+          typeof Notification !== "undefined" &&
+          Notification.permission === "granted"
+        ) {
+          try {
+            const n = new Notification(`${senderName} · Room ${roomCode}`, {
+              body: text.slice(0, 120),
+              icon: "/branding/icon-192.png",
+              tag: `duel-${roomCode}`,
+            });
+            n.onclick = () => {
+              window.focus();
+              onOpenChat();
+              n.close();
+            };
+          } catch {
+            // Ignore notification errors in restricted WebViews.
+          }
+        }
+      }
+    };
+
+    // Check for any queued messages that arrived while this user was offline.
+    // Note: rows are NOT deleted here unless inside the room (StudyDuel.tsx saves & deletes them).
+    const checkPendingInbox = async () => {
+      if (!active) return;
+      try {
+        const { data: pending, error } = await supabase
+          .from("study_duel_relay")
+          .select("id, room_code, sender_name, text, sent_at")
+          .eq("receiver_id", userId)
+          .order("sent_at", { ascending: true })
+          .limit(20);
+        if (!active || error || !pending?.length) return;
+        const latest = pending[pending.length - 1];
+        if (latest) notifyRow(latest);
+      } catch {
+        // Ignore transient offline errors.
+      }
+    };
+
+    void checkPendingInbox();
+    const onOnline = () => {
+      void checkPendingInbox();
+    };
+    const onVisible = () => {
+      if (!document.hidden) void checkPendingInbox();
+    };
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
 
     const channel = supabase
       .channel(`duel-inbox-${userId}`)
@@ -72,62 +155,22 @@ export default function StudyDuelNotifier({
           filter: `receiver_id=eq.${userId}`,
         },
         (payload: { new?: Record<string, unknown> }) => {
-          const row = (payload.new || {}) as {
+          notifyRow((payload.new || {}) as {
             id?: string;
             room_code?: string;
             sender_name?: string;
             text?: string;
-          };
-          if (!row?.id || !row?.text || seenRef.current.has(row.id)) return;
-          seenRef.current.add(row.id);
-
-          const senderName = String(row.sender_name || "Study Partner");
-          const roomCode = String(row.room_code || "");
-          const text = String(row.text);
-
-          // Skip in-app banner if already staring at Student Community while tab is visible.
-          const insideVisibleChat = activeView === "Student Community" && !document.hidden;
-          if (!insideVisibleChat) {
-            setAlert({ id: row.id, roomCode, senderName, text });
-            playMessageChime();
-            if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-            timerRef.current = window.setTimeout(() => setAlert(null), 5500);
-          }
-
-          // Fire native Android OS notification (or browser Notification on web).
-          if (document.hidden || activeView !== "Student Community") {
-            if (isAndroidNativeNotificationsAvailable()) {
-              void showNativeNotification({
-                title: `${senderName} · Room ${roomCode}`,
-                body: text.slice(0, 140),
-                channel: "messages",
-                tag: `duel-${roomCode}`,
-              });
-            } else if (
-              typeof Notification !== "undefined" &&
-              Notification.permission === "granted"
-            ) {
-              try {
-                const n = new Notification(`${senderName} · Room ${roomCode}`, {
-                  body: text.slice(0, 120),
-                  icon: "/branding/icon-192.png",
-                  tag: `duel-${roomCode}`,
-                });
-                n.onclick = () => {
-                  window.focus();
-                  onOpenChat();
-                  n.close();
-                };
-              } catch {
-                // Ignore notification errors in restricted WebViews.
-              }
-            }
-          }
+          });
         },
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") void checkPendingInbox();
+      });
 
     return () => {
+      active = false;
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
       void supabase.removeChannel(channel);
     };

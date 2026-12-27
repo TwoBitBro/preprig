@@ -598,7 +598,7 @@ export default function BackupManager({
             </>
           ) : (
             <button type="button" className="primary-btn" disabled={driveBusy || busy} onClick={() => void connectGoogleDrive()}>
-              {driveBusy ? "Opening Google…" : "Connect / Reconnect Google Drive"}
+              {driveBusy ? "Opening Google…" : "Connect Google Drive"}
             </button>
           )}
         </div>

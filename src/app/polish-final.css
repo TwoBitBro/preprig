@@ -6099,7 +6099,16 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 .app-shell.aot .gdrive-backup-box .backup-controls {
-  padding-right: 110px;
+  padding-right: 108px;
+}
+.app-shell.aot .gdrive-backup-box .backup-controls .primary-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  height: auto;
+  min-height: 40px;
+  padding: 10px 14px;
 }
 
 .app-shell.aot .focus-summary {
@@ -6148,7 +6157,11 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
     width: 68px;
   }
   .app-shell.aot .gdrive-backup-box .backup-controls {
-    padding-right: 80px;
+    padding-right: 84px;
+  }
+  .app-shell.aot .gdrive-backup-box .backup-controls .primary-btn {
+    font-size: 13px;
+    padding: 9px 12px;
   }
   .aot-focus-levi {
     width: 58px;
