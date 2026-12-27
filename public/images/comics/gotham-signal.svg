@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <!-- Clean transparent Gotham Noir Amber Bat-Signal sticker -->
+  <defs>
+    <radialGradient id="sig" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe57f"/>
+      <stop offset="72%" stop-color="#f5c518"/>
+      <stop offset="100%" stop-color="#c49506"/>
+    </radialGradient>
+    <filter id="sglow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#f5c518" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#sglow)">
+    <circle cx="32" cy="32" r="25" fill="url(#sig)" stroke="#0c0e13" stroke-width="3"/>
+    <!-- Sharp geometric bat silhouette -->
+    <path d="M12,33 C17,28 21,27 25,29 L28,23 L30,27 L32,26 L34,27 L36,23 L39,29 C43,27 47,28 52,33 C47,33 44,35 42,39 C39,35 36,36 32,42 C28,36 25,35 22,39 C20,35 17,33 12,33 Z" fill="#0c0e13"/>
+    <circle cx="32" cy="32" r="25" fill="none" stroke="#ffe57f" stroke-width="1" opacity="0.55"/>
+  </g>
+</svg>

@@ -53,6 +53,116 @@ export default function AnimeThemeStickers({
     );
   }
 
+  // Gotham Noir: glowing Signal-Gold dripping bat + moody monochrome noir detective portrait!
+  if (themeId === "gotham-noir" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--gotham" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--gotham-drip">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/comics/gotham-drip.png"
+            alt=""
+            width={340}
+            height={460}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--gotham-detective">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/comics/gotham-detective.png"
+            alt=""
+            width={300}
+            height={360}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Cyberpunk: Cyberpunk 2077 logo + neon Edgerunners glyph side-by-side!
+  if (themeId === "cyberpunk" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--cyberpunk" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--cp-logo">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/gaming/cp-logo.png"
+            alt=""
+            width={600}
+            height={220}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--cp-glyph">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/gaming/cp-glyph.png"
+            alt=""
+            width={280}
+            height={420}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Spider-Verse: ONLY the peeking Spider-Man slit in the header (drip & chibi removed from this spot).
+  if (themeId === "spiderverse" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--spiderverse" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--spidey-peek">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/comics/spidey-peek.png"
+            alt=""
+            width={520}
+            height={170}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Minecraft: clean header pair = colorful MINECRAFT logo + Steve sitting by diamond ore.
+  // Pickaxe, Heart, and Sword live purposefully on the KPI cards!
+  if (themeId === "minecraft" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--minecraft" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-logo">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/gaming/mc-logo.png"
+            alt=""
+            width={560}
+            height={140}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--mc-steve">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/gaming/mc-steve-sit.png"
+            alt=""
+            width={440}
+            height={400}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+      </div>
+    );
+  }
+
   // Bleach: display Ichigo Zangetsu blade AND black-flames Hollow crest side-by-side.
   if (themeId === "bleach" && placement === "header-badge") {
     return (

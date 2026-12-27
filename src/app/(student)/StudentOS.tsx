@@ -1499,8 +1499,37 @@ export default function Home() {
             <div className="dash-v2-greeting">
               <div>
                 <div className="dash-v2-date">{dayLabel()}</div>
-                <h1>{isArmyTheme ? "Welcome, ARMY" : activeFirstName ? `Good morning, ${activeFirstName}` : "Good morning"}</h1>
-                <p>Your classes, notes, and focus timer in one place.</p>
+                <h1>{(() => {
+                  const specialGreeting: Record<string, string> = {
+                    "demon-slayer-tanjiro": "Stay sharp, Slayer",
+                    aot: "Dedicate your heart, Scout",
+                    naruto: "Believe it, Shinobi",
+                    "one-piece": "Set sail, Pirate",
+                    bleach: "Ready your blade, Soul Reaper",
+                    minecraft: "Welcome, Crafter",
+                    cyberpunk: "Wake up, Edgerunner",
+                    spiderverse: "Swing in, Hero",
+                    "gotham-noir": "Welcome to the night, Detective",
+                  };
+                  if (isArmyTheme) return "Welcome, ARMY";
+                  if (specialGreeting[theme]) return specialGreeting[theme];
+                  return activeFirstName ? `Good morning, ${activeFirstName}` : "Good morning, Student";
+                })()}</h1>
+                <p>{(() => {
+                  const specialSubtitle: Record<string, string> = {
+                    spiderverse: "Even Spider-Man earned his degree — swing through your notes.",
+                    "gotham-noir": "Every detective solves the toughest problem by studying the clues.",
+                    minecraft: "Mine one chapter at a time. Your diamond grade won't craft itself.",
+                    cyberpunk: "Upgrade your neural deck — real edgerunners master the fundamentals.",
+                    naruto: "Hard work beats talent. Your ninja way starts with today's revision.",
+                    "one-piece": "Chart your study course — every great voyage starts with one page.",
+                    bleach: "Sharpen your focus like Zangetsu — one clean session at a time.",
+                    aot: "Push past the wall of distraction. Your future self is counting on you.",
+                    "demon-slayer-tanjiro": "Total Concentration Breathing — calm mind, steady pages.",
+                  };
+                  if (isArmyTheme) return "Stay consistent and love yourself — one small study step today.";
+                  return specialSubtitle[theme] || "Your classes, notes, and focus timer in one place.";
+                })()}</p>
               </div>
               {hasBtsStickers && (
                 <div className="bts-header-badge" aria-hidden="true">
@@ -1519,6 +1548,14 @@ export default function Home() {
             <div className="heading-actions">
               <button type="button" className="subtle-button" onClick={() => setView("Focus Mode")}><Icon name="timer" size={15}/> Start focus</button>
               <button type="button" className="primary-btn" onClick={() => setView("Study Planner")}><Icon name="plus" size={16}/> Plan day</button>
+              {theme === "spiderverse" && (
+                <img
+                  src="/images/comics/spidey-gwen.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="spidey-gwen-drop"
+                />
+              )}
             </div>
           </div>
 
@@ -1609,16 +1646,19 @@ export default function Home() {
                   <span>Tasks</span>
                   <strong>{completeCount}/{tasks.length}</strong>
                   <small>{tasks.length ? `${progress}% complete` : "Add first task"}</small>
+                  {theme === "minecraft" && <img src="/images/gaming/mc-pickaxe.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--pickaxe" />}
                 </button>
                 <button type="button" className="dash-v2-kpi" onClick={() => setView("Focus Mode")}>
                   <span>Focus</span>
                   <strong>{Math.floor(focusTotal / 60)}h {focusTotal % 60}m</strong>
                   <small>Goal {dailyGoalMinutes}m / day</small>
+                  {theme === "minecraft" && <img src="/images/gaming/mc-heart.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--heart" />}
                 </button>
                 <button type="button" className="dash-v2-kpi" onClick={() => setView("Smart Flashcards")}>
                   <span>Cards due</span>
                   <strong>{deckDueCards.length}</strong>
                   <small>{flashcards.length} total saved</small>
+                  {theme === "minecraft" && <img src="/images/gaming/mc-sword.png" alt="" aria-hidden="true" className="mc-kpi-sticker mc-kpi-sticker--sword" />}
                 </button>
                 <button type="button" className="dash-v2-kpi" onClick={() => setView("Document Library")}>
                   <span>Library</span>
@@ -1744,7 +1784,16 @@ export default function Home() {
               </section>
             </aside>
           </div>
-          <footer className="page-footer"><span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/></footer>
+          <footer className="page-footer">
+            {theme === "spiderverse" && (
+              <img
+                src="/images/comics/spidey-miles.png"
+                alt=""
+                aria-hidden="true"
+                className="spidey-miles-footer"
+              />
+            )}
+            <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/></footer>
         </GsapReveal>}
 
         {isAiView && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow"><span className="live-dot"/> AI STUDY SPACE</div><h1>{view}</h1><p>{aiDesc[feature] || "A little support for the next step in your learning."}</p></div></div>

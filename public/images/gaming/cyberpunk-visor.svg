@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <!-- Clean transparent Cyberpunk Neon Visor sticker -->
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#fcee0a"/>
+      <stop offset="55%" stop-color="#fcee0a"/>
+      <stop offset="100%" stop-color="#00f0ff"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#00f0ff" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <!-- Cyan glitch offset -->
+    <path d="M8,22 L58,20 L55,38 L39,40 L33,31 L27,40 L11,38 Z" fill="none" stroke="#00f0ff" stroke-width="2" transform="translate(2,1)" opacity="0.75"/>
+    <!-- Main visor frame -->
+    <path d="M6,22 L58,20 L54,39 L38,41 L32,32 L26,41 L10,39 Z" fill="#0a0c14" stroke="#fcee0a" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Lens glass -->
+    <path d="M11,25 L53,23.5 L50,35.5 L39,36.8 L32,27.5 L25,36.8 L14,35.5 Z" fill="url(#cp)"/>
+    <!-- Scanlines & shine -->
+    <polygon points="15,25 25,24.6 19,35.5 13,35" fill="#ffffff" opacity="0.45"/>
+    <line x1="12" y1="30" x2="51" y2="28.6" stroke="#0a0c14" stroke-width="1.2" opacity="0.35"/>
+    <!-- Side tech nodes -->
+    <rect x="4" y="25" width="4" height="8" rx="1" fill="#00f0ff"/>
+    <rect x="56" y="24" width="4" height="8" rx="1" fill="#fcee0a"/>
+  </g>
+</svg>

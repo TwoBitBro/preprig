@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { ThemeCategory, ThemeOption } from "@/lib/themes";
 
-type SpecialSubcategory = "all" | "bts" | "anime";
+type SpecialSubcategory = "all" | "bts" | "anime" | "gaming" | "comics";
 
 const categories: { id: ThemeCategory; label: string }[] = [
   { id: "dark", label: "Dark Themes" },
@@ -16,6 +16,8 @@ const specialSubcategories: { id: SpecialSubcategory; label: string }[] = [
   { id: "all", label: "All Special" },
   { id: "bts", label: "BTS" },
   { id: "anime", label: "Anime" },
+  { id: "gaming", label: "Gaming" },
+  { id: "comics", label: "Comics & Movies" },
 ];
 
 function isBtsTheme(id: string): boolean {
@@ -30,6 +32,14 @@ function isAnimeTheme(id: string): boolean {
     id === "one-piece" ||
     id === "bleach"
   );
+}
+
+function isGamingTheme(id: string): boolean {
+  return id === "minecraft" || id === "cyberpunk";
+}
+
+function isComicsTheme(id: string): boolean {
+  return id === "spiderverse" || id === "gotham-noir";
 }
 
 export default function ThemeStudio({
@@ -52,6 +62,8 @@ export default function ThemeStudio({
     .filter((theme) => {
       if (category !== "special" || specialSub === "all") return true;
       if (specialSub === "bts") return isBtsTheme(theme.id);
+      if (specialSub === "gaming") return isGamingTheme(theme.id);
+      if (specialSub === "comics") return isComicsTheme(theme.id);
       return isAnimeTheme(theme.id);
     })
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -100,6 +112,14 @@ export default function ThemeStudio({
         </div>
       )}
 
+      {selectedId === "spiderverse" && (
+        <img
+          src="/images/comics/spidey-chibi.png"
+          alt=""
+          aria-hidden="true"
+          className="theme-studio-hanging-spidey"
+        />
+      )}
       <div className="theme-grid">
         {visibleThemes.map((item) => (
           <button
@@ -133,7 +153,15 @@ export default function ThemeStudio({
                           ? "STRAW HAT"
                           : item.id === "bleach"
                             ? "SOUL REAPER"
-                            : "♡ ✦ 7 ✦ ♡"}
+                            : item.id === "minecraft"
+                              ? "OVERWORLD"
+                              : item.id === "cyberpunk"
+                                ? "NIGHT CITY"
+                                : item.id === "spiderverse"
+                                  ? "SPIDER-VERSE"
+                                  : item.id === "gotham-noir"
+                                    ? "GOTHAM NOIR"
+                                    : "♡ ✦ 7 ✦ ♡"}
                 </span>
               )}
             </div>

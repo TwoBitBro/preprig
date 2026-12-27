@@ -4883,3 +4883,413 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 .ai-main-col .answer-panel {
   scroll-margin-top: 76px;
 }
+
+/* ============================================================
+   NEW SPECIAL THEMES: Gaming (Minecraft, Cyberpunk) &
+   Comics & Movies (Spider-Verse, Gotham Noir)
+   Zero leftover purple — full authentic shells!
+   ============================================================ */
+
+/* 1. Minecraft · Overworld */
+.app-shell.minecraft {
+  --bg: #181c16;
+  --panel: #22281f;
+  --panel-2: #283024;
+  --surface: #252c21;
+  --surface-hover: #2f382a;
+  --line: #34402f;
+  --line-soft: #2b3527;
+  --text: #f2f7ef;
+  --muted: #c8d6c0;
+  --quiet: #96a88c;
+  --purple: #58b947;
+  --purple-hi: #70d157;
+  --blue: #4fd1d9;
+  --teal: #4fd1d9;
+  --amber: #f5a623;
+  --craft-accent: #58b947;
+  --craft-accent-ink: #0c140a;
+  --craft-accent-soft: rgba(88, 185, 71, 0.16);
+  --craft-hairline: rgba(88, 185, 71, 0.28);
+  --craft-surface-subtle: #20261d;
+  background: radial-gradient(ellipse at 14% 8%, rgba(88, 185, 71, 0.12), transparent 42%), radial-gradient(ellipse at 86% 12%, rgba(79, 209, 217, 0.08), transparent 36%), #181c16 !important;
+}
+.app-shell.minecraft .sidebar { background: linear-gradient(180deg, #1b2019, #141812) !important; border-right-color: rgba(88, 185, 71, 0.3) !important; }
+.app-shell.minecraft .studio-topbar { background: rgba(24, 28, 22, 0.92) !important; border-bottom-color: rgba(88, 185, 71, 0.26) !important; }
+.app-shell.minecraft .brand-mark { background: linear-gradient(145deg, #58b947, #3d8730) !important; color: #fff !important; }
+.app-shell.minecraft .primary-btn { background: linear-gradient(135deg, #58b947, #3f9631) !important; border-color: #70d157 !important; color: #0c140a !important; }
+.app-shell.minecraft .surface, .app-shell.minecraft .theme-card { border-color: rgba(88, 185, 71, 0.26) !important; background-color: #22281f !important; }
+.app-shell.minecraft .theme-card.active { border-color: #58b947 !important; box-shadow: 0 0 0 2px rgba(88, 185, 71, 0.42) !important; }
+.app-shell.minecraft .nav-link.active { background: linear-gradient(100deg, rgba(88, 185, 71, 0.24), rgba(79, 209, 217, 0.08)) !important; box-shadow: inset 3px 0 #58b947 !important; }
+.app-shell.minecraft .sujo-robot { background: linear-gradient(135deg, #58b947, #4fd1d9) !important; }
+
+/* 2. Cyberpunk · Night City */
+.app-shell.cyberpunk {
+  --bg: #0a0c14;
+  --panel: #131624;
+  --panel-2: #181c2e;
+  --surface: #15192a;
+  --surface-hover: #1e233b;
+  --line: #2a304d;
+  --line-soft: #1f253d;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --quiet: #94a3b8;
+  --purple: #fcee0a;
+  --purple-hi: #fff45c;
+  --blue: #00f0ff;
+  --teal: #00f0ff;
+  --amber: #fcee0a;
+  --craft-accent: #fcee0a;
+  --craft-accent-ink: #0a0c14;
+  --craft-accent-soft: rgba(252, 238, 10, 0.14);
+  --craft-hairline: rgba(0, 240, 255, 0.24);
+  --craft-surface-subtle: #111422;
+  background: radial-gradient(ellipse at 12% 8%, rgba(252, 238, 10, 0.1), transparent 40%), radial-gradient(ellipse at 88% 12%, rgba(0, 240, 255, 0.1), transparent 38%), #0a0c14 !important;
+}
+.app-shell.cyberpunk .sidebar { background: linear-gradient(180deg, #0d101b, #080a10) !important; border-right-color: rgba(252, 238, 10, 0.3) !important; }
+.app-shell.cyberpunk .studio-topbar { background: rgba(10, 12, 20, 0.92) !important; border-bottom-color: rgba(0, 240, 255, 0.26) !important; }
+.app-shell.cyberpunk .brand-mark { background: linear-gradient(145deg, #fcee0a, #00f0ff) !important; color: #0a0c14 !important; }
+.app-shell.cyberpunk .primary-btn { background: linear-gradient(135deg, #fcee0a, #e5d400) !important; border-color: #fff45c !important; color: #0a0c14 !important; }
+.app-shell.cyberpunk .surface, .app-shell.cyberpunk .theme-card { border-color: rgba(0, 240, 255, 0.22) !important; background-color: #131624 !important; }
+.app-shell.cyberpunk .theme-card.active { border-color: #fcee0a !important; box-shadow: 0 0 0 2px rgba(252, 238, 10, 0.45) !important; }
+.app-shell.cyberpunk .nav-link.active { background: linear-gradient(100deg, rgba(252, 238, 10, 0.2), rgba(0, 240, 255, 0.08)) !important; box-shadow: inset 3px 0 #fcee0a !important; }
+.app-shell.cyberpunk .sujo-robot { background: linear-gradient(135deg, #fcee0a, #00f0ff) !important; color: #0a0c14 !important; }
+
+/* 3. Spider-Verse · Brooklyn */
+.app-shell.spiderverse {
+  --bg: #0b0e1c;
+  --panel: #13182e;
+  --panel-2: #181f3b;
+  --surface: #161c36;
+  --surface-hover: #20284a;
+  --line: #263156;
+  --line-soft: #1d2542;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --quiet: #94a3b8;
+  --purple: #ef233c;
+  --purple-hi: #ff4d63;
+  --blue: #00bbf9;
+  --teal: #00bbf9;
+  --amber: #f59e0b;
+  --craft-accent: #ef233c;
+  --craft-accent-ink: #ffffff;
+  --craft-accent-soft: rgba(239, 35, 60, 0.16);
+  --craft-hairline: rgba(0, 187, 249, 0.24);
+  --craft-surface-subtle: #111529;
+  background: radial-gradient(ellipse at 14% 8%, rgba(239, 35, 60, 0.14), transparent 42%), radial-gradient(ellipse at 86% 12%, rgba(0, 187, 249, 0.11), transparent 36%), #0b0e1c !important;
+}
+.app-shell.spiderverse .sidebar { background: linear-gradient(180deg, #0f1326, #090c18) !important; border-right-color: rgba(239, 35, 60, 0.34) !important; }
+.app-shell.spiderverse .studio-topbar { background: rgba(11, 14, 28, 0.92) !important; border-bottom-color: rgba(239, 35, 60, 0.28) !important; }
+.app-shell.spiderverse .brand-mark { background: linear-gradient(145deg, #ef233c, #00bbf9) !important; color: #fff !important; }
+.app-shell.spiderverse .primary-btn { background: linear-gradient(135deg, #ef233c, #c81b31) !important; border-color: #ff4d63 !important; color: #fff !important; }
+.app-shell.spiderverse .surface, .app-shell.spiderverse .theme-card { border-color: rgba(0, 187, 249, 0.22) !important; background-color: #13182e !important; }
+.app-shell.spiderverse .theme-card.active { border-color: #ef233c !important; box-shadow: 0 0 0 2px rgba(239, 35, 60, 0.45) !important; }
+.app-shell.spiderverse .nav-link.active { background: linear-gradient(100deg, rgba(239, 35, 60, 0.24), rgba(0, 187, 249, 0.08)) !important; box-shadow: inset 3px 0 #ef233c !important; }
+.app-shell.spiderverse .sujo-robot { background: linear-gradient(135deg, #ef233c, #00bbf9) !important; }
+
+/* 4. Gotham Noir · Signal */
+.app-shell.gotham-noir {
+  --bg: #0c0e13;
+  --panel: #151821;
+  --panel-2: #1b1f2b;
+  --surface: #181b26;
+  --surface-hover: #222634;
+  --line: #262b38;
+  --line-soft: #1f232e;
+  --text: #f3f4f6;
+  --muted: #c9ced8;
+  --quiet: #939aa8;
+  --purple: #f5c518;
+  --purple-hi: #ffd84d;
+  --blue: #8ea4c8;
+  --teal: #8ea4c8;
+  --amber: #f5c518;
+  --craft-accent: #f5c518;
+  --craft-accent-ink: #0c0e13;
+  --craft-accent-soft: rgba(245, 197, 24, 0.14);
+  --craft-hairline: rgba(245, 197, 24, 0.24);
+  --craft-surface-subtle: #12151d;
+  background: radial-gradient(ellipse at 14% 8%, rgba(245, 197, 24, 0.11), transparent 40%), radial-gradient(ellipse at 86% 12%, rgba(142, 164, 200, 0.08), transparent 36%), #0c0e13 !important;
+}
+.app-shell.gotham-noir .sidebar { background: linear-gradient(180deg, #101219, #090b0f) !important; border-right-color: rgba(245, 197, 24, 0.28) !important; }
+.app-shell.gotham-noir .studio-topbar { background: rgba(12, 14, 19, 0.92) !important; border-bottom-color: rgba(245, 197, 24, 0.24) !important; }
+.app-shell.gotham-noir .brand-mark { background: linear-gradient(145deg, #f5c518, #c9970a) !important; color: #0c0e13 !important; }
+.app-shell.gotham-noir .primary-btn { background: linear-gradient(135deg, #f5c518, #d9aa0b) !important; border-color: #ffd84d !important; color: #0c0e13 !important; }
+.app-shell.gotham-noir .surface, .app-shell.gotham-noir .theme-card { border-color: rgba(245, 197, 24, 0.22) !important; background-color: #151821 !important; }
+.app-shell.gotham-noir .theme-card.active { border-color: #f5c518 !important; box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.42) !important; }
+.app-shell.gotham-noir .nav-link.active { background: linear-gradient(100deg, rgba(245, 197, 24, 0.2), rgba(142, 164, 200, 0.07)) !important; box-shadow: inset 3px 0 #f5c518 !important; }
+.app-shell.gotham-noir .sujo-robot { background: linear-gradient(135deg, #f5c518, #8ea4c8) !important; color: #0c0e13 !important; }
+
+/* Purposeful Minecraft KPI corner stickers (only rendered when theme === "minecraft") */
+.app-shell.minecraft .dash-v2-kpi {
+  position: relative !important;
+  overflow: visible !important;
+}
+.mc-kpi-sticker {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.48));
+}
+.mc-kpi-sticker--heart {
+  width: 24px;
+  height: 22px;
+  top: 12px;
+}
+.mc-kpi-sticker--sword {
+  transform: rotate(8deg);
+}
+.mc-kpi-sticker--pickaxe {
+  transform: rotate(-6deg);
+}
+@media (max-width: 600px) {
+  .mc-kpi-sticker {
+    width: 22px;
+    height: 22px;
+    top: 8px;
+    right: 9px;
+  }
+  .mc-kpi-sticker--heart {
+    width: 19px;
+    height: 18px;
+  }
+}
+
+/* Unclipped, clean floating transparent stickers for new Gaming & Comics themes */
+.anime-theme-sticker-pair--minecraft {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin-left: 4px !important;
+}
+.anime-theme-sticker--raw,
+.anime-theme-sticker--minecraft,
+.anime-theme-sticker--cyberpunk,
+.anime-theme-sticker--spiderverse,
+.anime-theme-sticker--gotham-noir {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+.anime-theme-sticker--raw .anime-theme-sticker-img,
+.anime-theme-sticker--minecraft .anime-theme-sticker-img,
+.anime-theme-sticker--cyberpunk .anime-theme-sticker-img,
+.anime-theme-sticker--spiderverse .anime-theme-sticker-img,
+.anime-theme-sticker--gotham-noir .anime-theme-sticker-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.44)) !important;
+}
+.anime-theme-sticker--mc-logo {
+  width: 158px !important;
+  height: 40px !important;
+}
+.anime-theme-sticker--mc-steve {
+  width: 68px !important;
+  height: 62px !important;
+}
+.anime-theme-sticker--mc-mini {
+  width: 34px !important;
+  height: 34px !important;
+}
+.anime-theme-sticker--mc-heart {
+  width: 28px !important;
+  height: 26px !important;
+}
+.anime-theme-sticker--minecraft.anime-theme-sticker--footer-left {
+  width: 78px !important;
+  height: 78px !important;
+}
+.anime-theme-sticker-pair--cyberpunk {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.anime-theme-sticker--cp-logo {
+  width: 162px !important;
+  height: 58px !important;
+}
+.anime-theme-sticker--cp-glyph {
+  width: 44px !important;
+  height: 68px !important;
+}
+.anime-theme-sticker--cp-glyph .anime-theme-sticker-img {
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.45)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)) !important;
+}
+.anime-theme-sticker--cyberpunk.anime-theme-sticker--header-badge {
+  width: 168px !important;
+  height: 62px !important;
+}
+.anime-theme-sticker--cyberpunk.anime-theme-sticker--footer-left {
+  width: 78px !important;
+  height: 78px !important;
+}
+.anime-theme-sticker-pair--spiderverse {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.anime-theme-sticker--spidey-peek {
+  width: 146px !important;
+  height: 50px !important;
+}
+.anime-theme-sticker--spidey-drip {
+  width: 68px !important;
+  height: 76px !important;
+}
+@media (max-width: 720px) {
+  .anime-theme-sticker--spidey-peek {
+    width: 106px !important;
+    height: 36px !important;
+  }
+  .anime-theme-sticker--spidey-drip {
+    width: 52px !important;
+    height: 58px !important;
+  }
+}
+
+/* Falling Gwen hanging straight from the '+ Plan day' button row on Spider-Verse theme */
+.app-shell.spiderverse .heading-actions {
+  position: relative !important;
+}
+.spidey-gwen-drop {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: -12px;
+  width: 96px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 0 12px rgba(0, 187, 249, 0.38)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+@media (max-width: 720px) {
+  .spidey-gwen-drop {
+    width: 62px;
+    right: -4px;
+  }
+}
+
+/* Miles Morales leaping above the Dashboard footer on Spider-Verse theme */
+.app-shell.spiderverse .page-footer {
+  position: relative !important;
+  margin-top: 84px !important;
+}
+.spidey-miles-footer {
+  position: absolute;
+  right: 14px;
+  bottom: calc(100% + 4px);
+  width: 122px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+@media (max-width: 720px) {
+  .spidey-miles-footer {
+    width: 88px;
+    right: 8px;
+  }
+}
+.anime-theme-sticker--spiderverse.anime-theme-sticker--footer-left {
+  width: 72px !important;
+  height: 78px !important;
+}
+.anime-theme-sticker--spiderverse.anime-theme-sticker--footer-left .anime-theme-sticker-img {
+  filter: drop-shadow(0 0 10px rgba(0, 187, 249, 0.35)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5)) !important;
+}
+.anime-theme-sticker-pair--gotham {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.anime-theme-sticker--gotham-drip {
+  width: 68px !important;
+  height: 82px !important;
+}
+.anime-theme-sticker--gotham-drip .anime-theme-sticker-img {
+  filter: drop-shadow(0 0 10px rgba(245, 197, 24, 0.32)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55)) !important;
+}
+.anime-theme-sticker--gotham-detective {
+  position: relative !important;
+  width: 58px !important;
+  height: 66px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1.5px solid rgba(245, 197, 24, 0.45) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(12, 14, 19, 0.65) !important;
+  background: #0c0e13 !important;
+}
+.anime-theme-sticker--gotham-detective::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 52% 42%, transparent 45%, rgba(12, 14, 19, 0.55) 100%);
+  border-radius: inherit;
+}
+.anime-theme-sticker--gotham-detective .anime-theme-sticker-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  filter: contrast(1.08) brightness(0.92) sepia(0.18) !important;
+}
+.anime-theme-sticker--gotham-noir.anime-theme-sticker--footer-left {
+  width: 82px !important;
+  height: 54px !important;
+}
+
+/* Hanging chibi Spider-Man playfully dangling inside Settings / Theme Studio on Spider-Verse theme */
+#theme-studio {
+  position: relative;
+}
+.theme-studio-hanging-spidey {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  width: 48px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+@media (max-width: 600px) {
+  .theme-studio-hanging-spidey {
+    right: 12px;
+    width: 38px;
+  }
+}
+@media (max-width: 720px) {
+  .anime-theme-sticker-pair--minecraft {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .anime-theme-sticker--mc-logo {
+    width: 118px !important;
+    height: 32px !important;
+  }
+  .anime-theme-sticker--mc-steve {
+    width: 54px !important;
+    height: 48px !important;
+  }
+  .anime-theme-sticker--mc-mini {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  .anime-theme-sticker--mc-heart {
+    width: 22px !important;
+    height: 20px !important;
+  }
+}
