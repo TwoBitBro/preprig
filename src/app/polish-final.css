@@ -6498,26 +6498,17 @@ body.sos-fx-shake {
    BTS Themes Sticker Pack Upgrade (all 5 BTS themes + enlarged Dynamite badge)
    ========================================================================== */
 .bts-header-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: 24px;
-  flex-shrink: 0;
-}
-.bts-header-ot7 {
-  width: 58px;
-  height: auto;
-  max-height: 80px;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-left: 20px !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
 }
 .app-shell.army-dynamite .bts-header-badge {
-  margin-left: 28px;
-}
-.app-shell.army-dynamite .bts-header-badge > :first-child {
-  transform: scale(1.28);
-  transform-origin: center center;
+  margin-left: 24px !important;
+  transform: scale(1.2) !important;
+  transform-origin: center center !important;
 }
 .app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .page-footer {
   position: relative;
@@ -6527,24 +6518,24 @@ body.sos-fx-shake {
   position: absolute;
   right: 16px;
   bottom: calc(100% + 10px);
-  width: 142px;
+  width: 82px;
   height: auto;
   object-fit: contain;
   pointer-events: none;
   user-select: none;
   z-index: 4;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.42));
 }
 @media (max-width: 720px) {
   .bts-header-badge {
-    margin-left: 10px;
-    gap: 8px;
+    margin-left: 10px !important;
   }
-  .bts-header-ot7 {
-    width: 44px;
+  .app-shell.army-dynamite .bts-header-badge {
+    margin-left: 10px !important;
+    transform: scale(1.08) !important;
   }
   .bts-footer-orbit {
-    width: 102px;
+    width: 62px;
     right: 10px;
   }
 }
