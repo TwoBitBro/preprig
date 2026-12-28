@@ -6643,26 +6643,30 @@ body.sos-fx-shake {
   gap: 10px;
   margin-left: 16px;
 }
-.anime-theme-sticker--op-hat {
-  width: 58px !important;
-  height: auto !important;
-}
 .anime-theme-sticker--op-logo {
-  width: 78px !important;
+  width: 82px !important;
   height: auto !important;
 }
-.anime-theme-sticker--op-merry {
-  width: 58px !important;
+.anime-theme-sticker--op-jolly {
+  width: 60px !important;
   height: auto !important;
 }
-.anime-theme-sticker--op-hat .anime-theme-sticker-img,
 .anime-theme-sticker--op-logo .anime-theme-sticker-img,
-.anime-theme-sticker--op-merry .anime-theme-sticker-img {
+.anime-theme-sticker--op-jolly .anime-theme-sticker-img {
   width: 100%;
   height: auto;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.45));
+}
+.op-clear-hat {
+  width: 52px;
+  height: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
 
 .anime-theme-sticker--one-piece.anime-theme-sticker--footer-left {
@@ -6714,9 +6718,9 @@ body.sos-fx-shake {
     gap: 6px;
     margin-left: 6px;
   }
-  .anime-theme-sticker--op-hat { width: 42px !important; }
-  .anime-theme-sticker--op-logo { width: 58px !important; }
-  .anime-theme-sticker--op-merry { width: 42px !important; }
+  .anime-theme-sticker--op-logo { width: 62px !important; }
+  .anime-theme-sticker--op-jolly { width: 46px !important; }
+  .op-clear-hat { width: 42px; }
   .anime-theme-sticker--one-piece.anime-theme-sticker--footer-left {
     width: 56px !important;
     height: 52px !important;

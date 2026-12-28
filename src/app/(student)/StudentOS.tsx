@@ -1870,7 +1870,7 @@ export default function Home() {
                 <img src="/images/gaming/mc-shulker.png" alt="" className="mc-dim-mob mc-dim-mob--shulker" />
               </div>
             )}
-            <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/>{isArmyTheme && <img src="/images/bts/bts-chibi-ot7.png" alt="" aria-hidden="true" className="bts-footer-orbit" width={528} height={807} />}{theme === "one-piece" && <img src="/images/one-piece/op-merry.png" alt="" aria-hidden="true" className="op-footer-merry" width={640} height={761} />}</footer>
+            <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/>{isArmyTheme && <img src="/images/bts/bts-chibi-ot7.png" alt="" aria-hidden="true" className="bts-footer-orbit" width={528} height={807} />}{theme === "one-piece" && <img src="/images/one-piece/op-hat-clean.png" alt="" aria-hidden="true" className="op-footer-merry" width={735} height={507} />}</footer>
         </GsapReveal>}
 
         {isAiView && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow"><span className="live-dot"/> AI STUDY SPACE</div><h1>{view}</h1><p>{aiDesc[feature] || "A little support for the next step in your learning."}</p></div></div>
@@ -2372,6 +2372,9 @@ export default function Home() {
                     )}
                     {isArmyTheme && (
                       <img src="/images/bts/bts-finger-heart.png" alt="" aria-hidden="true" className="bts-clear-heart" />
+                    )}
+                    {theme === "one-piece" && (
+                      <img src="/images/one-piece/op-hat-clean.png" alt="" aria-hidden="true" className="op-clear-hat" />
                     )}
                     <button className="danger-button" onClick={clearLocalData}>Clear data</button>
                   </div>

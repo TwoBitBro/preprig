@@ -21,21 +21,10 @@ export default function AnimeThemeStickers({
   const sticker = getAnimeThemeSticker(themeId, placement);
   if (!sticker) return null;
 
-  // One Piece: Luffy's Straw Hat + written ONE PIECE logo (with peeking Luffy) + Going Merry ship!
+  // One Piece: written ONE PIECE logo (with peeking Luffy) FIRST, then Straw Hat skull!
   if (themeId === "one-piece" && placement === "header-badge") {
     return (
       <div className="anime-theme-sticker-pair anime-theme-sticker-pair--one-piece" aria-hidden="true">
-        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-hat">
-          <Image
-            className="anime-theme-sticker-img"
-            src="/images/one-piece/op-hat-clean.png"
-            alt=""
-            width={735}
-            height={507}
-            unoptimized
-            loading="eager"
-          />
-        </div>
         <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-logo">
           <Image
             className="anime-theme-sticker-img"
@@ -47,13 +36,13 @@ export default function AnimeThemeStickers({
             loading="eager"
           />
         </div>
-        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-merry">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-jolly">
           <Image
             className="anime-theme-sticker-img"
-            src="/images/one-piece/op-merry.png"
+            src="/images/one-piece/op-jolly.png"
             alt=""
-            width={640}
-            height={761}
+            width={600}
+            height={538}
             unoptimized
             loading="eager"
           />
