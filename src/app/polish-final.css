@@ -6493,3 +6493,105 @@ body.sos-fx-shake {
 .app-update-close:hover {
   opacity: 1;
 }
+
+/* ==========================================================================
+   BTS Themes Sticker Pack Upgrade (all 5 BTS themes + enlarged Dynamite badge)
+   ========================================================================== */
+.app-shell.army-dynamite .bts-header-badge {
+  transform: scale(1.22);
+  transform-origin: right center;
+}
+
+.bts-drive-sticker {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+.app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .gdrive-backup-box {
+  position: relative;
+  overflow: visible;
+}
+.app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .bts-drive-sticker {
+  display: block;
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  width: 96px;
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+}
+.app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .gdrive-backup-box .backup-controls {
+  padding-right: 112px;
+}
+.app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .gdrive-backup-box .backup-controls .primary-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  height: auto;
+  min-height: 40px;
+  padding: 10px 14px;
+}
+
+.theme-studio-bts-ot7 {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  width: 66px;
+  height: auto;
+  max-height: 82px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+}
+
+.bts-clear-heart {
+  width: 34px;
+  height: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.anime-theme-sticker--bts-whale {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  width: 78px !important;
+  height: 70px !important;
+}
+.anime-theme-sticker--bts-whale .anime-theme-sticker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(124, 58, 237, 0.45));
+}
+
+@media (max-width: 640px) {
+  .app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .bts-drive-sticker {
+    right: 10px;
+    bottom: 8px;
+    width: 74px;
+  }
+  .app-shell:is(.army, .army-love-yourself, .army-map-soul, .army-spring-day, .army-dynamite) .gdrive-backup-box .backup-controls {
+    padding-right: 88px;
+  }
+  .theme-studio-bts-ot7 {
+    top: 8px;
+    right: 10px;
+    width: 50px;
+  }
+  .bts-clear-heart {
+    width: 28px;
+  }
+  .anime-theme-sticker--bts-whale {
+    width: 58px !important;
+    height: 52px !important;
+  }
+}

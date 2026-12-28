@@ -2370,6 +2370,9 @@ export default function Home() {
                     {theme === "aot" && (
                       <img src="/images/aot/aot-mikasa-sparkle.png" alt="" aria-hidden="true" className="aot-clear-mikasa" />
                     )}
+                    {isArmyTheme && (
+                      <img src="/images/bts/bts-finger-heart.png" alt="" aria-hidden="true" className="bts-clear-heart" />
+                    )}
                     <button className="danger-button" onClick={clearLocalData}>Clear data</button>
                   </div>
                   </div>
@@ -2507,6 +2510,29 @@ export default function Home() {
       </div>
     )}
     {isNewAnimeTheme(theme) && <AnimeThemeStickers themeId={theme} placement="footer-left" />}
+    {isArmyTheme && (
+      <div
+        className="anime-theme-sticker anime-theme-sticker--footer-left anime-theme-sticker--bts-whale is-fx-trigger"
+        role="button"
+        tabIndex={0}
+        aria-label="Tap Whalien 52 for BTS effect"
+        onClick={() => triggerStickerFx(theme)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerStickerFx(theme);
+          }
+        }}
+      >
+        <img
+          className="anime-theme-sticker-img"
+          src="/images/bts/bts-whale.png"
+          alt=""
+          width={505}
+          height={444}
+        />
+      </div>
+    )}
     <ThemeStickerFxLayer />
     {menuOpen && <button aria-label="Close menu overlay" className="menu-scrim" onClick={()=>setMenuOpen(false)}/>}
     <SujoRobot isOpen={sujoOpen} onOpen={() => openSujo()} />

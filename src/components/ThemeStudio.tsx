@@ -155,6 +155,14 @@ export default function ThemeStudio({
           className="theme-studio-aot-squad"
         />
       )}
+      {isBtsTheme(selectedId) && (
+        <img
+          src="/images/bts/bts-chibi-ot7.png"
+          alt=""
+          aria-hidden="true"
+          className="theme-studio-bts-ot7"
+        />
+      )}
       <div className="theme-grid">
         {visibleThemes.map((item) => (
           <button
