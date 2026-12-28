@@ -6401,97 +6401,143 @@ body.sos-fx-shake {
   border-color: rgba(248, 113, 113, 0.45);
 }
 
-/* Theme-matched, OCD-aligned in-app Android update banner */
-.app-update-banner {
+/* Theme-matched, OCD-aligned compact Android Update modal */
+.app-update-backdrop {
   position: fixed;
-  top: max(14px, calc(env(safe-area-inset-top, 0px) + 10px));
-  left: 12px;
-  right: 12px;
-  margin: 0 auto;
-  max-width: 440px;
-  z-index: 1250;
-  display: grid;
-  grid-template-columns: 8px minmax(0, 1fr) auto;
+  inset: 0;
+  z-index: 1350;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 12px 12px 16px;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--craft-accent) 60%, var(--line, transparent));
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top, 20px)) 16px max(20px, env(safe-area-inset-bottom, 20px));
+  background: rgba(6, 8, 12, 0.62);
+  backdrop-filter: blur(8px);
+  animation: duel-toast-in 0.22s ease;
+}
+.app-update-modal {
+  width: min(390px, 100%);
+  max-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--craft-accent) 42%, var(--line, rgba(255, 255, 255, 0.12)));
   background: linear-gradient(
-    125deg,
-    color-mix(in srgb, var(--craft-accent) 18%, var(--panel)) 0%,
-    color-mix(in srgb, var(--panel) 97%, transparent) 62%
+    160deg,
+    color-mix(in srgb, var(--craft-accent) 12%, var(--panel)) 0%,
+    var(--panel) 48%
   );
   color: var(--text);
   box-shadow:
-    inset 4px 0 0 var(--craft-accent),
-    0 14px 36px rgba(0, 0, 0, 0.44),
-    0 0 18px color-mix(in srgb, var(--craft-accent) 22%, transparent);
-  backdrop-filter: blur(14px);
+    inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.56),
+    0 0 28px color-mix(in srgb, var(--craft-accent) 18%, transparent);
 }
-.app-update-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--craft-accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--craft-accent) 80%, transparent);
-}
-.app-update-body {
-  min-width: 0;
+.app-update-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: 8px;
 }
-.app-update-body b {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.app-update-body small {
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: color-mix(in srgb, var(--text) 78%, transparent);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.app-update-actions {
+.app-update-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--craft-accent) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--craft-accent) 45%, transparent);
+  color: var(--craft-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.app-update-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.app-update-meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--text) 68%, transparent);
+}
+.app-update-meta b {
+  color: var(--craft-accent);
+  font-weight: 700;
+}
+.app-update-changelog {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  background: color-mix(in srgb, var(--bg, #0b0d10) 58%, transparent);
+}
+.app-update-section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--craft-accent);
+  margin-bottom: 6px;
+}
+.app-update-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: color-mix(in srgb, var(--text) 88%, transparent);
+}
+.app-update-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: color-mix(in srgb, var(--text) 86%, transparent);
+}
+.app-update-list li::marker {
+  color: var(--craft-accent);
+}
+.app-update-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 2px;
+}
+.app-update-later {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-update-later:hover {
+  color: var(--text);
 }
 .app-update-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--craft-accent);
-  color: #0b0d10;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.app-update-close {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
-  background: transparent;
-  color: var(--text);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.72;
-}
-.app-update-close:hover {
-  opacity: 1;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--craft-accent);
+  color: #0b0d10;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--craft-accent) 32%, transparent);
 }
 
 /* ==========================================================================
