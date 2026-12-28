@@ -48,7 +48,6 @@ import StudentWellness from "@/components/StudentWellness";
 import StudentResourcesCentre from "@/components/StudentResourcesCentre";
 import CareerExplorer from "@/components/CareerExplorer";
 import SmartNotificationSettings from "@/components/SmartNotificationSettings";
-import AppLanguageCard from "@/components/AppLanguageCard";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
 import SmartReminderEngine from "@/components/SmartReminderEngine";
 import AppUpdateBanner from "@/components/AppUpdateBanner";
@@ -2432,18 +2431,11 @@ export default function Home() {
             <section className="surface settings-card" style={{ marginTop: 14 }}>
               <SmartNotificationSettings onStatus={setStatus} />
             </section>
-            <div style={{ marginTop: 14, position: "relative" }}>
-              {theme === "minecraft-nether" && (
+            {theme === "minecraft-nether" && (
+              <div style={{ marginTop: 14, position: "relative" }}>
                 <img src="/images/gaming/mc-ghast.png" alt="" aria-hidden="true" className="mc-settings-ghast" />
-              )}
-              <AppLanguageCard
-                onChange={(next: AppLanguage) => {
-                  const aiName = getLanguageAiName(next);
-                  setAiLanguage(aiName);
-                  setStatus(`Language updated to ${aiName}.`);
-                }}
-              />
-            </div>
+              </div>
+            )}
           </div>
         )}
         {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Student Wellness","Student Resources Centre","Career Explorer","Interactive Labs","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR STUDENT OS</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
