@@ -21,37 +21,43 @@ export default function AnimeThemeStickers({
   const sticker = getAnimeThemeSticker(themeId, placement);
   if (!sticker) return null;
 
-  // One Piece: display Luffy's Straw Hat AND the Thousand Sunny side-by-side on the header.
+  // One Piece: Luffy's Straw Hat + written ONE PIECE logo (with peeking Luffy) + Going Merry ship!
   if (themeId === "one-piece" && placement === "header-badge") {
-    const ship = getAnimeThemeSticker(themeId, "footer-left");
     return (
-      <div className="anime-theme-sticker-pair" aria-hidden="true">
-        <div className="anime-theme-sticker anime-theme-sticker--header-badge anime-theme-sticker--one-piece">
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--one-piece" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-hat">
           <Image
             className="anime-theme-sticker-img"
-            src={sticker.src}
+            src="/images/one-piece/op-hat-clean.png"
             alt=""
-            width={sticker.width}
-            height={sticker.height}
-            sizes="(max-width: 600px) 44px, 60px"
+            width={735}
+            height={507}
             unoptimized
             loading="eager"
           />
         </div>
-        {ship && (
-          <div className="anime-theme-sticker anime-theme-sticker--header-badge anime-theme-sticker--one-piece anime-theme-sticker--ship">
-            <Image
-              className="anime-theme-sticker-img"
-              src={ship.src}
-              alt=""
-              width={ship.width}
-              height={ship.height}
-              sizes="(max-width: 600px) 44px, 60px"
-              unoptimized
-              loading="eager"
-            />
-          </div>
-        )}
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-logo">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/one-piece/op-logo-luffy.png"
+            alt=""
+            width={629}
+            height={628}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--op-merry">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/one-piece/op-merry.png"
+            alt=""
+            width={640}
+            height={761}
+            unoptimized
+            loading="eager"
+          />
+        </div>
       </div>
     );
   }

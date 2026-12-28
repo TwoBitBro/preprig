@@ -1877,7 +1877,7 @@ export default function Home() {
                 <img src="/images/gaming/mc-shulker.png" alt="" className="mc-dim-mob mc-dim-mob--shulker" />
               </div>
             )}
-            <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/>{isArmyTheme && <img src="/images/bts/bts-army-orbit-new.png" alt="" aria-hidden="true" className="bts-footer-orbit" width={602} height={479} />}</footer>
+            <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/>{isArmyTheme && <img src="/images/bts/bts-army-orbit-new.png" alt="" aria-hidden="true" className="bts-footer-orbit" width={602} height={479} />}{theme === "one-piece" && <img src="/images/one-piece/op-merry.png" alt="" aria-hidden="true" className="op-footer-merry" width={640} height={761} />}</footer>
         </GsapReveal>}
 
         {isAiView && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow"><span className="live-dot"/> AI STUDY SPACE</div><h1>{view}</h1><p>{aiDesc[feature] || "A little support for the next step in your learning."}</p></div></div>

@@ -14,8 +14,8 @@ const animeStickers: Record<AnimeThemeId, Record<AnimeStickerPlacement, AnimeSti
     "footer-left": { src: "/images/naruto/naruto-fox.png", width: 512, height: 512 },
   },
   "one-piece": {
-    "header-badge": { src: "/images/one-piece/op-hat.png", width: 512, height: 512 },
-    "footer-left": { src: "/images/one-piece/op-ship.png", width: 512, height: 512 },
+    "header-badge": { src: "/images/one-piece/op-hat-clean.png", width: 735, height: 507 },
+    "footer-left": { src: "/images/one-piece/op-jolly.png", width: 600, height: 538 },
   },
   bleach: {
     "header-badge": { src: "/images/bleach/bleach-blade.png", width: 512, height: 512 },
