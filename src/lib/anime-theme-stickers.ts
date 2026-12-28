@@ -11,7 +11,7 @@ type AnimeThemeId = "naruto" | "one-piece" | "bleach" | "minecraft" | "minecraft
 const animeStickers: Record<AnimeThemeId, Record<AnimeStickerPlacement, AnimeStickerAsset>> = {
   naruto: {
     "header-badge": { src: "/images/naruto/naruto-emblem.png", width: 512, height: 512 },
-    "footer-left": { src: "/images/naruto/naruto-fox.png", width: 512, height: 512 },
+    "footer-left": { src: "/images/naruto/naruto-kurama-chibi.png", width: 475, height: 495 },
   },
   "one-piece": {
     "header-badge": { src: "/images/one-piece/op-logo-luffy.png", width: 629, height: 628 },

@@ -574,6 +574,12 @@ export default function BackupManager({
           aria-hidden="true"
           className="bts-drive-sticker"
         />
+        <img
+          src="/images/naruto/naruto-profile.png"
+          alt=""
+          aria-hidden="true"
+          className="naruto-drive-sticker"
+        />
         <div className="gdrive-backup-head">
           <div>
             <b>Google Drive Backup</b>

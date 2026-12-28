@@ -21,6 +21,36 @@ export default function AnimeThemeStickers({
   const sticker = getAnimeThemeSticker(themeId, placement);
   if (!sticker) return null;
 
+  // Naruto: written NARUTO logo FIRST, then Hidden Leaf headband emblem!
+  if (themeId === "naruto" && placement === "header-badge") {
+    return (
+      <div className="anime-theme-sticker-pair anime-theme-sticker-pair--naruto" aria-hidden="true">
+        <div className="anime-theme-sticker anime-theme-sticker--raw anime-theme-sticker--naruto-logo">
+          <Image
+            className="anime-theme-sticker-img"
+            src="/images/naruto/naruto-logo.png"
+            alt=""
+            width={735}
+            height={359}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+        <div className="anime-theme-sticker anime-theme-sticker--header-badge anime-theme-sticker--naruto">
+          <Image
+            className="anime-theme-sticker-img"
+            src={sticker.src}
+            alt=""
+            width={sticker.width}
+            height={sticker.height}
+            unoptimized
+            loading="eager"
+          />
+        </div>
+      </div>
+    );
+  }
+
   // One Piece: written ONE PIECE logo (with peeking Luffy) FIRST, then Straw Hat skull!
   if (themeId === "one-piece" && placement === "header-badge") {
     return (

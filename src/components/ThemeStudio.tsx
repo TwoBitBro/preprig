@@ -49,7 +49,7 @@ const PREVIEW_STICKERS: Record<string, { src: string; wide?: boolean }> = {
   cyberpunk: { src: "/images/gaming/cp-logo.png", wide: true },
   spiderverse: { src: "/images/comics/spidey-drip.png" },
   "gotham-noir": { src: "/images/comics/gotham-drip.png" },
-  naruto: { src: "/images/naruto/naruto-emblem.png" },
+  naruto: { src: "/images/naruto/naruto-logo.png", wide: true },
   "one-piece": { src: "/images/one-piece/op-logo-luffy.png" },
   bleach: { src: "/images/bleach/bleach-blade.png" },
   aot: { src: "/images/aot/the-yegar-transparent.png" },
@@ -169,6 +169,14 @@ export default function ThemeStudio({
           alt=""
           aria-hidden="true"
           className="theme-studio-op-luffy"
+        />
+      )}
+      {selectedId === "naruto" && (
+        <img
+          src="/images/naruto/naruto-peace.png"
+          alt=""
+          aria-hidden="true"
+          className="theme-studio-naruto-peace"
         />
       )}
       <div className="theme-grid">
