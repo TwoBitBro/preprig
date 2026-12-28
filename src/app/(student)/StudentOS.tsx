@@ -51,6 +51,7 @@ import SmartNotificationSettings from "@/components/SmartNotificationSettings";
 import AppLanguageCard from "@/components/AppLanguageCard";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
 import SmartReminderEngine from "@/components/SmartReminderEngine";
+import AppUpdateBanner from "@/components/AppUpdateBanner";
 import { getLanguageAiName, getSavedAppLanguage, type AppLanguage } from "@/lib/app-language";
 import { clearOfflineProfile, loadOfflineProfile, saveOfflineProfile } from "@/lib/offline-profile";
 import SignOutAllDevicesButton from "@/components/SignOutAllDevicesButton";
@@ -1268,6 +1269,7 @@ export default function Home() {
       tasks={tasks}
       inFocusMode={view === "Focus Mode" && Boolean(focusSession)}
     />
+    <AppUpdateBanner userId={authUser?.id} />
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>student<span>OS</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
       <div className="workspace-label">YOUR WORKSPACE <span className="workspace-dot"/></div>
