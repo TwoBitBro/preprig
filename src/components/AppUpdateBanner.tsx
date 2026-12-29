@@ -13,7 +13,7 @@ import {
 
 function parseNotesLines(raw: string): string[] {
   return raw
-    .split(/\r?\n|(?:\s*[•·]\s+)/)
+    .split(/\r?\n/)
     .map((line) => line.replace(/^[-*•·]\s*/, "").trim())
     .filter(Boolean);
 }
