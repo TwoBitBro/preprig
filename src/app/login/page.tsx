@@ -28,9 +28,13 @@ function LoginForm() {
   const [desktopMode, setDesktopMode] = useState<"signin" | "signup">("signin");
   const [desktopBusy, setDesktopBusy] = useState(false);
   const [desktopNote, setDesktopNote] = useState("");
-  const isTauriDesktop =
-    typeof window !== "undefined" &&
-    Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__);
+  const [isTauriDesktop, setIsTauriDesktop] = useState(false);
+
+  useEffect(() => {
+    setIsTauriDesktop(
+      Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__),
+    );
+  }, []);
 
   async function handleDesktopAuth(e: React.FormEvent) {
     e.preventDefault();
@@ -62,7 +66,8 @@ function LoginForm() {
         if (signInErr) {
           setError(signInErr.message);
         } else {
-          window.location.href = safeNext || "/";
+          router.replace(safeNext || "/dashboard");
+          router.refresh();
         }
       }
     } catch (reason) {
@@ -99,6 +104,10 @@ function LoginForm() {
 
   async function handleGoogleSignIn() {
     setError("");
+    if (isTauriDesktop) {
+      setError("Google blocks sign-in inside embedded desktop windows. Please use Desktop Email Sign-In below.");
+      return;
+    }
     if (!isSupabaseConfigured()) {
       setError("Authentication is not configured on this environment yet.");
       return;
