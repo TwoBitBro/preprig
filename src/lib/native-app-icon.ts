@@ -28,7 +28,13 @@ export const APP_ICON_OPTIONS: AppIconOption[] = [
   { id: "gotham_noir", label: "Gotham Noir", group: "Special Editions", previewSrc: "/icons/app-icon-gotham_noir.png", accent: "#f5c518" },
 ];
 
+export type NativeAppVersion = {
+  versionName: string;
+  versionCode: number;
+};
+
 type NativeAppIconBridge = {
+  getAppVersion(): Promise<NativeAppVersion>;
   getAppIcon(): Promise<{ iconId: string }>;
   setAppIcon(options: { iconId: string }): Promise<{ iconId: string; updated: boolean }>;
 };
@@ -37,6 +43,19 @@ const NativeAppIcon = registerPlugin<NativeAppIconBridge>("NativeAppIcon");
 
 export function isAppIconSwitcherAvailable(): boolean {
   return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
+}
+
+export async function getNativeAppVersion(): Promise<NativeAppVersion | null> {
+  if (!isAppIconSwitcherAvailable()) return null;
+  try {
+    const res = await NativeAppIcon.getAppVersion();
+    const versionName = String(res?.versionName || "").trim();
+    const versionCode = Number(res?.versionCode || 0);
+    if (!versionName || !Number.isFinite(versionCode) || versionCode <= 0) return null;
+    return { versionName, versionCode };
+  } catch {
+    return null;
+  }
 }
 
 export async function getActiveAppIcon(): Promise<string> {

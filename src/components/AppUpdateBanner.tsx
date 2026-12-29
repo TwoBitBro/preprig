@@ -10,6 +10,7 @@ import {
   isUpdateDismissed,
   type AppReleaseInfo,
 } from "@/lib/app-version";
+import { getNativeAppVersion } from "@/lib/native-app-icon";
 
 function parseNotesLines(raw: string): string[] {
   return raw
@@ -21,11 +22,14 @@ function parseNotesLines(raw: string): string[] {
 /**
  * Polished, theme-matched in-app Android update modal.
  * - Runs ONLY inside the native Android APK (never nags web users).
+ * - Auto-detects the real installed version from Android PackageManager first,
+ *   falling back to the bundled version constant only if unavailable.
  * - Checks Supabase `public.app_releases` (authenticated users only).
  * - Fails silently offline and renders clean plain-text highlights (zero raw HTML).
  */
 export default function AppUpdateBanner({ userId }: { userId?: string | null }) {
   const [release, setRelease] = useState<AppReleaseInfo | null>(null);
+  const [installedVersion, setInstalledVersion] = useState<string>(CURRENT_APP_VERSION);
 
   useEffect(() => {
     if (!userId || !isSupabaseConfigured()) return;
@@ -37,6 +41,12 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
 
     void (async () => {
       try {
+        const nativeVersion = await getNativeAppVersion();
+        const currentCode = nativeVersion?.versionCode || CURRENT_APP_VERSION_CODE;
+        const currentName = (nativeVersion?.versionName || CURRENT_APP_VERSION).trim();
+
+        if (active) setInstalledVersion(currentName);
+
         const { data, error } = await supabase
           .from("app_releases")
           .select("version_code, version_name, notes, download_url, sha256")
@@ -48,8 +58,8 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
         if (!active || error || !data) return;
         const code = Number(data.version_code || 0);
         const name = String(data.version_name || "").trim();
-        if (code <= CURRENT_APP_VERSION_CODE) return;
-        if (name && name === CURRENT_APP_VERSION.trim()) return;
+        if (code <= currentCode) return;
+        if (name && name === currentName) return;
         if (isUpdateDismissed(code)) return;
         if (!data.download_url) return;
 
@@ -116,7 +126,7 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
           </span>
           <h2 id="app-update-title">Version v{release.version_name} is ready</h2>
           <p className="app-update-meta">
-            v{CURRENT_APP_VERSION} <span aria-hidden="true">→</span> <b>v{release.version_name}</b>
+            v{installedVersion} <span aria-hidden="true">→</span> <b>v{release.version_name}</b>
           </p>
         </div>
 

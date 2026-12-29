@@ -2657,6 +2657,10 @@ export default function Home() {
                     <SignOutAllDevicesButton onStatus={setStatus} />
                   </div>
                 </div>
+                <AppIconSettingsRow
+                  activeIconId={activeAppIconId}
+                  onOpen={() => setAppIconPageOpen(true)}
+                />
               </section>
 
               <section className="surface settings-card">
@@ -2675,24 +2679,14 @@ export default function Home() {
 
               <section className="surface settings-card">
                 <div className="section-head">
-                  <div><div className="section-kicker">03 · APP ICON</div><h3>Home screen icon</h3></div>
-                </div>
-                <AppIconSettingsRow
-                  activeIconId={activeAppIconId}
-                  onOpen={() => setAppIconPageOpen(true)}
-                />
-              </section>
-
-              <section className="surface settings-card">
-                <div className="section-head">
-                  <div><div className="section-kicker">04 · VOICE</div><h3>Sujo speech settings</h3></div>
+                  <div><div className="section-kicker">03 · VOICE</div><h3>Sujo speech settings</h3></div>
                 </div>
                 <VoiceSettingsCard onStatus={setStatus} />
               </section>
 
               <section className="surface settings-card">
                 <div className="section-head">
-                  <div><div className="section-kicker">05 · DATA &amp; LEGAL</div><h3>Backups &amp; policies</h3></div>
+                  <div><div className="section-kicker">04 · DATA &amp; LEGAL</div><h3>Backups &amp; policies</h3></div>
                 </div>
                 <div className="settings-stats-row">
                   <div className="settings-mini-stat">

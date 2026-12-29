@@ -42,42 +42,44 @@ export function AppIconSettingsRow({
 }) {
   const current = APP_ICON_OPTIONS.find((o) => o.id === activeIconId) || APP_ICON_OPTIONS[0];
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      style={{
-        marginTop: 14,
-        width: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        padding: "11px 14px",
-        borderRadius: 14,
-        border: "1px solid var(--line)",
-        background: "var(--panel-2, var(--panel))",
-        color: "var(--text)",
-        cursor: "pointer",
-        textAlign: "left",
-      }}
-    >
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-        <img
-          src={current.previewSrc}
-          alt={`${current.label} current app icon`}
-          width={38}
-          height={38}
-          style={{ width: 38, height: 38, borderRadius: 10, objectFit: "cover", flexShrink: 0 }}
-        />
-        <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-          <b style={{ fontSize: 13.5, fontWeight: 700 }}>App Icon</b>
-          <small style={{ fontSize: 11.5, color: "var(--muted)" }}>{current.label} · tap to change</small>
-        </span>
+    <div className="settings-row">
+      <span>
+        <b>Icon</b>
+        <small>Current: {current.label}</small>
       </span>
-      <span style={{ fontSize: 13, fontWeight: 650, color: "var(--accent)", flexShrink: 0 }}>
-        Change →
-      </span>
-    </button>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+        <button type="button" className="subtle-button" onClick={onOpen}>
+          Change icon
+        </button>
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`Change app icon (current: ${current.label})`}
+          style={{
+            padding: 0,
+            border: "1px solid var(--line)",
+            borderRadius: 12,
+            background: "transparent",
+            cursor: "pointer",
+            overflow: "hidden",
+            width: 44,
+            height: 44,
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+          }}
+        >
+          <img
+            src={current.previewSrc}
+            alt={`${current.label} current app icon`}
+            width={44}
+            height={44}
+            style={{ width: 44, height: 44, objectFit: "cover", display: "block" }}
+          />
+        </button>
+      </div>
+    </div>
   );
 }
 

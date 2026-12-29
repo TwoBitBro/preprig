@@ -3,7 +3,9 @@ package app.vercel.sakaluosstudent;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.os.Build;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -46,6 +48,25 @@ public class NativeAppIconPlugin extends Plugin {
             if (id.equals(iconId)) return true;
         }
         return false;
+    }
+
+    @PluginMethod
+    public void getAppVersion(PluginCall call) {
+        try {
+            Context ctx = getContext();
+            PackageManager pm = ctx.getPackageManager();
+            PackageInfo info = pm.getPackageInfo(ctx.getPackageName(), 0);
+            long versionCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                ? info.getLongVersionCode()
+                : info.versionCode;
+            String versionName = info.versionName != null ? info.versionName : "";
+            JSObject res = new JSObject();
+            res.put("versionName", versionName);
+            res.put("versionCode", versionCode);
+            call.resolve(res);
+        } catch (Exception e) {
+            call.reject("Could not read app version: " + e.getMessage());
+        }
     }
 
     @PluginMethod
