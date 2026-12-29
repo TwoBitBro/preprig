@@ -21,6 +21,8 @@ public class NativeAppIconPlugin extends Plugin {
         "default_light",
         "default_dark",
         "neutral_slate",
+        "sunset",
+        "warm_studio",
         "minecraft",
         "minecraft_nether",
         "minecraft_end",

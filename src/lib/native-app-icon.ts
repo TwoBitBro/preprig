@@ -10,8 +10,10 @@ export type AppIconOption = {
 
 export const APP_ICON_OPTIONS: AppIconOption[] = [
   { id: "default_dark", label: "Dark Default", group: "Core", previewSrc: "/icons/app-icon-default_dark.png", accent: "#a78bfa" },
-  { id: "default_light", label: "Light Default", group: "Core", previewSrc: "/icons/app-icon-default_light.png", accent: "#ea580c" },
+  { id: "default_light", label: "Light Default", group: "Core", previewSrc: "/icons/app-icon-default_light.png", accent: "#5b4bdb" },
   { id: "neutral_slate", label: "Slate Gray", group: "Core", previewSrc: "/icons/app-icon-neutral_slate.png", accent: "#94a3b8" },
+  { id: "sunset", label: "Sunset", group: "Core", previewSrc: "/icons/app-icon-sunset.png", accent: "#f2a65a" },
+  { id: "warm_studio", label: "Warm Studio", group: "Core", previewSrc: "/icons/app-icon-warm_studio.png", accent: "#ea580c" },
   { id: "minecraft", label: "Overworld", group: "Special Editions", previewSrc: "/icons/app-icon-minecraft.png", accent: "#5ec94f" },
   { id: "minecraft_nether", label: "Nether", group: "Special Editions", previewSrc: "/icons/app-icon-minecraft_nether.png", accent: "#f97316" },
   { id: "minecraft_end", label: "The End", group: "Special Editions", previewSrc: "/icons/app-icon-minecraft_end.png", accent: "#c084fc" },

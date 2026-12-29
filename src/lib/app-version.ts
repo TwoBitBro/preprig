@@ -1,5 +1,5 @@
-export const CURRENT_APP_VERSION = "2.0.9";
-export const CURRENT_APP_VERSION_CODE = 28;
+export const CURRENT_APP_VERSION = "2.0.10";
+export const CURRENT_APP_VERSION_CODE = 29;
 
 export type AppReleaseInfo = {
   version_code: number;

@@ -48,7 +48,8 @@ import StudentWellness from "@/components/StudentWellness";
 import StudentResourcesCentre from "@/components/StudentResourcesCentre";
 import CareerExplorer from "@/components/CareerExplorer";
 import SmartNotificationSettings from "@/components/SmartNotificationSettings";
-import AppIconPickerCard from "@/components/AppIconPickerCard";
+import AppIconPickerCard, { AppIconSettingsRow, matchIconForTheme } from "@/components/AppIconPickerCard";
+import { getActiveAppIcon, switchAppIcon } from "@/lib/native-app-icon";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
 import SmartReminderEngine from "@/components/SmartReminderEngine";
 import AppUpdateBanner from "@/components/AppUpdateBanner";
@@ -306,6 +307,12 @@ export default function Home() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [quickTaskTitle, setQuickTaskTitle] = useState("");
   const [duelTargetRoom, setDuelTargetRoom] = useState("");
+  const [appIconPageOpen, setAppIconPageOpen] = useState(false);
+  const [activeAppIconId, setActiveAppIconId] = useState("default_dark");
+  const [iconToast, setIconToast] = useState<{ themeName: string; iconId: string } | null>(null);
+  useEffect(() => {
+    void getActiveAppIcon().then((id) => setActiveAppIconId(id));
+  }, []);
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
@@ -872,6 +879,11 @@ export default function Home() {
       setStatus("That theme is no longer available.");
       return;
     }
+    if (nextTheme.category === "special") {
+      setIconToast({ themeName: nextTheme.name, iconId: matchIconForTheme(nextTheme.id) });
+    } else {
+      setIconToast(null);
+    }
 
     const fromTheme = themes.find((item) => item.id === activeThemeRef.current) || themes[0];
     if (fromTheme.id === nextTheme.id) return;
@@ -1419,6 +1431,37 @@ export default function Home() {
       inFocusMode={view === "Focus Mode" && Boolean(focusSession)}
     />
     <AppUpdateBanner userId={authUser?.id} />
+    {appIconPageOpen && (
+      <AppIconPickerCard
+        activeThemeId={theme}
+        activeIconId={activeAppIconId}
+        onIconChange={setActiveAppIconId}
+        onClose={() => setAppIconPageOpen(false)}
+      />
+    )}
+    {iconToast && (
+      <div className="duel-toast-alert" role="status" aria-live="polite" style={{ cursor: "pointer" }} onClick={() => { setIconToast(null); setAppIconPageOpen(true); }}>
+        <span className="duel-toast-dot" aria-hidden="true" />
+        <span className="duel-toast-body">
+          <b>Match app icon?</b>
+          <small>Switch your icon to match {iconToast.themeName}</small>
+        </span>
+        <button
+          type="button"
+          className="duel-toast-cta"
+          style={{ border: 0, cursor: "pointer" }}
+          onClick={(e) => {
+            e.stopPropagation();
+            const target = iconToast.iconId;
+            setIconToast(null);
+            setActiveAppIconId(target);
+            void switchAppIcon(target);
+          }}
+        >
+          Match icon
+        </button>
+      </div>
+    )}
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>student<span>OS</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
       <div className="workspace-label">YOUR WORKSPACE <span className="workspace-dot"/></div>
@@ -2625,6 +2668,10 @@ export default function Home() {
                   onCategoryChange={setThemeCategory}
                   onSelect={selectTheme}
                 />
+                <AppIconSettingsRow
+                  activeIconId={activeAppIconId}
+                  onOpen={() => setAppIconPageOpen(true)}
+                />
                 <AotThemeStickers themeId={theme} placement="theme-eren"/>
               </section>
 
@@ -2729,7 +2776,6 @@ export default function Home() {
             <section className="surface settings-card" style={{ marginTop: 14 }}>
               <SmartNotificationSettings onStatus={setStatus} />
             </section>
-            <AppIconPickerCard activeThemeId={theme} />
             {theme === "minecraft-nether" && (
               <div style={{ marginTop: 14, position: "relative" }}>
                 <img src="/images/gaming/mc-ghast.png" alt="" aria-hidden="true" className="mc-settings-ghast" />
