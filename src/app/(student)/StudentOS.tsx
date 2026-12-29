@@ -53,6 +53,7 @@ import { getActiveAppIcon, switchAppIcon } from "@/lib/native-app-icon";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
 import SmartReminderEngine from "@/components/SmartReminderEngine";
 import AppUpdateBanner from "@/components/AppUpdateBanner";
+import DesktopUpdateBanner from "@/components/DesktopUpdateBanner";
 import { getLanguageAiName, getSavedAppLanguage, type AppLanguage } from "@/lib/app-language";
 import { clearOfflineProfile, loadOfflineProfile, saveOfflineProfile } from "@/lib/offline-profile";
 import SignOutAllDevicesButton from "@/components/SignOutAllDevicesButton";
@@ -1431,6 +1432,7 @@ export default function Home() {
       inFocusMode={view === "Focus Mode" && Boolean(focusSession)}
     />
     <AppUpdateBanner userId={authUser?.id} />
+    <DesktopUpdateBanner userId={authUser?.id} />
     {appIconPageOpen && (
       <AppIconPickerCard
         activeThemeId={theme}
