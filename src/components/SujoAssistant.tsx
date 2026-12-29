@@ -753,6 +753,9 @@ export default function SujoAssistant({
 
   return (
     <div className="sujo-drawer-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      {(busy || listening || speaking) && (
+        <div className="sujo-viewport-edge-glow" aria-hidden="true" />
+      )}
       <div className={`sujo-drawer${busy || listening || speaking ? " sujo-edge-glow" : ""}`} role="dialog" aria-modal="true" aria-label="Sujo AI Assistant">
       <div className="sujo-drawer-header">
         <div className="sujo-drawer-brand">

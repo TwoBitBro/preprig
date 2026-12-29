@@ -82,6 +82,11 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
     setRelease(null);
   }
 
+  function handleUpdateClick() {
+    // Clear the modal immediately so resuming after download/install never leaves it stuck on screen.
+    setRelease(null);
+  }
+
   return (
     <div
       className="app-update-backdrop"
@@ -140,6 +145,7 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
             href={release.download_url}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleUpdateClick}
           >
             Update
           </a>
