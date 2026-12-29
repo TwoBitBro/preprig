@@ -6937,6 +6937,25 @@ body.sos-fx-shake {
   }
 }
 
+/* Fix mobile Settings row squeezing (e.g. Legal policies vertical wrap) */
+@media (max-width: 720px) {
+  .settings-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .settings-row > span {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .settings-row .demon-slayer-alert-actions {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
+
 /* 2. Ring-to-Checkbox micro animation on task completion */
 @keyframes task-ring-pop {
   0% { transform: scale(0.86); }

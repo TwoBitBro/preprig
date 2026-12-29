@@ -23,6 +23,54 @@ function LoginForm() {
 
   const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState(initialUrlError);
+  const [desktopEmail, setDesktopEmail] = useState("");
+  const [desktopPassword, setDesktopPassword] = useState("");
+  const [desktopMode, setDesktopMode] = useState<"signin" | "signup">("signin");
+  const [desktopBusy, setDesktopBusy] = useState(false);
+  const [desktopNote, setDesktopNote] = useState("");
+  const isTauriDesktop =
+    typeof window !== "undefined" &&
+    Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__);
+
+  async function handleDesktopAuth(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setDesktopNote("");
+    if (!desktopEmail.trim() || !desktopPassword) {
+      setError("Enter both your email and password.");
+      return;
+    }
+    setDesktopBusy(true);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      if (desktopMode === "signup") {
+        const { error: signUpErr } = await supabase.auth.signUp({
+          email: desktopEmail.trim(),
+          password: desktopPassword,
+        });
+        if (signUpErr) {
+          setError(signUpErr.message);
+        } else {
+          setDesktopNote("Account created! Check your email to verify, then sign in.");
+          setDesktopMode("signin");
+        }
+      } else {
+        const { error: signInErr } = await supabase.auth.signInWithPassword({
+          email: desktopEmail.trim(),
+          password: desktopPassword,
+        });
+        if (signInErr) {
+          setError(signInErr.message);
+        } else {
+          window.location.href = safeNext || "/";
+        }
+      }
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not sign in on desktop.");
+    } finally {
+      setDesktopBusy(false);
+    }
+  }
 
   useEffect(() => attachNativeAuthCallbackListener(() => {
     setGoogleBusy(false);
@@ -141,6 +189,35 @@ function LoginForm() {
           </svg>
           <span>{googleBusy ? "Opening Google…" : "Continue with Google"}</span>
         </button>
+
+        {isTauriDesktop && (
+          <form onSubmit={(e) => void handleDesktopAuth(e)} style={{ display: "grid", gap: 10, marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--line, rgba(255,255,255,0.12))" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, fontWeight: 650, color: "var(--muted, #94a3b8)" }}>
+              <span>{desktopMode === "signin" ? "Desktop Email Sign-In" : "Desktop Create Account"}</span>
+              <button type="button" onClick={() => setDesktopMode((m) => (m === "signin" ? "signup" : "signin"))} style={{ border: 0, background: "transparent", color: "var(--accent, #a78bfa)", fontWeight: 650, cursor: "pointer" }}>
+                {desktopMode === "signin" ? "Need an account?" : "Have an account?"}
+              </button>
+            </div>
+            <input
+              type="email"
+              placeholder="Email address"
+              value={desktopEmail}
+              onChange={(e) => setDesktopEmail(e.target.value)}
+              style={{ height: 40, borderRadius: 10, padding: "0 12px", border: "1px solid var(--line, rgba(255,255,255,0.16))", background: "var(--panel-2, rgba(255,255,255,0.05))", color: "var(--text, #fff)" }}
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              value={desktopPassword}
+              onChange={(e) => setDesktopPassword(e.target.value)}
+              style={{ height: 40, borderRadius: 10, padding: "0 12px", border: "1px solid var(--line, rgba(255,255,255,0.16))", background: "var(--panel-2, rgba(255,255,255,0.05))", color: "var(--text, #fff)" }}
+            />
+            {desktopNote && <div style={{ fontSize: 12, color: "#34d399" }}>{desktopNote}</div>}
+            <button type="submit" disabled={desktopBusy} className="sos-google-btn" style={{ justifyContent: "center" }}>
+              {desktopBusy ? "Working…" : desktopMode === "signin" ? "Sign in with Email" : "Create Account"}
+            </button>
+          </form>
+        )}
 
         <Link href="/" className="sos-auth-back">
           Continue to Student OS workspace →

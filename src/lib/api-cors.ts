@@ -4,6 +4,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://sakaluosstudent.vercel.app",
   "https://localhost",
   "http://localhost",
+  "http://tauri.localhost",
+  "https://tauri.localhost",
   "capacitor://localhost",
   "http://localhost:3000",
 ]);
