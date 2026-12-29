@@ -48,6 +48,7 @@ import StudentWellness from "@/components/StudentWellness";
 import StudentResourcesCentre from "@/components/StudentResourcesCentre";
 import CareerExplorer from "@/components/CareerExplorer";
 import SmartNotificationSettings from "@/components/SmartNotificationSettings";
+import AppIconPickerCard from "@/components/AppIconPickerCard";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
 import SmartReminderEngine from "@/components/SmartReminderEngine";
 import AppUpdateBanner from "@/components/AppUpdateBanner";
@@ -777,6 +778,82 @@ export default function Home() {
   const [aiLanguage, setAiLanguage] = useState("English");
   const [summaryFormat, setSummaryFormat] = useState("Bullet Summary");
   const [aiVisualMode, setAiVisualMode] = useState<"auto" | "text" | "diagram" | "mindmap" | "graph" | "summary">("auto");
+  const [lastAiPrompt, setLastAiPrompt] = useState("");
+  const [tutorChat, setTutorChat] = useState<{ id: string; role: "user" | "assistant"; text: string; visualPrompt?: string }[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem("student-os-tutor-chat-v1");
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.slice(-60) : [];
+    } catch {
+      return [];
+    }
+  });
+  type SavedAiSession = {
+    id: string;
+    feature: string;
+    title: string;
+    updatedAt: string;
+    messages: { id: string; role: "user" | "assistant"; text: string; visualPrompt?: string }[];
+  };
+  const [aiSessions, setAiSessions] = useState<SavedAiSession[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem("student-os-ai-sessions-v1");
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.slice(0, 40) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [activeAiSessionId, setActiveAiSessionId] = useState<string>("");
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem("student-os-ai-sessions-v1", JSON.stringify(aiSessions.slice(0, 40)));
+    } catch {
+      // Ignore quota errors safely.
+    }
+  }, [aiSessions]);
+  const startNewAiChat = () => {
+    setActiveAiSessionId("");
+    setTutorChat([]);
+    setAiAnswer("");
+    setLastAiPrompt("");
+    setAiPrompt("");
+    setAiFile(null);
+    setAiError("");
+    if (fileRef.current) fileRef.current.value = "";
+  };
+  const loadAiSession = (session: SavedAiSession) => {
+    setActiveAiSessionId(session.id);
+    setAiError("");
+    if (session.feature === "tutor" || view === "AI Personal Tutor") {
+      setTutorChat(session.messages);
+      const lastAssistant = [...session.messages].reverse().find((m) => m.role === "assistant");
+      setAiAnswer(lastAssistant?.text || "");
+      setLastAiPrompt(lastAssistant?.visualPrompt || "");
+    } else {
+      const lastAssistant = [...session.messages].reverse().find((m) => m.role === "assistant");
+      const lastUser = [...session.messages].reverse().find((m) => m.role === "user");
+      setAiAnswer(lastAssistant?.text || "");
+      setLastAiPrompt(lastUser?.text || "");
+    }
+  };
+  const deleteAiSession = (id: string) => {
+    setAiSessions((curr) => curr.filter((s) => s.id !== id));
+    if (activeAiSessionId === id) startNewAiChat();
+  };
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem("student-os-tutor-chat-v1", JSON.stringify(tutorChat.slice(-60)));
+    } catch {
+      // Ignore quota errors safely.
+    }
+  }, [tutorChat]);
   const [selectedNoteIds, setSelectedNoteIds] = useState<string[]>([]);
   const openSujo = (prompt = "") => {
     setSujoInitialPrompt(prompt);
@@ -1015,26 +1092,65 @@ export default function Home() {
       finalPrompt = `[Reply language: ${effectiveLang}]\n${finalPrompt}`;
     }
     if (aiVisualMode === "auto") {
-      finalPrompt += "\n\nGive a crisp, fast answer first:\n- Start with `# <Topic Title>` and a clear direct explanation.\n- Use 3–5 concise `## <Key Idea>` headings with short `- bullet` points (so Mind Map / Diagram visuals render cleanly on the client).\n- Only add a 2-column numeric Markdown table (`| x | y |`) if this topic is genuinely quantitative/mathematical. Do NOT invent image URLs or long image descriptions.";
+      const trimmedQ = aiPrompt.trim();
+      const wantsVisual = /\b(diagram|mind ?map|flowchart|graph|plot|chart|draw|visuali[sz]e|cycle|process|anatomy|structure)\b/i.test(trimmedQ);
+      if (wantsVisual) {
+        finalPrompt += "\n\nKeep the explanation clear and structured with `# <Topic Title>` and concise `## <Step or Branch>` headings plus short `- bullet` points so the requested visual renders cleanly. Only add a 2-column numeric Markdown table if the topic is genuinely quantitative/mathematical.";
+      } else {
+        finalPrompt += "\n\nMatch answer length strictly to the question:\n- If this is a casual greeting (like hi/hello/hey), reply warmly in 1–2 short sentences with NO headings, NO bullets, and NO filler.\n- If this is a simple factual question (like who is the richest person, what is Minecraft, a date, or a quick definition), answer directly in 2–4 concise sentences.\n- Only write a longer structured breakdown with headings if the user explicitly asks to explain in depth, teach step-by-step, compare, summarize, or solve a complex problem.";
+      }
     } else if (aiVisualMode === "mindmap") {
-      finalPrompt += "\n\nAlso format a structured hierarchical mind map using `# Topic` followed by `## Branch` headings and indented bullet points so it renders visually.";
+      finalPrompt += "\n\nOnly format a hierarchical mind map (`# Topic`, `## Branch`, bullets) if this topic genuinely benefits from branching concepts. For simple facts, greetings, or single-answer questions, just reply concisely in plain text — do NOT invent fake branches.";
     } else if (aiVisualMode === "diagram") {
-      finalPrompt += "\n\nAlso include `## Step` sections and sub-bullets describing each stage of the flow diagram cleanly.";
+      finalPrompt += "\n\nOnly include `## Step` flow sections if this topic is genuinely a process, cycle, or system. For simple facts or greetings, answer directly in plain text without forcing a diagram.";
     } else if (aiVisualMode === "graph") {
-      finalPrompt += "\n\nInclude a 2-column Markdown table of numeric x and y data points (e.g. `| x | y |`) derived from the real equation/data ONLY. If the topic has no real numeric data or equation, say clearly that no graph applies and do NOT invent numbers.";
+      finalPrompt += "\n\nONLY include a 2-column Markdown table of real numeric x and y data points (`| x | y |`) if the topic is genuinely quantitative/mathematical. If not, answer plainly and state briefly that no graph applies — NEVER invent numbers or fake charts.";
     } else if (aiVisualMode === "summary") {
       finalPrompt += "\n\nFormat as a clean `## Cheat Sheet` with Core Idea, Key Terms, Formulas, and Quick Recall bullets.";
+    }
+    if (view === "AI Personal Tutor" && tutorChat.length > 0) {
+      const recent = tutorChat
+        .slice(-6)
+        .map((m) => `${m.role === "user" ? "Student" : "Tutor"}: ${m.text.slice(0, 500)}`)
+        .join("\n");
+      finalPrompt = `Recent conversation (use for follow-up context):\n${recent}\n\nStudent: ${finalPrompt}`;
     }
     const form = new FormData(); form.set("feature", aiFeature); form.set("prompt", finalPrompt); form.set("provider", aiProvider); if (aiFile) form.set("file", aiFile);
     try {
       const response = await fetch(apiUrl("/api/ai"), { method: "POST", body: form });
       const result = await readAPIResponse<{ answer: string; provider: string; model: string; monthlyRemaining?: number; monthlyLimit?: number }>(response);
       if (!result.ok) { setAiError(result.error); return; }
+      const submittedPrompt = aiPrompt;
+      const userMsg = { id: `u-${Date.now()}`, role: "user" as const, text: submittedPrompt || (aiFile ? `Attached ${aiFile.name}` : "Question") };
+      const assistantMsg = { id: `a-${Date.now() + 1}`, role: "assistant" as const, text: result.data.answer, visualPrompt: submittedPrompt };
+      setLastAiPrompt(submittedPrompt);
       setAiAnswer(result.data.answer);
+      const sessionKey = view === "AI Personal Tutor" ? "tutor" : aiFeature;
+      const sessionId = activeAiSessionId || `ai-${Date.now()}`;
+      if (!activeAiSessionId) setActiveAiSessionId(sessionId);
+      const nextMsgs = view === "AI Personal Tutor"
+        ? [...tutorChat.slice(-58), userMsg, assistantMsg]
+        : [userMsg, assistantMsg];
+      if (view === "AI Personal Tutor") setTutorChat(nextMsgs);
+      const cleanTitle = (userMsg.text || "Saved chat").trim().slice(0, 44);
+      setAiSessions((curr) => {
+        const existing = curr.find((s) => s.id === sessionId);
+        const updated: SavedAiSession = {
+          id: sessionId,
+          feature: sessionKey,
+          title: existing?.title || cleanTitle,
+          updatedAt: new Date().toISOString(),
+          messages: nextMsgs.slice(-60),
+        };
+        return [updated, ...curr.filter((s) => s.id !== sessionId)].slice(0, 40);
+      });
+      setAiPrompt("");
+      setAiFile(null);
+      if (fileRef.current) fileRef.current.value = "";
       window.setTimeout(() => {
-        answerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        answerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
       }, 60);
-      setAnswerProvider(`AI study assistant · ${result.data.model || "server-selected model"}`);
+      setAnswerProvider("Student OS AI");
       if (result.data.monthlyRemaining !== undefined) setAiMonthlyRemaining(result.data.monthlyRemaining);
       if (result.data.monthlyLimit !== undefined) setAiMonthlyLimit(result.data.monthlyLimit);
     } catch (error) {
@@ -1941,7 +2057,7 @@ export default function Home() {
                   ))}
                 </div>
               )}
-              <div className="sujo-visual-modes" style={{ marginBottom: 12 }} role="group" aria-label="Output format">
+              <div className="ai-visual-strip" role="group" aria-label="Output format">
                 {(["auto", "text", "diagram", "mindmap", "graph", "summary"] as const).map((vm) => (
                   <button
                     key={vm}
@@ -1953,13 +2069,159 @@ export default function Home() {
                   </button>
                 ))}
               </div>
-              <div className="ai-prompt-label">{aiFeature === "questions" ? "WHAT SHOULD WE PRACTICE?" : aiFeature === "summarize" ? "WHAT SHOULD WE SUMMARIZE?" : aiFeature === "notes" ? "ASK A QUESTION ABOUT YOUR NOTES" : aiFeature === "explain" ? "WHAT SHOULD WE EXPLAIN?" : "WHAT’S ON YOUR MIND?"}</div><textarea value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} placeholder={aiFeature === "questions" ? "e.g. Make 8 practice questions about photosynthesis, with an answer key…" : aiFeature === "summarize" ? "e.g. Summarize chapter 4 and highlight the formulas I should remember…" : aiFeature === "notes" ? "e.g. What does the author mean by natural selection?" : "e.g. Can you explain how quadratic equations work?"} rows={4}/>
-              <VoiceInput value={aiPrompt} onChange={setAiPrompt}/>
-              <input ref={fileRef} type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" className="file-input" onChange={(e) => setAiFile(e.target.files?.[0] || null)}/>
-              {aiFile ? <div className="attached-file"><span className="attached-icon"><Icon name={aiFile.type === "application/pdf" ? "file" : "upload"} size={17}/></span><span><b>{aiFile.name}</b><small>{(aiFile.size / 1024 / 1024).toFixed(2)} MB · ready to attach</small></span><button type="button" className="icon-btn" onClick={() => { setAiFile(null); if (fileRef.current) fileRef.current.value = ""; }} aria-label="Remove file"><Icon name="close" size={15}/></button></div> : <button type="button" className="upload-zone" onClick={() => fileRef.current?.click()} onDragOver={(e)=>e.preventDefault()} onDrop={(e)=>{e.preventDefault();const selected=e.dataTransfer.files[0];if(selected)setAiFile(selected);}}><span className="upload-zone-icon"><Icon name="upload" size={18}/></span><span><b>Drop in a page, photo or PDF</b><small>Click to browse · PDF or image · up to 15 MB</small></span><span className="browse-label">Browse</span></button>}
-              {aiError && <div className="inline-error">{aiError}</div>}<div className="ai-actions"><span><Icon name="settings" size={14}/> {!aiPrompt.trim() && !aiFile ? "Type a prompt or attach a file to enable AI." : "Files are used only for this request unless you save the output."}</span><button className="primary-btn" title={!aiPrompt.trim() && !aiFile ? "Type a prompt or attach a file first" : undefined} disabled={aiBusy || (!aiPrompt.trim() && !aiFile)}>{aiBusy ? <><span className="spinner"/> Thinking…</> : <>Let’s work on it <Icon name="arrow" size={15}/></>}</button></div>
+              <div
+                className="ai-command-box"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const selected = e.dataTransfer.files[0];
+                  if (selected) setAiFile(selected);
+                }}
+              >
+                <div className="ai-command-label">{aiFeature === "questions" ? "What should we practice?" : aiFeature === "summarize" ? "What should we summarize?" : aiFeature === "notes" ? "Ask a question about your notes" : aiFeature === "explain" ? "What should we explain?" : "What’s on your mind?"}</div>
+                <textarea
+                  className="ai-command-input"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  placeholder={aiFeature === "questions" ? "e.g. Make 8 practice questions about photosynthesis, with an answer key…" : aiFeature === "summarize" ? "e.g. Summarize chapter 4 and highlight the formulas I should remember…" : aiFeature === "notes" ? "e.g. What does the author mean by natural selection?" : "e.g. Explain how quadratic equations work step by step…"}
+                  rows={4}
+                />
+                <input ref={fileRef} type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" className="file-input" onChange={(e) => setAiFile(e.target.files?.[0] || null)}/>
+                {aiFile && (
+                  <div className="attached-file ai-command-file">
+                    <span className="attached-icon"><Icon name={aiFile.type === "application/pdf" ? "file" : "upload"} size={15}/></span>
+                    <span><b>{aiFile.name}</b><small>{(aiFile.size / 1024 / 1024).toFixed(2)} MB · attached</small></span>
+                    <button type="button" className="icon-btn" onClick={() => { setAiFile(null); if (fileRef.current) fileRef.current.value = ""; }} aria-label="Remove file"><Icon name="close" size={14}/></button>
+                  </div>
+                )}
+                <div className="ai-command-dock">
+                  <div className="ai-command-tools">
+                    <VoiceInput value={aiPrompt} onChange={setAiPrompt}/>
+                    <button type="button" className="ai-attach-pill" onClick={() => fileRef.current?.click()} title="Attach PDF or photo (up to 15 MB)">
+                      <Icon name="upload" size={14}/>
+                      <span>{aiFile ? "Replace file" : "Attach PDF / photo"}</span>
+                    </button>
+                  </div>
+                  <button className="primary-btn ai-submit-pill" title={!aiPrompt.trim() && !aiFile ? "Type a prompt or attach a file first" : undefined} disabled={aiBusy || (!aiPrompt.trim() && !aiFile)}>
+                    {aiBusy ? <><span className="spinner"/> Thinking…</> : <>Ask AI <Icon name="arrow" size={14}/></>}
+                  </button>
+                </div>
+              </div>
+              {!aiPrompt.trim() && !aiFile && (
+                <div className="ai-starter-chips" aria-label="Quick prompts">
+                  {(aiFeature === "questions"
+                    ? ["5 MCQs with answer key", "Short exam revision quiz", "Hard challenge problems"]
+                    : aiFeature === "summarize"
+                      ? ["3-bullet TL;DR summary", "Formula & definition sheet", "Exam key takeaways"]
+                      : ["Explain simply", "Step-by-step walkthrough", "Make a cheat sheet", "Quiz me on this"]
+                  ).map((starter) => (
+                    <button key={starter} type="button" onClick={() => setAiPrompt(starter)}>
+                      {starter}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {aiError && <div className="inline-error">{aiError}</div>}
+              <div className="ai-command-footnote">
+                <Icon name="settings" size={13}/>
+                <span>{!aiPrompt.trim() && !aiFile ? "Drop a PDF/photo anywhere inside the box, speak, or type a prompt." : "Files are used only for this request unless you save the output."}</span>
+              </div>
             </form>
-          </section>{aiAnswer && <section ref={answerRef} className="surface answer-panel"><div className="section-head"><div><div className="section-kicker">YOUR STUDY NOTES</div><h3>Here’s a place to start</h3></div><button className="save-button" onClick={saveAnswer}><Icon name="folder" size={15}/> Save to library</button></div><div className="answer-content"><AIAnswer content={aiAnswer}/>{(() => { const lab = detectInteractiveLab(`${aiPrompt}\n${aiAnswer.slice(0, 240)}`); return lab ? <InlineInteractiveLab labId={lab}/> : null; })()}<LazyStudyDiagram content={aiAnswer} prompt={aiPrompt} enabled={aiVisualMode === "auto" || aiVisualMode === "diagram"}/><VisualStudyOutput content={aiAnswer} visualMode={aiVisualMode}/></div><div className="answer-foot"><span><Icon name="spark" size={14}/> {answerProvider} · check important details</span><div className="tts-actions"><button className="text-button" onClick={listenToAnswer}>Listen</button>{ttsActive&&<button className="text-button" onClick={ttsPaused?resumeListening:pauseListening}>{ttsPaused?"Resume":"Pause"}</button>}<button className="text-button" onClick={ttsActive ? stopListening : listenToAnswer}>{ttsActive ? "Stop" : "Replay"}</button><button className="text-button" onClick={()=>openAI(aiFeature,view)}>Ask a follow-up <Icon name="arrow" size={13}/></button></div></div></section>}</div><aside className="ai-side"><div className="surface ai-tip"><span className="tip-icon"><Icon name="spark" size={17}/></span><div className="section-kicker">A USEFUL LITTLE TIP</div><h3>Share what you’re looking at.</h3><p>A photo of a problem, a page from your notes, or a quick description all make a great starting point.</p><div className="tip-divider"/><div className="tip-trust"><Icon name="settings" size={15}/><span>AI responses can make mistakes. Double-check important details.</span></div>{view === "AI Personal Tutor" && <AotThemeStickers themeId={theme} placement="tutor-eren"/>}</div><div className="surface ai-mode-list"><div className="section-kicker">JUMP TO A TOOL</div>{[["tutor","Personal tutor","book"],["explain","Explain a page","book"],["summarize","Summarize notes","file"],["questions","Practice questions","brain"],["doubt","Solve a doubt","help"]].map(([id,label,icon])=><button key={id} className={aiFeature===id?"selected":""} onClick={()=>openAI(id, id==="tutor"||id==="explain"?"AI Personal Tutor":id==="summarize"?"AI Summarizer":id==="questions"?"AI Question Generator":"AI Doubt Solver")}><Icon name={icon} size={16}/>{label}<Icon name="arrow" size={14}/></button>)}</div></aside></div>
+          </section>{view === "AI Personal Tutor" && tutorChat.length > 0 && (
+            <section ref={answerRef} className="surface tutor-chat-thread" aria-label="AI Tutor conversation">
+              <div className="tutor-chat-head">
+                <b>Conversation</b>
+                <button
+                  type="button"
+                  className="subtle-button"
+                  onClick={() => {
+                    setTutorChat([]);
+                    setAiAnswer("");
+                    setLastAiPrompt("");
+                  }}
+                >
+                  New chat
+                </button>
+              </div>
+              <div className="tutor-chat-list">
+                {tutorChat.map((msg) => {
+                  const hasRealTable = /\|.*\|.*\|/.test(msg.text) && /\|\s*-?\d+(\.\d+)?\s*\|/.test(msg.text);
+                  const branchCount = (msg.text.match(/^##\s+/gm) || []).length;
+                  const explicitVisualAllowed =
+                    (aiVisualMode === "graph" && hasRealTable) ||
+                    ((aiVisualMode === "mindmap" || aiVisualMode === "diagram") && branchCount >= 2) ||
+                    (aiVisualMode === "summary" && branchCount >= 1);
+                  const autoVisualWarranted =
+                    aiVisualMode === "auto" &&
+                    branchCount >= 2 &&
+                    /\b(diagram|mind ?map|flowchart|graph|plot|chart|draw|visuali[sz]e|cycle|process|anatomy|structure)\b/i.test(msg.visualPrompt || "");
+                  const showMsgVisuals = msg.role === "assistant" && (explicitVisualAllowed || autoVisualWarranted);
+                  return (
+                    <div key={msg.id} className={`tutor-bubble tutor-bubble--${msg.role}`}>
+                      {msg.role === "assistant" ? (
+                        <>
+                          <AIAnswer content={msg.text}/>
+                          {showMsgVisuals && <LazyStudyDiagram content={msg.text} prompt={msg.visualPrompt || ""} enabled={aiVisualMode === "diagram" || autoVisualWarranted}/>}
+                          {showMsgVisuals && <VisualStudyOutput content={msg.text} visualMode={aiVisualMode}/>}
+                        </>
+                      ) : (
+                        <span>{msg.text}</span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="tutor-chat-foot">
+                <button className="text-button" onClick={ttsActive ? stopListening : listenToAnswer}>
+                  {ttsActive ? "Stop reading" : "Listen to latest"}
+                </button>
+              </div>
+            </section>
+          )}{view !== "AI Personal Tutor" && aiAnswer && (() => {
+            const hasRealTable = /\|.*\|.*\|/.test(aiAnswer) && /\|\s*-?\d+(\.\d+)?\s*\|/.test(aiAnswer);
+            const branchCount = (aiAnswer.match(/^##\s+/gm) || []).length;
+            const explicitVisualAllowed =
+              (aiVisualMode === "graph" && hasRealTable) ||
+              ((aiVisualMode === "mindmap" || aiVisualMode === "diagram") && branchCount >= 2) ||
+              (aiVisualMode === "summary" && branchCount >= 1);
+            const autoVisualWarranted =
+              aiVisualMode === "auto" &&
+              branchCount >= 2 &&
+              /\b(diagram|mind ?map|flowchart|graph|plot|chart|draw|visuali[sz]e|cycle|process|anatomy|structure)\b/i.test(lastAiPrompt);
+            const showVisuals = explicitVisualAllowed || autoVisualWarranted;
+            return (
+              <section ref={answerRef} className="surface answer-panel"><div className="section-head"><div><div className="section-kicker">YOUR STUDY NOTES</div><h3>Here’s a place to start</h3></div><button className="save-button" onClick={saveAnswer}><Icon name="folder" size={15}/> Save to library</button></div><div className="answer-content"><AIAnswer content={aiAnswer}/>{(() => { const lab = detectInteractiveLab(`${lastAiPrompt}\n${aiAnswer.slice(0, 240)}`); return lab ? <InlineInteractiveLab labId={lab}/> : null; })()}{showVisuals && <LazyStudyDiagram content={aiAnswer} prompt={lastAiPrompt} enabled={aiVisualMode === "diagram" || autoVisualWarranted}/>}{showVisuals && <VisualStudyOutput content={aiAnswer} visualMode={aiVisualMode}/>}</div><div className="answer-foot"><span><Icon name="spark" size={14}/> {answerProvider}</span><div className="tts-actions"><button className="text-button" onClick={listenToAnswer}>Listen</button>{ttsActive&&<button className="text-button" onClick={ttsPaused?resumeListening:pauseListening}>{ttsPaused?"Resume":"Pause"}</button>}<button className="text-button" onClick={ttsActive ? stopListening : listenToAnswer}>{ttsActive ? "Stop" : "Replay"}</button></div></div></section>
+            );
+          })()}</div><aside className="ai-side">{(() => {
+            const currentKey = view === "AI Personal Tutor" ? "tutor" : aiFeature;
+            const visibleSessions = aiSessions.filter((s) => s.feature === currentKey);
+            return (
+              <div className="surface ai-history-card">
+                <div className="ai-history-head">
+                  <div className="section-kicker">SAVED CHATS</div>
+                  <button type="button" className="ai-history-new" onClick={startNewAiChat}>+ New</button>
+                </div>
+                {visibleSessions.length === 0 ? (
+                  <p className="ai-history-empty">Your past chats &amp; summaries stay saved locally on this device.</p>
+                ) : (
+                  <div className="ai-history-list">
+                    {visibleSessions.slice(0, 12).map((s) => {
+                      const active = s.id === activeAiSessionId;
+                      return (
+                        <div key={s.id} className={`ai-history-row${active ? " is-active" : ""}`}>
+                          <button type="button" className="ai-history-item" onClick={() => loadAiSession(s)}>
+                            <b>{s.title}</b>
+                            <small>{Math.ceil(s.messages.length / 2)} turn{Math.ceil(s.messages.length / 2) === 1 ? "" : "s"} · {new Date(s.updatedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</small>
+                          </button>
+                          <button type="button" className="ai-history-del" onClick={() => deleteAiSession(s.id)} aria-label={`Delete ${s.title}`} title="Delete chat">×</button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}<div className="surface ai-tip"><span className="tip-icon"><Icon name="spark" size={17}/></span><div className="section-kicker">A USEFUL LITTLE TIP</div><h3>Share what you’re looking at.</h3><p>A photo of a problem, a page from your notes, or a quick description all make a great starting point.</p><div className="tip-divider"/><div className="tip-trust"><Icon name="settings" size={15}/><span>AI responses can make mistakes. Double-check important details.</span></div>{view === "AI Personal Tutor" && <AotThemeStickers themeId={theme} placement="tutor-eren"/>}</div><div className="surface ai-mode-list"><div className="section-kicker">JUMP TO A TOOL</div>{[["tutor","Personal tutor","book"],["explain","Explain a page","book"],["summarize","Summarize notes","file"],["questions","Practice questions","brain"],["doubt","Solve a doubt","help"]].map(([id,label,icon])=><button key={id} className={aiFeature===id?"selected":""} onClick={()=>openAI(id, id==="tutor"||id==="explain"?"AI Personal Tutor":id==="summarize"?"AI Summarizer":id==="questions"?"AI Question Generator":"AI Doubt Solver")}><Icon name={icon} size={16}/>{label}<Icon name="arrow" size={14}/></button>)}</div></aside></div>
         </div>}
 
         {view === "Study Planner" && <Timetable/>}
@@ -2467,6 +2729,7 @@ export default function Home() {
             <section className="surface settings-card" style={{ marginTop: 14 }}>
               <SmartNotificationSettings onStatus={setStatus} />
             </section>
+            <AppIconPickerCard activeThemeId={theme} />
             {theme === "minecraft-nether" && (
               <div style={{ marginTop: 14, position: "relative" }}>
                 <img src="/images/gaming/mc-ghast.png" alt="" aria-hidden="true" className="mc-settings-ghast" />

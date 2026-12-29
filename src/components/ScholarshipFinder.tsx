@@ -98,6 +98,13 @@ const statusClass = {
   "Not Eligible": "ineligible",
 } as const;
 
+const statusColor: Record<keyof typeof statusClass, string> = {
+  Eligible: "var(--teal)",
+  "Likely Eligible": "var(--blue)",
+  "More Information Needed": "var(--amber)",
+  "Not Eligible": "var(--danger)",
+};
+
 const savedKey = "student-os-saved-scholarships";
 
 function streamApplies(level: string): boolean {
@@ -238,48 +245,126 @@ export default function ScholarshipFinder() {
     <div className="page-content tool-page scholarship-page">
       <div className="page-heading tool-heading">
         <div>
-          <div className="eyebrow"><span className="live-dot" /> OFFICIAL SCHOLARSHIP MATCHING</div>
+          <div className="eyebrow">
+            <span className="live-dot" /> OFFICIAL SCHOLARSHIP MATCHING
+          </div>
           <h1>Scholarship Finder</h1>
-          <p>Enter the essentials to review scholarships for your current level.</p>
+          <p>Enter the essentials to screen scholarships for your current education level.</p>
         </div>
+        {savedIds.length > 0 && (
+          <span
+            className="pill-tag"
+            style={{
+              borderRadius: 999,
+              padding: "6px 12px",
+              fontSize: 12,
+              fontWeight: 700,
+              color: "var(--teal)",
+              background: "color-mix(in srgb, var(--teal) 12%, var(--panel))",
+              borderColor: "color-mix(in srgb, var(--teal) 32%, transparent)",
+            }}
+          >
+            {savedIds.length} saved
+          </span>
+        )}
       </div>
 
-      <section className="surface scholarship-privacy" aria-label="Privacy information">
-        <span className="scholarship-privacy-icon" aria-hidden="true">✓</span>
-        <p><b>Private &amp; local.</b> Matching happens on this device — nothing is sent to AI or portals.</p>
+      {/* Private & Local Banner Pill */}
+      <section
+        className="surface scholarship-privacy"
+        aria-label="Privacy information"
+        style={{
+          padding: "11px 16px",
+          borderRadius: 14,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          background: "color-mix(in srgb, var(--teal) 8%, var(--panel))",
+          borderColor: "color-mix(in srgb, var(--teal) 26%, var(--line))",
+        }}
+      >
+        <span
+          className="scholarship-privacy-icon"
+          aria-hidden="true"
+          style={{
+            width: 24,
+            height: 24,
+            flex: "none",
+            borderRadius: "50%",
+            display: "grid",
+            placeItems: "center",
+            fontSize: 12,
+            fontWeight: 800,
+            color: "var(--teal)",
+            background: "color-mix(in srgb, var(--teal) 18%, transparent)",
+          }}
+        >
+          ✓
+        </span>
+        <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>
+          <b style={{ color: "var(--text)" }}>Private &amp; local.</b> Matching happens entirely on this device — nothing is sent to AI or external portals.
+        </p>
       </section>
 
-      <section className="surface scholarship-form-card">
-        <form ref={formRef} className="scholarship-form" onSubmit={findMatches}>
-          <div className="scholarship-form-grid">
-            <label>
+      <section className="surface scholarship-form-card" style={{ padding: 20 }}>
+        <form ref={formRef} className="scholarship-form" onSubmit={findMatches} style={{ display: "grid", gap: 16 }}>
+          <div
+            className="scholarship-form-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 12,
+            }}
+          >
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
               Current class / education level
-              <select value={profile.currentLevel} onChange={(event) => updateCurrentLevel(event.target.value)} required>
+              <select
+                value={profile.currentLevel}
+                onChange={(event) => updateCurrentLevel(event.target.value)}
+                required
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 <option value="">Select current level</option>
                 {classOptions.map((option) => <option key={option}>{option}</option>)}
               </select>
             </label>
 
-            <label>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
               Previous qualifying examination
-              <select value={profile.previousExam} onChange={(event) => updatePreviousExam(event.target.value)} required disabled={!profile.currentLevel}>
+              <select
+                value={profile.previousExam}
+                onChange={(event) => updatePreviousExam(event.target.value)}
+                required
+                disabled={!profile.currentLevel}
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 <option value="">Select previous examination</option>
                 {previousExamOptions.map((option) => <option key={option}>{option}</option>)}
               </select>
             </label>
 
-            <label>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
               Current education board
-              <select value={profile.currentBoard} onChange={(event) => updateProfile("currentBoard", event.target.value)} required>
+              <select
+                value={profile.currentBoard}
+                onChange={(event) => updateProfile("currentBoard", event.target.value)}
+                required
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 <option value="">Select current board</option>
                 {boardOptions.map((option) => <option key={option}>{option}</option>)}
               </select>
             </label>
 
             {showPreviousBoard && (
-              <label>
+              <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
                 Previous exam board
-                <select value={profile.previousBoard} onChange={(event) => updateProfile("previousBoard", event.target.value)} required>
+                <select
+                  value={profile.previousBoard}
+                  onChange={(event) => updateProfile("previousBoard", event.target.value)}
+                  required
+                  style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+                >
                   <option value="">Select previous board</option>
                   {boardOptions.map((option) => <option key={option}>{option}</option>)}
                 </select>
@@ -288,16 +373,20 @@ export default function ScholarshipFinder() {
 
             {profile.previousExam !== "Not applicable / starting level" && (
               <>
-                <label>
-                  Passing year <span className="scholarship-optional">(optional)</span>
-                  <select value={profile.passingYear} onChange={(event) => updateProfile("passingYear", event.target.value)}>
+                <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+                  <span>Passing year <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+                  <select
+                    value={profile.passingYear}
+                    onChange={(event) => updateProfile("passingYear", event.target.value)}
+                    style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+                  >
                     <option value="">Select year</option>
                     {passingYears.map((year) => <option key={year} value={year}>{year}</option>)}
                   </select>
                 </label>
-                <label>
-                  Previous exam percentage <span className="scholarship-optional">(optional)</span>
-                  <span className="scholarship-input-suffix">
+                <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+                  <span>Previous exam percentage <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+                  <span className="scholarship-input-suffix" style={{ display: "flex", alignItems: "center", gap: 6, minHeight: 38, padding: "0 10px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--panel-2)" }}>
                     <input
                       type="number"
                       min="0"
@@ -307,51 +396,68 @@ export default function ScholarshipFinder() {
                       value={profile.previousMarks}
                       onChange={(event) => updateProfile("previousMarks", event.target.value)}
                       placeholder="e.g. 78.5"
+                      style={{ flex: 1, minWidth: 0, border: "none", background: "transparent", color: "var(--text)", fontSize: 13, boxShadow: "none", padding: 0 }}
                     />
-                    <span>%</span>
+                    <span style={{ color: "var(--quiet)" }}>%</span>
                   </span>
                 </label>
               </>
             )}
 
             {showStream && (
-              <label>
-                Current stream <span className="scholarship-optional">(optional)</span>
-                <select value={profile.stream} onChange={(event) => updateProfile("stream", event.target.value)}>
+              <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+                <span>Current stream <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+                <select
+                  value={profile.stream}
+                  onChange={(event) => updateProfile("stream", event.target.value)}
+                  style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+                >
                   <option value="">Select stream</option>
                   {streamOptions.map((option) => <option key={option}>{option}</option>)}
                 </select>
               </label>
             )}
 
-            <label>
-              Category / caste <span className="scholarship-optional">(optional)</span>
-              <select value={profile.category} onChange={(event) => updateProfile("category", event.target.value)}>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+              <span>Category / caste <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+              <select
+                value={profile.category}
+                onChange={(event) => updateProfile("category", event.target.value)}
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 <option value="">Prefer not to select</option>
                 {["General", "SC", "ST", "OBC-A", "OBC-B", "Other", "Prefer not to say"].map((option) => <option key={option}>{option}</option>)}
               </select>
             </label>
 
-            <label>
-              Gender <span className="scholarship-optional">(optional)</span>
-              <select value={profile.gender} onChange={(event) => updateProfile("gender", event.target.value)}>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+              <span>Gender <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+              <select
+                value={profile.gender}
+                onChange={(event) => updateProfile("gender", event.target.value)}
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 <option value="">Prefer not to select</option>
                 {["Male", "Female", "Other", "Prefer not to say"].map((option) => <option key={option}>{option}</option>)}
               </select>
             </label>
 
-            <label>
-              Annual family income <span className="scholarship-optional">(optional)</span>
-              <select value={profile.annualIncome} onChange={(event) => updateProfile("annualIncome", event.target.value)}>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+              <span>Annual family income <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+              <select
+                value={profile.annualIncome}
+                onChange={(event) => updateProfile("annualIncome", event.target.value)}
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 <option value="">Select income band</option>
                 {incomeOptions.map((option) => <option key={option}>{option}</option>)}
               </select>
             </label>
 
-            <label>
-              Approximate income <span className="scholarship-optional">(optional)</span>
-              <span className="scholarship-input-suffix">
-                <span aria-hidden="true">₹</span>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
+              <span>Approximate income <span className="scholarship-optional" style={{ fontWeight: 400, color: "var(--quiet)" }}>(optional)</span></span>
+              <span className="scholarship-input-suffix" style={{ display: "flex", alignItems: "center", gap: 6, minHeight: 38, padding: "0 10px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--panel-2)" }}>
+                <span aria-hidden="true" style={{ color: "var(--quiet)" }}>₹</span>
                 <input
                   type="number"
                   min="0"
@@ -360,76 +466,174 @@ export default function ScholarshipFinder() {
                   value={profile.approximateIncome}
                   onChange={(event) => updateProfile("approximateIncome", event.target.value)}
                   placeholder="Approximate amount"
+                  style={{ flex: 1, minWidth: 0, border: "none", background: "transparent", color: "var(--text)", fontSize: 13, boxShadow: "none", padding: 0 }}
                 />
               </span>
             </label>
 
-            <label>
+            <label style={{ display: "grid", gap: 5, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
               Domicile state
-              <select value={profile.domicileState} onChange={(event) => updateProfile("domicileState", event.target.value)} required>
+              <select
+                value={profile.domicileState}
+                onChange={(event) => updateProfile("domicileState", event.target.value)}
+                required
+                style={{ minHeight: 38, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+              >
                 {states.map((state) => <option key={state}>{state}</option>)}
               </select>
             </label>
           </div>
 
-          {formError && <p className="scholarship-form-error" role="alert">{formError}</p>}
-          {bookmarkError && <p className="scholarship-form-error" role="alert">{bookmarkError}</p>}
-          <button type="submit" className="primary-btn scholarship-submit" disabled={loading}>
-            {loading ? <><span className="scholarship-spinner" aria-hidden="true" /> Matching…</> : <>Find My Scholarships <span aria-hidden="true">→</span></>}
-          </button>
+          {formError && <p className="inline-error scholarship-form-error" role="alert" style={{ margin: 0 }}>{formError}</p>}
+          {bookmarkError && <p className="inline-error scholarship-form-error" role="alert" style={{ margin: 0 }}>{bookmarkError}</p>}
+          <div style={{ display: "flex", justifyContent: "flex-start" }}>
+            <button type="submit" className="primary-btn scholarship-submit" disabled={loading} style={{ minHeight: 40, padding: "0 20px" }}>
+              {loading ? <><span className="spinner" aria-hidden="true" /> Matching…</> : <>Find My Scholarships <span aria-hidden="true">→</span></>}
+            </button>
+          </div>
         </form>
       </section>
 
       {loading && (
-        <div className="scholarship-loading" role="status">
-          <span className="scholarship-spinner" aria-hidden="true" />
+        <div
+          className="surface scholarship-loading"
+          role="status"
+          style={{
+            padding: "18px 20px",
+            borderRadius: 14,
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            fontSize: 13,
+            color: "var(--muted)",
+          }}
+        >
+          <span className="spinner" aria-hidden="true" />
           Checking applicable scholarship rules…
         </div>
       )}
 
       {results && (
-        <section className="scholarship-results" ref={resultsRef} aria-labelledby="scholarship-results-title">
-          <div className="scholarship-results-heading">
-            <div>
-              <div className="section-kicker">YOUR RESULTS</div>
-              <h2 id="scholarship-results-title">Scholarships for your level</h2>
-              <p>Results are screening suggestions. Confirm the latest official notice before applying.</p>
+        <section className="scholarship-results" ref={resultsRef} aria-labelledby="scholarship-results-title" style={{ display: "grid", gap: 14 }}>
+          <div
+            className="scholarship-results-heading"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              paddingBottom: 10,
+              borderBottom: "1px solid var(--line-soft)",
+            }}
+          >
+            <div style={{ display: "grid", gap: 3 }}>
+              <div className="section-kicker">YOUR RESULTS · {results.length} MATCH{results.length === 1 ? "" : "ES"}</div>
+              <h2 id="scholarship-results-title" style={{ margin: 0, fontSize: 20, letterSpacing: "-0.025em" }}>Scholarships for your level</h2>
+              <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>Screening suggestions only — always confirm the latest official notice before applying.</p>
             </div>
-            <button type="button" className="subtle-button" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>Edit information</button>
+            <button
+              type="button"
+              className="subtle-button"
+              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              style={{ minHeight: 34, padding: "0 13px" }}
+            >
+              Edit information
+            </button>
           </div>
 
           {results.length === 0 ? (
-            <section className="surface scholarship-empty">
-              <h3>No suitable scholarship found</h3>
-              <p>No verified programme in this lightweight finder applies to the selected level. Check the official portals for other programmes.</p>
+            <section className="surface empty-state scholarship-empty" style={{ padding: "36px 16px", gap: 8 }}>
+              <h3 style={{ margin: 0, fontSize: 16 }}>No suitable scholarship found</h3>
+              <p style={{ margin: 0, maxWidth: 420, fontSize: 13, color: "var(--muted)" }}>
+                No verified programme in this lightweight finder applies to the selected level. Check the official portals for other programmes.
+              </p>
             </section>
           ) : (
-            <div className="scholarship-results-list">
+            <div className="scholarship-results-list" style={{ display: "grid", gap: 14 }}>
               {results.map((result) => {
                 const saved = savedIds.includes(result.id);
+                const badgeColor = statusColor[result.status];
                 const asksMinority =
                   result.id === "aikyashree" &&
                   result.missingRequirements.includes("Minority status");
                 return (
-                  <article className="surface scholarship-card" key={result.id}>
-                    <div className="scholarship-card-top">
-                      <div>
-                        <span className="scholarship-government-tag">{result.provider}</span>
-                        <h3>{result.name}</h3>
+                  <article
+                    className="surface scholarship-card"
+                    key={result.id}
+                    style={{
+                      padding: 20,
+                      borderRadius: 16,
+                      display: "grid",
+                      gap: 12,
+                    }}
+                  >
+                    <div className="scholarship-card-top" style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
+                      <div style={{ display: "grid", gap: 5 }}>
+                        <span
+                          className="scholarship-government-tag"
+                          style={{
+                            justifySelf: "start",
+                            padding: "3px 9px",
+                            borderRadius: 999,
+                            fontSize: 10.5,
+                            fontWeight: 700,
+                            color: "var(--muted)",
+                            background: "var(--panel-2)",
+                            border: "1px solid var(--line-soft)",
+                          }}
+                        >
+                          {result.provider}
+                        </span>
+                        <h3 style={{ margin: 0, fontSize: 17.5, fontWeight: 720, letterSpacing: "-0.02em" }}>{result.name}</h3>
                       </div>
-                      <span className={`scholarship-status ${statusClass[result.status]}`}>{result.status}</span>
+                      <span
+                        className={`scholarship-status ${statusClass[result.status]}`}
+                        style={{
+                          padding: "4px 11px",
+                          borderRadius: 999,
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          color: badgeColor,
+                          background: `color-mix(in srgb, ${badgeColor} 13%, var(--panel-2))`,
+                          border: `1px solid color-mix(in srgb, ${badgeColor} 32%, transparent)`,
+                        }}
+                      >
+                        {result.status}
+                      </span>
                     </div>
-                    <p className="scholarship-reason">{result.reason}</p>
+
+                    <p className="scholarship-reason" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "var(--muted)" }}>
+                      {result.reason}
+                    </p>
+
                     {result.missingRequirements.length > 0 && (
-                      <div className="scholarship-missing">
-                        <b>Important missing requirements</b>
-                        <ul>{result.missingRequirements.map((item) => <li key={item}>{item}</li>)}</ul>
+                      <div
+                        className="scholarship-missing"
+                        style={{
+                          padding: "11px 14px",
+                          borderRadius: 12,
+                          background: "color-mix(in srgb, var(--amber) 9%, var(--panel-2))",
+                          border: "1px solid color-mix(in srgb, var(--amber) 26%, transparent)",
+                          display: "grid",
+                          gap: 5,
+                        }}
+                      >
+                        <b style={{ fontSize: 12, color: "var(--amber)" }}>Important missing requirements</b>
+                        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5 }}>
+                          {result.missingRequirements.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
                       </div>
                     )}
+
                     {asksMinority && (
-                      <label className="scholarship-context-field">
+                      <label className="scholarship-context-field" style={{ display: "grid", gap: 5, maxWidth: 260, fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>
                         Minority status
-                        <select value={profile.minority} onChange={(event) => updateMinority(event.target.value)}>
+                        <select
+                          value={profile.minority}
+                          onChange={(event) => updateMinority(event.target.value)}
+                          style={{ minHeight: 36, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
+                        >
                           <option value="">Select status</option>
                           <option>Yes</option>
                           <option>No</option>
@@ -437,14 +641,63 @@ export default function ScholarshipFinder() {
                         </select>
                       </label>
                     )}
-                    <div className="scholarship-card-facts">
-                      <div><span>Application deadline</span><b>{result.deadline}</b></div>
-                      <div><span>Information verified</span><b>{result.lastVerified}</b></div>
+
+                    <div
+                      className="scholarship-card-facts"
+                      style={{ display: "flex", flexWrap: "wrap", gap: 10 }}
+                    >
+                      <div style={{ padding: "8px 12px", borderRadius: 10, background: "var(--panel-2)", border: "1px solid var(--line-soft)", display: "grid", gap: 2 }}>
+                        <span style={{ fontSize: 10.5, color: "var(--quiet)", fontWeight: 600 }}>Application deadline</span>
+                        <b style={{ fontSize: 12.5 }}>{result.deadline}</b>
+                      </div>
+                      <div style={{ padding: "8px 12px", borderRadius: 10, background: "var(--panel-2)", border: "1px solid var(--line-soft)", display: "grid", gap: 2 }}>
+                        <span style={{ fontSize: 10.5, color: "var(--quiet)", fontWeight: 600 }}>Information verified</span>
+                        <b style={{ fontSize: 12.5 }}>{result.lastVerified}</b>
+                      </div>
                     </div>
-                    <div className="scholarship-card-footer">
-                      <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer">Official details ↗</a>
-                      <a className="scholarship-apply-link" href={result.applicationUrl} target="_blank" rel="noopener noreferrer">Official application link ↗</a>
-                      <button type="button" className={`subtle-button scholarship-save ${saved ? "saved" : ""}`} onClick={() => toggleSaved(result.id)}>
+
+                    <div
+                      className="scholarship-card-footer"
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: 10,
+                        paddingTop: 10,
+                        borderTop: "1px solid var(--line-soft)",
+                      }}
+                    >
+                      <a
+                        className="subtle-button"
+                        href={result.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ textDecoration: "none", minHeight: 34, padding: "0 13px", fontSize: 12.5 }}
+                      >
+                        Official details ↗
+                      </a>
+                      <a
+                        className="primary-btn scholarship-apply-link"
+                        href={result.applicationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ textDecoration: "none", minHeight: 34, padding: "0 14px", fontSize: 12.5 }}
+                      >
+                        Official application ↗
+                      </a>
+                      <button
+                        type="button"
+                        className={`subtle-button scholarship-save${saved ? " saved" : ""}`}
+                        onClick={() => toggleSaved(result.id)}
+                        style={{
+                          marginLeft: "auto",
+                          minHeight: 34,
+                          padding: "0 13px",
+                          fontSize: 12.5,
+                          borderColor: saved ? "color-mix(in srgb, var(--teal) 50%, transparent)" : undefined,
+                          color: saved ? "var(--teal)" : undefined,
+                        }}
+                      >
                         {saved ? "Saved ✓" : "Save Scholarship"}
                       </button>
                     </div>
@@ -453,7 +706,9 @@ export default function ScholarshipFinder() {
               })}
             </div>
           )}
-          <p className="scholarship-results-note">Official portal rules remain the final authority. A verification requirement is shown when the current guideline cannot be confirmed.</p>
+          <p className="scholarship-results-note" style={{ margin: 0, fontSize: 12, color: "var(--quiet)" }}>
+            Official portal rules remain the final authority. A verification requirement is shown when the current guideline cannot be confirmed.
+          </p>
         </section>
       )}
     </div>

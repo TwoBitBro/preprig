@@ -1,0 +1,2187 @@
+/* ============================================================================
+   Student OS — Workspace Remaster Layer (v2)
+   Modern, calm, theme-adaptive redesign across EVERY feature page:
+   Linear + Perplexity + Craft + Apple clarity.
+   Strictly scoped to `.page-content.tool-page` so Dashboard, Sidebar & Sujo
+   remain 100% untouched. Zero hardcoded dark/light-only colors; adapts cleanly
+   to all 40 themes via existing design tokens.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Canvas Tokens, Rhythm & Settle Animation
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page {
+  --ws-radius-xl: 24px;
+  --ws-radius-lg: 18px;
+  --ws-radius-md: 14px;
+  --ws-radius-sm: 10px;
+  --ws-radius-pill: 999px;
+
+  --ws-bg-surface: color-mix(in srgb, var(--panel) 94%, var(--bg));
+  --ws-bg-subtle: color-mix(in srgb, var(--panel-2, var(--panel)) 72%, transparent);
+  --ws-bg-hover: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  --ws-bg-accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --ws-bg-accent-mid: color-mix(in srgb, var(--accent) 18%, transparent);
+
+  --ws-hairline: color-mix(in srgb, var(--line) 68%, transparent);
+  --ws-hairline-soft: color-mix(in srgb, var(--line-soft, var(--line)) 58%, transparent);
+  --ws-hairline-strong: color-mix(in srgb, var(--accent) 44%, var(--ws-hairline));
+
+  --ws-ink: var(--text);
+  --ws-ink-muted: color-mix(in srgb, var(--text) 72%, var(--quiet));
+  --ws-ink-quiet: var(--quiet);
+
+  --ws-elev-1:
+    0 1px 2px color-mix(in srgb, var(--text) 5%, transparent),
+    0 10px 28px -20px color-mix(in srgb, var(--text) 18%, transparent);
+  --ws-elev-2:
+    0 2px 6px color-mix(in srgb, var(--text) 7%, transparent),
+    0 22px 48px -26px color-mix(in srgb, var(--text) 24%, transparent);
+  --ws-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: ws-page-settle 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ws-page-settle {
+  from {
+    opacity: 0.92;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   2. Editorial Headings, Eyebrows, Section Heads & KPI Strips
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .page-heading,
+.page-content.tool-page .tool-heading,
+.page-content.tool-page .editorial-heading,
+.page-content.tool-page .timetable-heading,
+.page-content.tool-page .flash-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ws-hairline);
+  margin-bottom: 2px;
+}
+
+.page-content.tool-page .page-heading h1,
+.page-content.tool-page .tool-heading h1,
+.page-content.tool-page .editorial-heading h1,
+.page-content.tool-page .timetable-heading h1,
+.page-content.tool-page .flash-page-heading h1 {
+  letter-spacing: -0.03em;
+  font-weight: 760;
+  line-height: 1.1;
+  color: var(--ws-ink);
+}
+
+.page-content.tool-page .page-heading p,
+.page-content.tool-page .tool-heading p,
+.page-content.tool-page .editorial-heading p {
+  max-width: 64ch;
+  line-height: 1.54;
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .eyebrow,
+.page-content.tool-page .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-content.tool-page .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ws-hairline-soft);
+  margin-bottom: 14px;
+}
+
+.page-content.tool-page .section-head h2,
+.page-content.tool-page .section-head h3 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ws-ink);
+}
+
+.page-content.tool-page .heading-actions,
+.page-content.tool-page .timetable-header-actions,
+.page-content.tool-page .flash-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* KPI summary strips */
+.page-content.tool-page .stats-grid,
+.page-content.tool-page .analytics-stats {
+  gap: 14px;
+}
+
+.page-content.tool-page .stat-card,
+.page-content.tool-page .settings-mini-stat,
+.page-content.tool-page .timetable-stat {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: none;
+  transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-content.tool-page .stat-card:hover,
+.page-content.tool-page .timetable-stat:hover {
+  border-color: var(--ws-hairline-strong);
+  transform: translateY(-1px);
+}
+
+.page-content.tool-page .stat-label {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ws-ink-quiet);
+}
+
+.page-content.tool-page .stat-number,
+.page-content.tool-page .large-count {
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 780;
+  color: var(--ws-ink);
+}
+
+.page-content.tool-page .stat-foot {
+  color: var(--ws-ink-muted);
+  font-size: 0.8rem;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Calm Surface Hierarchy (No Heavy Double-Box Fatigue)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page > .surface,
+.page-content.tool-page .planner-layout > .surface,
+.page-content.tool-page .ai-layout > .surface,
+.page-content.tool-page .ai-main-col > .surface,
+.page-content.tool-page .ai-side > .surface,
+.page-content.tool-page .settings-grid-cards > .surface,
+.page-content.tool-page .duel-grid > .surface,
+.page-content.tool-page .flash-layout > .surface,
+.page-content.tool-page .scholarship-form-card,
+.page-content.tool-page .notes-shell,
+.page-content.tool-page .timetable-shell {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-content.tool-page .surface .surface {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Unified Interactive Controls (Buttons, Inputs, Pills, Chips)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page input[type="text"],
+.page-content.tool-page input[type="search"],
+.page-content.tool-page input[type="email"],
+.page-content.tool-page input[type="date"],
+.page-content.tool-page input[type="time"],
+.page-content.tool-page input[type="number"],
+.page-content.tool-page input[type="url"],
+.page-content.tool-page select,
+.page-content.tool-page textarea,
+.page-content.tool-page .mod-search,
+.page-content.tool-page .mod-select,
+.page-content.tool-page .mod-textarea,
+.page-content.tool-page .sujo-search {
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+  color: var(--ws-ink);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.page-content.tool-page input::placeholder,
+.page-content.tool-page textarea::placeholder {
+  color: var(--ws-ink-quiet);
+  opacity: 0.85;
+}
+
+.page-content.tool-page input:focus,
+.page-content.tool-page select:focus,
+.page-content.tool-page textarea:focus,
+.page-content.tool-page .mod-search:focus,
+.page-content.tool-page .mod-select:focus,
+.page-content.tool-page .mod-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ws-ring);
+  background: var(--panel);
+}
+
+.page-content.tool-page button:focus-visible,
+.page-content.tool-page a:focus-visible {
+  outline: none;
+  box-shadow: var(--ws-ring);
+}
+
+/* Primary action pill */
+.page-content.tool-page .primary-btn,
+.page-content.tool-page .scholarship-submit,
+.page-content.tool-page .focus-start {
+  border-radius: var(--ws-radius-pill);
+  font-weight: 660;
+  letter-spacing: -0.005em;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.page-content.tool-page .primary-btn:hover:not(:disabled),
+.page-content.tool-page .scholarship-submit:hover:not(:disabled),
+.page-content.tool-page .focus-start:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--accent) 58%, transparent);
+  filter: brightness(1.04);
+}
+
+.page-content.tool-page .primary-btn:active:not(:disabled),
+.page-content.tool-page .scholarship-submit:active:not(:disabled),
+.page-content.tool-page .focus-start:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Secondary / subtle / save pills */
+.page-content.tool-page .subtle-button,
+.page-content.tool-page .save-button,
+.page-content.tool-page .flash-import-trigger,
+.page-content.tool-page .scholarship-apply-link {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+  color: var(--ws-ink);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.page-content.tool-page .subtle-button:hover:not(:disabled),
+.page-content.tool-page .save-button:hover:not(:disabled),
+.page-content.tool-page .flash-import-trigger:hover:not(:disabled),
+.page-content.tool-page .scholarship-apply-link:hover:not(:disabled) {
+  border-color: var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-soft);
+}
+
+.page-content.tool-page .subtle-button:active:not(:disabled),
+.page-content.tool-page .save-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.page-content.tool-page .danger-button {
+  border-radius: var(--ws-radius-pill);
+  transition: transform 0.14s ease, filter 0.16s ease;
+}
+
+.page-content.tool-page .danger-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.page-content.tool-page .icon-btn {
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.page-content.tool-page .icon-btn:hover:not(:disabled) {
+  background: var(--ws-bg-accent-soft);
+  border-color: var(--ws-hairline-soft);
+}
+
+/* Filter chips, tags, count pills & segmented tabs */
+.page-content.tool-page .count-pill,
+.page-content.tool-page .pill-tag,
+.page-content.tool-page .mod-save-pill,
+.page-content.tool-page .timetable-conflict-pill,
+.page-content.tool-page .duel-lock-badge,
+.page-content.tool-page .scholarship-government-tag {
+  border-radius: var(--ws-radius-pill);
+  font-weight: 660;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+.page-content.tool-page .sos-chip-row,
+.page-content.tool-page .ai-source-chips,
+.page-content.tool-page .duel-history-chips,
+.page-content.tool-page .ilab-pills,
+.page-content.tool-page .timetable-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-content.tool-page .task-filter-tabs,
+.page-content.tool-page .duel-tabs,
+.page-content.tool-page .ilab-tabs,
+.page-content.tool-page .timetable-view-switch,
+.page-content.tool-page .timetable-day-tabs,
+.page-content.tool-page .analytics-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+}
+
+.page-content.tool-page .task-filter-tabs button,
+.page-content.tool-page .duel-tabs button,
+.page-content.tool-page .ilab-tabs button,
+.page-content.tool-page .timetable-view-switch button,
+.page-content.tool-page .timetable-day-tabs button,
+.page-content.tool-page .analytics-range button {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid transparent;
+  font-weight: 620;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.page-content.tool-page .task-filter-tabs button.active,
+.page-content.tool-page .task-filter-tabs button[aria-pressed="true"],
+.page-content.tool-page .duel-tabs button.active,
+.page-content.tool-page .duel-tabs button[aria-pressed="true"],
+.page-content.tool-page .ilab-tabs button.active,
+.page-content.tool-page .ilab-tabs button[aria-selected="true"],
+.page-content.tool-page .timetable-view-switch button.active,
+.page-content.tool-page .timetable-day-tabs button.active,
+.page-content.tool-page .analytics-range button.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* ----------------------------------------------------------------------------
+   5. AI Study Studio (Tutor · Summarizer · Question Gen · Doubt Solver ·
+      Ask My Notes · Exam Mode · Revision Centre)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .ai-layout {
+  gap: 18px;
+}
+
+.page-content.tool-page .ai-main-col,
+.page-content.tool-page .ai-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-content.tool-page .ai-panel,
+.page-content.tool-page .ai-composer,
+.page-content.tool-page .composer-panel {
+  border-radius: var(--ws-radius-lg);
+  box-shadow: var(--ws-elev-2);
+}
+
+.page-content.tool-page .ai-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-content.tool-page .ai-prompt-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .ai-options-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+}
+
+.page-content.tool-page .ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--ws-hairline-soft);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.page-content.tool-page .ai-tip {
+  border-radius: var(--ws-radius-md);
+  border: 1px dashed var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-soft);
+  color: var(--ws-ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.page-content.tool-page .ai-mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-content.tool-page .ai-mode-list button {
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid transparent;
+  text-align: left;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.page-content.tool-page .ai-mode-list button:hover {
+  transform: translateX(2px);
+  background: var(--ws-bg-accent-soft);
+  border-color: var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .ai-mode-list button.selected,
+.page-content.tool-page .ai-mode-list button.active {
+  border-color: var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-mid);
+  color: var(--ws-ink);
+}
+
+/* Perplexity-inspired Answer Reading Sheet */
+.page-content.tool-page .answer-panel,
+.page-content.tool-page .sos-ai-reply-box {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--ws-hairline));
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-2);
+}
+
+.page-content.tool-page .answer-content,
+.page-content.tool-page .ai-markdown {
+  max-width: 72ch;
+  line-height: 1.72;
+  font-size: 0.96rem;
+  color: var(--ws-ink);
+}
+
+.page-content.tool-page .ai-markdown h1,
+.page-content.tool-page .ai-markdown h2,
+.page-content.tool-page .ai-markdown h3 {
+  letter-spacing: -0.02em;
+  margin-top: 1.15em;
+  margin-bottom: 0.4em;
+  color: var(--ws-ink);
+}
+
+.page-content.tool-page .ai-markdown blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 6px 14px;
+  border-radius: 0 var(--ws-radius-sm) var(--ws-radius-sm) 0;
+  background: var(--ws-bg-accent-soft);
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .ai-markdown code {
+  border-radius: 6px;
+  padding: 1px 6px;
+  background: var(--ws-bg-subtle);
+  border: 1px solid var(--ws-hairline-soft);
+  font-size: 0.88em;
+}
+
+.page-content.tool-page .ai-markdown pre {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: color-mix(in srgb, var(--bg) 82%, var(--panel));
+  overflow-x: auto;
+}
+
+.page-content.tool-page .answer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--ws-hairline-soft);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+/* Interactive Question Generator cards */
+.page-content.tool-page .qn-active-card,
+.page-content.tool-page .qn-pair-panel,
+.page-content.tool-page .qn-custom-form {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+}
+
+.page-content.tool-page .qn-options-grid {
+  gap: 10px;
+}
+
+.page-content.tool-page .qn-correct-pick {
+  border-color: var(--teal, var(--accent));
+  background: color-mix(in srgb, var(--teal, var(--accent)) 14%, transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Interactive Labs
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page.ilab-hub {
+  gap: 18px;
+}
+
+.page-content.tool-page .ilab-card {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+  overflow: hidden;
+}
+
+.page-content.tool-page .ilab-head {
+  border-bottom: 1px solid var(--ws-hairline-soft);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 50%, transparent);
+}
+
+.page-content.tool-page .ilab-badge {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.page-content.tool-page .ilab-canvas-wrap {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: color-mix(in srgb, var(--bg) 78%, var(--panel));
+}
+
+.page-content.tool-page .ilab-controls,
+.page-content.tool-page .ilab-readouts {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+}
+
+.page-content.tool-page .ilab-toolbar,
+.page-content.tool-page .ilab-actions {
+  gap: 8px;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Study Planner (Timetable) & Syllabus Tracker
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page.timetable-page {
+  gap: 16px;
+}
+
+.page-content.tool-page .timetable-toolbar {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  padding: 10px 12px;
+}
+
+.page-content.tool-page .timetable-week-header,
+.page-content.tool-page .timetable-time-gutter {
+  border-color: var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .timetable-week-body,
+.page-content.tool-page .timetable-daily-canvas {
+  border-color: var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .timetable-now-line {
+  background: var(--accent);
+}
+
+.page-content.tool-page .timetable-breakdown-bar,
+.page-content.tool-page .timetable-progress,
+.page-content.tool-page .mini-track {
+  border-radius: var(--ws-radius-pill);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 42%, transparent);
+}
+
+.page-content.tool-page .timetable-modal {
+  border-radius: var(--ws-radius-xl);
+  border: 1px solid var(--ws-hairline-strong);
+  background: var(--panel);
+  box-shadow: var(--ws-elev-2);
+}
+
+.page-content.tool-page .timetable-modal-head {
+  border-bottom: 1px solid var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .completion-stat {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+}
+
+/* ----------------------------------------------------------------------------
+   8. To-Do List / Task Manager (Things 3 + Linear)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .task-manager {
+  gap: 14px;
+}
+
+.page-content.tool-page .task-form {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+  padding: 12px;
+}
+
+.page-content.tool-page .full-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-content.tool-page .full-task,
+.page-content.tool-page .task-manager .task-row,
+.page-content.tool-page .task-list > li,
+.page-content.tool-page .task-item {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-surface);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.page-content.tool-page .full-task:hover,
+.page-content.tool-page .task-manager .task-row:hover,
+.page-content.tool-page .task-list > li:hover,
+.page-content.tool-page .task-item:hover {
+  background: var(--ws-bg-hover);
+  border-color: var(--ws-hairline-strong);
+  transform: translateY(-1px);
+}
+
+.page-content.tool-page .task-deadline {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ws-ink-quiet);
+}
+
+/* ----------------------------------------------------------------------------
+   9. Focus Mode Sanctuary (Distraction-Free Precision)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page.focus-page {
+  align-items: stretch;
+  gap: 20px;
+}
+
+.page-content.tool-page.focus-page .focus-panel {
+  border-radius: var(--ws-radius-xl);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-2);
+  padding: clamp(22px, 3.2vw, 40px);
+}
+
+.page-content.tool-page.focus-page .focus-panel-active {
+  border-color: color-mix(in srgb, var(--accent) 56%, var(--ws-hairline));
+  box-shadow:
+    var(--ws-elev-2),
+    0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent),
+    inset 0 0 48px -22px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.page-content.tool-page.focus-page .focus-ring {
+  filter: drop-shadow(0 10px 26px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+
+.page-content.tool-page.focus-page .focus-controls {
+  gap: 10px;
+}
+
+.page-content.tool-page.focus-page .focus-end-session {
+  border-radius: var(--ws-radius-pill);
+}
+
+.page-content.tool-page.focus-page .focus-summary {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+}
+
+/* ----------------------------------------------------------------------------
+   10. Notes Editor (Craft + Bear Reading & Writing Sheet)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .notes-shell {
+  overflow: hidden;
+}
+
+.page-content.tool-page .notes-sidebar {
+  border-right: 1px solid var(--ws-hairline-soft);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 54%, transparent);
+}
+
+.page-content.tool-page .notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-content.tool-page .notes-list button,
+.page-content.tool-page .notes-list li {
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.page-content.tool-page .notes-list button:hover {
+  background: var(--ws-bg-accent-soft);
+}
+
+.page-content.tool-page .notes-list button.active,
+.page-content.tool-page .notes-list button.selected {
+  border-color: var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-mid);
+}
+
+.page-content.tool-page .notes-toolbar {
+  border-bottom: 1px solid var(--ws-hairline-soft);
+  padding-bottom: 10px;
+}
+
+.page-content.tool-page .notes-md-bar-wrap {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+  padding: 4px;
+}
+
+.page-content.tool-page .notes-md-bar button {
+  border-radius: var(--ws-radius-pill);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page-content.tool-page .notes-md-bar button:hover {
+  background: var(--ws-bg-accent-soft);
+  color: var(--accent);
+}
+
+.page-content.tool-page .notes-title-input {
+  letter-spacing: -0.025em;
+  font-weight: 740;
+  border-color: transparent;
+  background: transparent;
+}
+
+.page-content.tool-page .notes-title-input:focus {
+  border-color: var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+}
+
+.page-content.tool-page .notes-textarea,
+.page-content.tool-page .notes-preview-body {
+  line-height: 1.72;
+  font-size: 0.96rem;
+}
+
+.page-content.tool-page .notes-word-meta {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  color: var(--ws-ink-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   11. Smart Flashcards, Vocabulary Builder & Mistake Notebook
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .flash-layout {
+  gap: 18px;
+}
+
+.page-content.tool-page .flash-study,
+.page-content.tool-page .flash-create,
+.page-content.tool-page .flash-overview {
+  border-radius: var(--ws-radius-lg);
+}
+
+.page-content.tool-page .review-buttons {
+  gap: 10px;
+}
+
+.page-content.tool-page .review-buttons button {
+  border-radius: var(--ws-radius-pill);
+  font-weight: 660;
+  transition: transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.page-content.tool-page .review-buttons button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.page-content.tool-page .vocab-quiz {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+}
+
+.page-content.tool-page .vocab-answer {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--ws-hairline));
+  background: var(--ws-bg-accent-soft);
+}
+
+.page-content.tool-page .vocab-example {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .mistake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-content.tool-page .mistake-card {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: none;
+  transition: border-color 0.18s ease, transform 0.16s ease;
+}
+
+.page-content.tool-page .mistake-card:hover {
+  border-color: var(--ws-hairline-strong);
+  transform: translateY(-1px);
+}
+
+.page-content.tool-page .mistake-top {
+  border-bottom: 1px solid var(--ws-hairline-soft);
+  padding-bottom: 8px;
+}
+
+.page-content.tool-page .mistake-reason {
+  border-radius: var(--ws-radius-sm);
+  border-left: 3px solid var(--blue, var(--accent));
+  background: var(--ws-bg-subtle);
+  padding: 8px 12px;
+}
+
+/* ----------------------------------------------------------------------------
+   12. Student Community (Study Duel & P2P Chat)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .duel-grid {
+  gap: 18px;
+}
+
+.page-content.tool-page .duel-card,
+.page-content.tool-page .duel-lock-card,
+.page-content.tool-page .duel-scoreboard,
+.page-content.tool-page .p2p-chat-panel {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+}
+
+.page-content.tool-page .duel-code-box,
+.page-content.tool-page .duel-short-code {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-soft);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.page-content.tool-page .duel-vs-badge {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline-strong);
+  background: var(--ws-bg-accent-mid);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.page-content.tool-page .duel-player {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+}
+
+.page-content.tool-page .duel-lead-bar {
+  border-radius: var(--ws-radius-pill);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 42%, transparent);
+}
+
+.page-content.tool-page .duel-honest-note {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .p2p-chat-head {
+  border-bottom: 1px solid var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .p2p-messages {
+  gap: 10px;
+}
+
+.page-content.tool-page .p2p-composer {
+  border-top: 1px solid var(--ws-hairline-soft);
+  padding-top: 10px;
+  gap: 8px;
+}
+
+/* ----------------------------------------------------------------------------
+   13. Performance Analytics
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .progress-chart-panel {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+}
+
+.page-content.tool-page .progress-bar-track {
+  border-radius: var(--ws-radius-pill);
+  background: color-mix(in srgb, var(--line) 38%, transparent);
+  overflow: hidden;
+}
+
+.page-content.tool-page .progress-series-list li,
+.page-content.tool-page .progress-series-list > div {
+  border-radius: var(--ws-radius-sm);
+  border-bottom: 1px solid var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .progress-chart-foot {
+  border-top: 1px solid var(--ws-hairline-soft);
+  color: var(--ws-ink-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   14. Document Library & Saved Notes
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .document-toolbar {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+  padding: 10px 12px;
+}
+
+.page-content.tool-page .document-grid {
+  gap: 14px;
+}
+
+.page-content.tool-page .document-card,
+.page-content.tool-page .library-item {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page-content.tool-page .document-card:hover,
+.page-content.tool-page .library-item:hover {
+  border-color: var(--ws-hairline-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--ws-elev-1);
+}
+
+.page-content.tool-page .document-preview,
+.page-content.tool-page .library-reader {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+}
+
+/* ----------------------------------------------------------------------------
+   15. Resources Centre, Career Explorer, Wellness & Scholarships
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page.sos-module-page,
+.page-content.tool-page.scholarship-page {
+  gap: 18px;
+}
+
+.page-content.tool-page .sos-filter-bar {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-subtle);
+  padding: 10px 12px;
+}
+
+.page-content.tool-page .sos-module-grid {
+  gap: 16px;
+}
+
+.page-content.tool-page .sos-module-card,
+.page-content.tool-page .scholarship-card,
+.page-content.tool-page .sos-compare-col {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page-content.tool-page .sos-module-card:hover,
+.page-content.tool-page .scholarship-card:hover {
+  border-color: var(--ws-hairline-strong);
+  transform: translateY(-2px);
+}
+
+.page-content.tool-page .sos-disclaimer-banner,
+.page-content.tool-page .sos-insight-note,
+.page-content.tool-page .scholarship-privacy,
+.page-content.tool-page .scholarship-results-note {
+  border-radius: var(--ws-radius-md);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-accent-soft);
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .sos-habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-content.tool-page .sos-habit-check {
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid var(--ws-hairline-soft);
+  background: var(--ws-bg-subtle);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.page-content.tool-page .sos-habit-check:hover {
+  border-color: var(--ws-hairline-strong);
+  background: var(--ws-bg-hover);
+}
+
+.page-content.tool-page .scholarship-card-facts {
+  border-top: 1px solid var(--ws-hairline-soft);
+  border-bottom: 1px solid var(--ws-hairline-soft);
+}
+
+/* ----------------------------------------------------------------------------
+   16. Settings, Notifications & Profile Cards
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .settings-grid-cards,
+.page-content.tool-page .sos-notif-grid {
+  gap: 16px;
+}
+
+.page-content.tool-page .settings-card,
+.page-content.tool-page .sos-notif-settings {
+  border-radius: var(--ws-radius-lg);
+  border: 1px solid var(--ws-hairline);
+  background: var(--ws-bg-surface);
+  box-shadow: var(--ws-elev-1);
+}
+
+.page-content.tool-page .settings-row {
+  border-bottom: 1px solid var(--ws-hairline-soft);
+}
+
+.page-content.tool-page .settings-row:last-child {
+  border-bottom: none;
+}
+
+.page-content.tool-page .settings-grid-cards > .surface:hover,
+.page-content.tool-page .settings-card:hover {
+  border-color: var(--ws-hairline-strong);
+}
+
+/* ----------------------------------------------------------------------------
+   17. Empty States, Errors, Legal & Feedback States
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .empty-state,
+.page-content.tool-page .analytics-empty,
+.page-content.tool-page .p2p-empty,
+.page-content.tool-page .scholarship-empty,
+.page-content.tool-page .sujo-history-empty {
+  border-radius: var(--ws-radius-lg);
+  border: 1px dashed var(--ws-hairline-strong);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 44%, transparent);
+  color: var(--ws-ink-muted);
+}
+
+.page-content.tool-page .inline-error,
+.page-content.tool-page .scholarship-form-error {
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--blue, var(--accent)) 45%, var(--ws-hairline));
+  background: color-mix(in srgb, var(--blue, var(--accent)) 10%, transparent);
+}
+
+.page-content.tool-page .mod-saved {
+  color: var(--teal, var(--accent));
+  font-weight: 650;
+}
+
+.page-content.tool-page .status-toast {
+  border-radius: var(--ws-radius-pill);
+  border: 1px solid var(--ws-hairline-strong);
+  background: var(--panel);
+  box-shadow: var(--ws-elev-2);
+}
+
+/* ----------------------------------------------------------------------------
+   18. Mobile / Android Ergonomics & Reduced Motion
+   ---------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .page-content.tool-page {
+    gap: 14px;
+    --ws-radius-lg: 16px;
+    --ws-radius-xl: 20px;
+  }
+
+  .page-content.tool-page .page-heading,
+  .page-content.tool-page .tool-heading,
+  .page-content.tool-page .editorial-heading,
+  .page-content.tool-page .timetable-heading,
+  .page-content.tool-page .flash-page-heading {
+    padding-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .page-content.tool-page > .surface,
+  .page-content.tool-page .planner-layout > .surface,
+  .page-content.tool-page .ai-layout > .surface,
+  .page-content.tool-page .ai-main-col > .surface,
+  .page-content.tool-page .ai-side > .surface,
+  .page-content.tool-page .settings-grid-cards > .surface,
+  .page-content.tool-page .duel-grid > .surface,
+  .page-content.tool-page .sos-module-card,
+  .page-content.tool-page .scholarship-card,
+  .page-content.tool-page .ilab-card,
+  .page-content.tool-page .notes-shell,
+  .page-content.tool-page .timetable-shell {
+    box-shadow: none;
+  }
+
+  /* Disable hover lifts on touch devices to avoid sticky hover artifacts */
+  .page-content.tool-page .document-card:hover,
+  .page-content.tool-page .library-item:hover,
+  .page-content.tool-page .sos-module-card:hover,
+  .page-content.tool-page .scholarship-card:hover,
+  .page-content.tool-page .stat-card:hover,
+  .page-content.tool-page .timetable-stat:hover,
+  .page-content.tool-page .full-task:hover,
+  .page-content.tool-page .mistake-card:hover {
+    transform: none;
+  }
+
+  .page-content.tool-page .primary-btn,
+  .page-content.tool-page .subtle-button,
+  .page-content.tool-page .save-button,
+  .page-content.tool-page .danger-button,
+  .page-content.tool-page .scholarship-submit,
+  .page-content.tool-page .focus-start {
+    min-height: 42px;
+  }
+
+  .page-content.tool-page .task-filter-tabs,
+  .page-content.tool-page .duel-tabs,
+  .page-content.tool-page .ilab-tabs,
+  .page-content.tool-page .timetable-view-switch,
+  .page-content.tool-page .timetable-day-tabs,
+  .page-content.tool-page .analytics-range {
+    border-radius: var(--ws-radius-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-content.tool-page {
+    animation: none !important;
+  }
+  .page-content.tool-page * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Unified Modern AI Command Sheet (Perplexity / Linear Style)
+   ---------------------------------------------------------------------------- */
+.page-content.tool-page .ai-visual-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--ws-hairline);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 78%, transparent);
+  margin-bottom: 12px;
+}
+
+.page-content.tool-page .ai-visual-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.page-content.tool-page .ai-visual-strip button {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted, var(--quiet));
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.page-content.tool-page .ai-visual-strip button:hover {
+  color: var(--text);
+}
+
+.page-content.tool-page .ai-visual-strip button.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 680;
+}
+
+.page-content.tool-page .ai-command-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--ws-hairline);
+  background: var(--panel);
+  box-shadow: var(--ws-elev-1);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page-content.tool-page .ai-command-box:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 62%, var(--ws-hairline));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent), var(--ws-elev-2);
+}
+
+.page-content.tool-page .ai-command-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  padding: 0 2px;
+}
+
+.page-content.tool-page .ai-command-box textarea.ai-command-input {
+  width: 100%;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 4px 2px 8px !important;
+  font-size: 15px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 88px;
+  color: var(--text);
+}
+
+.page-content.tool-page .ai-command-box textarea.ai-command-input:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.page-content.tool-page .ai-command-file {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.page-content.tool-page .ai-command-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ws-hairline);
+}
+
+.page-content.tool-page .ai-command-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-content.tool-page .ai-attach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ws-hairline);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 75%, transparent);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.page-content.tool-page .ai-attach-pill:hover {
+  border-color: var(--ws-hairline-strong);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.page-content.tool-page .ai-submit-pill {
+  min-height: 38px;
+  padding: 0 18px;
+  gap: 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.page-content.tool-page .ai-starter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.page-content.tool-page .ai-starter-chips button {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ws-hairline);
+  background: transparent;
+  color: var(--muted, var(--quiet));
+  font-size: 12px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.page-content.tool-page .ai-starter-chips button:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--ws-hairline));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.page-content.tool-page .ai-command-footnote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--quiet);
+}
+
+/* ----------------------------------------------------------------------------
+   Reference Timetable Layout: Airy Week Grid + Right Rail (PC) & Clean Day Tabs (Phone)
+   ---------------------------------------------------------------------------- */
+.tt-slim-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ws-hairline);
+  font-size: 12px;
+  color: var(--muted, var(--quiet));
+}
+
+.tt-slim-empty-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tt-ref-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: start;
+}
+
+.tt-ref-main {
+  min-width: 0;
+}
+
+.tt-matrix-desktop {
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tt-matrix-grid {
+  display: grid;
+  grid-template-columns: 62px repeat(7, minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
+}
+
+.tt-matrix-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ws-hairline);
+}
+
+.tt-matrix-time-head,
+.tt-matrix-day-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted, var(--quiet));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tt-matrix-day-head.is-today {
+  color: var(--accent);
+}
+
+.tt-day-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 6px;
+}
+
+.tt-day-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.tt-day-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  font-weight: 680;
+}
+
+.tt-matrix-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.tt-matrix-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--ws-hairline) 70%, transparent);
+}
+
+.tt-matrix-time {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 10px 8px 0 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.tt-matrix-empty {
+  min-height: 92px;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--ws-hairline) 55%, transparent);
+  background: transparent;
+  color: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tt-matrix-empty:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  color: var(--accent);
+}
+
+.tt-matrix-card {
+  position: relative;
+  min-height: 92px;
+  margin: 4px;
+  padding: 9px 9px 7px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  transition: transform 0.14s ease;
+}
+
+.tt-matrix-card:hover {
+  transform: translateY(-1px);
+}
+
+.tt-matrix-card.is-done {
+  opacity: 0.58;
+}
+
+.tt-card-corner-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.tt-matrix-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0 12px 0 0;
+  cursor: pointer;
+  color: inherit;
+  min-width: 0;
+}
+
+.tt-matrix-card-main b {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-matrix-card-main small {
+  font-size: 10.5px;
+  color: var(--muted, var(--quiet));
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.25;
+}
+
+.tt-matrix-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.tt-card-time {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-matrix-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tt-mini-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 0;
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  color: var(--muted, var(--text));
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.tt-mini-btn:hover {
+  color: var(--accent);
+}
+
+.tt-mini-btn.is-danger:hover {
+  color: var(--danger, #ef4444);
+}
+
+/* Right Rail: Mini Calendar + Upcoming Events */
+.tt-ref-aside {
+  border-left: 1px solid var(--ws-hairline);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tt-mini-cal-head {
+  margin-bottom: 10px;
+}
+
+.tt-mini-cal-head b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tt-mini-cal-weekdays,
+.tt-mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.tt-mini-cal-weekdays span {
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--quiet);
+  padding-bottom: 4px;
+}
+
+.tt-mini-cal-grid span {
+  font-size: 11px;
+  line-height: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--muted, var(--text));
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-mini-cal-grid span.is-today {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+  font-weight: 760;
+}
+
+.tt-upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tt-upcoming h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 740;
+  color: var(--text);
+}
+
+.tt-upcoming-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tt-upcoming-group > small {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--quiet);
+}
+
+.tt-upcoming-empty {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--quiet);
+}
+
+.tt-upcoming-card {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ws-hairline);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 65%, transparent);
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.tt-upcoming-card i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.tt-upcoming-card span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tt-upcoming-card b {
+  font-size: 12px;
+  font-weight: 680;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-upcoming-card small {
+  font-size: 10.5px;
+  color: var(--quiet);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-upcoming-card em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phone Clean Underline Tabs + Soft Pastel Event Blocks */
+.tt-day-stack {
+  display: none;
+  padding: 12px 14px 28px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tt-phone-mode-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--ws-hairline);
+}
+
+.tt-phone-mode-tab {
+  padding: 6px 2px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tt-phone-mode-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 760;
+}
+
+.tt-phone-miniweek {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tt-miniweek-row {
+  display: grid;
+  grid-template-columns: 38px repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+}
+
+.tt-miniweek-day {
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.tt-miniweek-day.is-today {
+  color: var(--accent);
+}
+
+.tt-miniweek-time {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-miniweek-empty {
+  height: 40px;
+  border-radius: 7px;
+  border: 1px dashed color-mix(in srgb, var(--ws-hairline) 75%, transparent);
+  background: transparent;
+  cursor: pointer;
+}
+
+.tt-miniweek-tile {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.tt-miniweek-tile.is-done {
+  opacity: 0.55;
+}
+
+.tt-miniweek-tile b {
+  font-size: 9.5px;
+  font-weight: 720;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.tt-day-stack.is-forced {
+  display: flex;
+}
+
+.tt-underline-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ws-hairline);
+  gap: 4px;
+}
+
+.tt-underline-tab {
+  position: relative;
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.tt-underline-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 740;
+}
+
+.tt-pill-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.tt-day-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tt-soft-block {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 0;
+}
+
+.tt-soft-block.is-done {
+  opacity: 0.56;
+}
+
+.tt-soft-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  opacity: 0.9;
+}
+
+.tt-soft-time {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--muted, var(--quiet));
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-day-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.tt-day-card-body b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-day-card-body small {
+  font-size: 11.5px;
+  color: var(--muted, var(--quiet));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-day-empty {
+  padding: 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted, var(--quiet));
+}
+
+@media (max-width: 1120px) {
+  .tt-ref-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-ref-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .tt-matrix-desktop {
+    display: none;
+  }
+  .tt-day-stack {
+    display: flex;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ChatGPT-Style Multi-Turn AI Personal Tutor Thread
+   ---------------------------------------------------------------------------- */
+.tutor-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.tutor-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ws-hairline);
+}
+
+.tutor-chat-head b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tutor-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tutor-bubble {
+  max-width: 92%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  line-height: 1.58;
+  font-size: 14.5px;
+}
+
+.tutor-bubble--user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 560;
+  border-bottom-right-radius: 5px;
+}
+
+.tutor-bubble--assistant {
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 85%, transparent);
+  border: 1px solid var(--ws-hairline);
+  color: var(--text);
+  border-bottom-left-radius: 5px;
+}
+
+.tutor-chat-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid var(--ws-hairline);
+}
+
+/* ----------------------------------------------------------------------------
+   Saved AI Chat History Card (Tutor, Summarizer, Question Gen, Doubt Solver)
+   ---------------------------------------------------------------------------- */
+.ai-history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.ai-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-history-new {
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--ws-hairline));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.ai-history-empty {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+
+.ai-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.ai-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 60%, transparent);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.ai-history-row:hover {
+  border-color: var(--ws-hairline);
+}
+
+.ai-history-row.is-active {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.ai-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  min-width: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.ai-history-item b {
+  font-size: 12px;
+  font-weight: 640;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-history-item small {
+  font-size: 10.5px;
+  color: var(--quiet);
+}
+
+.ai-history-del {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ai-history-del:hover {
+  color: var(--danger, #ef4444);
+  background: color-mix(in srgb, var(--danger, #ef4444) 10%, transparent);
+}

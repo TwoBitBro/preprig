@@ -130,6 +130,7 @@ export default function StudyDuel({
   const [activeCode, setActiveCode] = useState("");
   const [realtimeReady, setRealtimeReady] = useState(false);
   const [soundMuted, setSoundMuted] = useState(() => isDuelSoundMuted());
+  const [copiedCode, setCopiedCode] = useState(false);
 
   // Live chat state
   const [messages, setMessages] = useState<LiveChatMessage[]>([]);
@@ -570,6 +571,8 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
   async function copyCode(code: string) {
     try {
       await navigator.clipboard.writeText(formatCode(code));
+      setCopiedCode(true);
+      window.setTimeout(() => setCopiedCode(false), 1800);
       onStatus?.(`Code ${formatCode(code)} copied!`);
     } catch {
       onStatus?.("Copy failed — select the code manually.");
@@ -592,20 +595,66 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
       <div className="page-content tool-page">
         <div className="page-heading tool-heading">
           <div>
-            <div className="eyebrow">MEMBERS-ONLY COMMUNITY</div>
+            <div className="eyebrow">
+              <span className="live-dot" />
+              MEMBERS-ONLY COMMUNITY
+            </div>
             <h1>Study Duel &amp; Pairing</h1>
             <p>Connect with a friend using a short 6-character code, chat live, and battle with paired questions.</p>
           </div>
-          <span className="pill-tag">Your XP: {myLocalXp}</span>
+          <span
+            className="pill-tag"
+            style={{
+              borderRadius: 999,
+              padding: "7px 13px",
+              fontWeight: 700,
+              fontVariantNumeric: "tabular-nums",
+              borderColor: "color-mix(in srgb, var(--accent) 40%, var(--line))",
+              background: "color-mix(in srgb, var(--accent) 12%, var(--panel))",
+              color: "var(--text)",
+            }}
+          >
+            Your XP: {myLocalXp}
+          </span>
         </div>
-        <section className="surface duel-lock-card">
-          <div className="duel-lock-badge">Signed-in members only</div>
-          <h2>Sign in to connect with a friend</h2>
-          <p>
+        <section
+          className="surface duel-lock-card"
+          style={{
+            maxWidth: 560,
+            padding: "28px 26px",
+            display: "grid",
+            gap: 14,
+            justifyItems: "start",
+          }}
+        >
+          <div
+            className="duel-lock-badge"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "5px 11px",
+              borderRadius: 999,
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.04em",
+              color: "var(--accent)",
+              background: "color-mix(in srgb, var(--accent) 12%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--accent) 32%, transparent)",
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Signed-in members only
+          </div>
+          <h2 style={{ margin: 0, fontSize: 22, letterSpacing: "-0.03em" }}>Sign in to connect with a friend</h2>
+          <p style={{ margin: 0, color: "var(--muted)", fontSize: 13.5, lineHeight: 1.6 }}>
             To keep rooms private and stop spam, only signed-in Student OS members can create or join live 6-character rooms, chat, and play Question Pairing.
           </p>
-          <div className="duel-code-actions">
-            <Link href="/login?next=/student-community" className="primary-btn" style={{ textDecoration: "none" }}>
+          <div className="duel-code-actions" style={{ marginTop: 4 }}>
+            <Link href="/login?next=/student-community" className="primary-btn" style={{ textDecoration: "none", padding: "0 18px", minHeight: 40 }}>
               Sign in / Create account
             </Link>
           </div>
@@ -633,25 +682,129 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
   const oppXp = activeDuel ? computeXp(oppFocus, oppTasks, oppCards, oppQuiz) : 0;
   const mySharePct = Math.round((myXp / Math.max(1, myXp + oppXp)) * 100);
   const friendJoined = Boolean(activeDuel?.guest_id);
+  const myInitial = (myName || authUser.displayName || "Y").trim().charAt(0).toUpperCase();
+  const oppInitial = friendJoined ? oppName.trim().charAt(0).toUpperCase() : "?";
 
   return (
     <div className="page-content tool-page">
       <div className="page-heading tool-heading">
         <div>
-          <div className="eyebrow">LIVE 1v1 STUDY ROOM</div>
+          <div className="eyebrow">
+            <span
+              className="live-dot"
+              style={realtimeReady ? { background: "var(--teal)", boxShadow: "0 0 10px color-mix(in srgb, var(--teal) 70%, transparent)" } : undefined}
+            />
+            {realtimeReady ? "LIVE 1v1 STUDY ROOM · CONNECTED" : "LIVE 1v1 STUDY ROOM"}
+          </div>
           <h1>Study Duel &amp; Pairing</h1>
           <p>Short 6-character code, instant live chat, real-time XP scoreboard, and head-to-head Question Pairing.</p>
         </div>
-        <span className="pill-tag">Your XP: {myXp}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <span
+            className="pill-tag"
+            style={{
+              borderRadius: 999,
+              padding: "6px 12px",
+              fontSize: 12,
+              fontWeight: 700,
+              fontVariantNumeric: "tabular-nums",
+              color: "var(--text)",
+              borderColor: "color-mix(in srgb, var(--accent) 40%, var(--line))",
+              background: "color-mix(in srgb, var(--accent) 12%, var(--panel))",
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+            </svg>
+            {myXp} XP
+          </span>
+          {activeDuel && (
+            <button
+              type="button"
+              className="duel-code-pill subtle-button"
+              onClick={() => void copyCode(activeDuel.code)}
+              title="Tap to copy room code"
+              style={{
+                borderRadius: 999,
+                padding: "6px 13px",
+                fontSize: 12,
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                fontWeight: 800,
+                letterSpacing: "0.14em",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                color: "var(--accent)",
+                background: "var(--panel)",
+                borderColor: "color-mix(in srgb, var(--accent) 36%, var(--line))",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: "50%",
+                  background: realtimeReady ? "var(--teal)" : "var(--quiet)",
+                }}
+              />
+              {copiedCode ? "COPIED" : formatCode(activeDuel.code)}
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="duel-grid">
-        <section className="surface duel-card">
-          <div className="duel-tabs" role="tablist">
-            <button type="button" role="tab" aria-selected={tab === "host"} className={tab === "host" ? "active" : ""} onClick={() => setTab("host")}>
+      <div className="duel-grid" style={{ display: "grid", gridTemplateColumns: "minmax(290px, 0.85fr) minmax(0, 1.45fr)", gap: 18, alignItems: "start" }}>
+        <section className="surface duel-card" style={{ padding: 20, display: "grid", gap: 14 }}>
+          <div
+            className="duel-tabs"
+            role="tablist"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 4,
+              padding: 4,
+              borderRadius: 999,
+              background: "var(--panel-2)",
+              border: "1px solid var(--line-soft)",
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "host"}
+              className={tab === "host" ? "active" : ""}
+              onClick={() => setTab("host")}
+              style={{
+                minHeight: 34,
+                borderRadius: 999,
+                border: "none",
+                fontSize: 12.5,
+                fontWeight: 650,
+                background: tab === "host" ? "var(--panel)" : "transparent",
+                color: tab === "host" ? "var(--text)" : "var(--muted)",
+                boxShadow: tab === "host" ? "0 1px 3px rgba(0,0,0,0.14)" : "none",
+              }}
+            >
               Create room
             </button>
-            <button type="button" role="tab" aria-selected={tab === "join"} className={tab === "join" ? "active" : ""} onClick={() => setTab("join")}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "join"}
+              className={tab === "join" ? "active" : ""}
+              onClick={() => setTab("join")}
+              style={{
+                minHeight: 34,
+                borderRadius: 999,
+                border: "none",
+                fontSize: 12.5,
+                fontWeight: 650,
+                background: tab === "join" ? "var(--panel)" : "transparent",
+                color: tab === "join" ? "var(--text)" : "var(--muted)",
+                boxShadow: tab === "join" ? "0 1px 3px rgba(0,0,0,0.14)" : "none",
+              }}
+            >
               Join with code
             </button>
           </div>
@@ -659,36 +812,62 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
           {error && <div className="inline-error">{error}</div>}
 
           {tab === "host" ? (
-            <div className="duel-body">
-              <p className="duel-copy">
-                Generate a short <strong>6-character code</strong>. Your friend simply types it under <strong>Join with code</strong> to connect instantly.
+            <div className="duel-body" style={{ display: "grid", gap: 12 }}>
+              <p className="duel-copy" style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--muted)" }}>
+                Generate a short <strong style={{ color: "var(--text)" }}>6-character code</strong>. Your friend simply types it under <strong style={{ color: "var(--text)" }}>Join with code</strong> to connect instantly.
               </p>
-              <button type="button" className="primary-btn" disabled={busy} onClick={() => void handleCreateRoom()}>
+              <button type="button" className="primary-btn" disabled={busy} onClick={() => void handleCreateRoom()} style={{ minHeight: 38 }}>
                 {busy ? "Creating…" : "Create 6-char room code"}
               </button>
               {activeDuel && (
-                <div className="duel-code-box">
-                  <small className="duel-code-label">Share this code with your friend</small>
-                  <div className="duel-room-id duel-short-code">{formatCode(activeDuel.code)}</div>
-                  <div className="duel-code-actions">
-                    <button type="button" className="primary-btn" onClick={() => void copyCode(activeDuel.code)}>
-                      Copy code
+                <div
+                  className="duel-code-box"
+                  style={{
+                    padding: "16px 14px",
+                    borderRadius: 14,
+                    background: "color-mix(in srgb, var(--accent) 8%, var(--panel-2))",
+                    border: "1px dashed color-mix(in srgb, var(--accent) 42%, var(--line))",
+                    display: "grid",
+                    gap: 10,
+                    textAlign: "center",
+                  }}
+                >
+                  <small className="duel-code-label" style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)" }}>
+                    Share this code with your friend
+                  </small>
+                  <div
+                    className="duel-room-id duel-short-code"
+                    style={{
+                      fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                      fontSize: 28,
+                      fontWeight: 800,
+                      letterSpacing: "0.18em",
+                      color: "var(--text)",
+                    }}
+                  >
+                    {formatCode(activeDuel.code)}
+                  </div>
+                  <div className="duel-code-actions" style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
+                    <button type="button" className="primary-btn" onClick={() => void copyCode(activeDuel.code)} style={{ minHeight: 34, padding: "0 14px" }}>
+                      {copiedCode ? "Copied!" : "Copy code"}
                     </button>
-                    <button type="button" className="subtle-button" disabled={busy} onClick={() => void handleSyncStats(0)}>
+                    <button type="button" className="subtle-button" disabled={busy} onClick={() => void handleSyncStats(0)} style={{ minHeight: 34, padding: "0 13px" }}>
                       Sync my XP
                     </button>
                   </div>
                 </div>
               )}
-              <small className="duel-honest-note">
+              <small className="duel-honest-note" style={{ fontSize: 11.5, lineHeight: 1.5, color: "var(--quiet)" }}>
                 {realtimeReady
                   ? "Live link active — chat & paired questions arrive instantly."
                   : "Members-only Supabase room — no long codes or manual WebRTC steps."}
               </small>
             </div>
           ) : (
-            <form className="duel-body" onSubmit={(e) => void handleJoinRoom(e)}>
-              <p className="duel-copy">Enter your friend&apos;s 6-character code (example: <code>K7M-4P2</code>) to connect right away.</p>
+            <form className="duel-body" onSubmit={(e) => void handleJoinRoom(e)} style={{ display: "grid", gap: 12 }}>
+              <p className="duel-copy" style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--muted)" }}>
+                Enter your friend&apos;s 6-character code (example: <code style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: "var(--text)" }}>K7M-4P2</code>) to connect right away.
+              </p>
               <input
                 type="text"
                 className="duel-short-input"
@@ -702,48 +881,93 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                 autoCapitalize="characters"
                 spellCheck={false}
                 required
+                style={{
+                  minHeight: 48,
+                  textAlign: "center",
+                  fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                  fontSize: 22,
+                  fontWeight: 800,
+                  letterSpacing: "0.2em",
+                  background: "var(--panel-2)",
+                  color: "var(--text)",
+                }}
               />
-              <button type="submit" className="primary-btn" disabled={busy}>
+              <button type="submit" className="primary-btn" disabled={busy} style={{ minHeight: 38 }}>
                 {busy ? "Connecting…" : "Join room"}
               </button>
             </form>
           )}
 
           {duels.length > 0 && (
-            <div className="duel-history-chips" style={{ marginTop: 12 }}>
-              {duels.map((d) => (
-                <button
-                  key={d.code}
-                  type="button"
-                  className={d.code === activeCode ? "active" : ""}
-                  onClick={() => {
-                    setActiveCode(d.code);
-                    setMessages([]);
-                    setActiveQuestion(null);
-                  }}
-                >
-                  {formatCode(d.code)} · {d.host_id === authUser.id ? d.guest_name || "Open" : d.host_name}
-                </button>
-              ))}
+            <div style={{ display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid var(--line-soft)" }}>
+              <small style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--quiet)" }}>
+                Your rooms ({duels.length})
+              </small>
+              <div className="duel-history-chips" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {duels.map((d) => {
+                  const isAct = d.code === activeCode;
+                  return (
+                    <button
+                      key={d.code}
+                      type="button"
+                      className={isAct ? "active" : ""}
+                      onClick={() => {
+                        setActiveCode(d.code);
+                        setMessages([]);
+                        setActiveQuestion(null);
+                      }}
+                      style={{
+                        borderRadius: 999,
+                        padding: "5px 11px",
+                        fontSize: 11.5,
+                        fontWeight: isAct ? 700 : 500,
+                        border: isAct
+                          ? "1px solid color-mix(in srgb, var(--accent) 55%, transparent)"
+                          : "1px solid var(--line)",
+                        background: isAct ? "color-mix(in srgb, var(--accent) 14%, var(--panel-2))" : "var(--panel-2)",
+                        color: isAct ? "var(--text)" : "var(--muted)",
+                      }}
+                    >
+                      {formatCode(d.code)} · {d.host_id === authUser.id ? d.guest_name || "Open" : d.host_name}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
         </section>
 
-        <section className="surface duel-card">
-          <div className="section-head">
+        <section className="surface duel-card" style={{ padding: 20, display: "grid", gap: 16 }}>
+          <div className="section-head" style={{ paddingBottom: 12, borderBottom: "1px solid var(--line-soft)", flexWrap: "wrap" }}>
             <div>
-              <div className="section-kicker">
-                {activeDuel ? (realtimeReady ? "● LIVE ROOM" : "ROOM READY") : "HEAD TO HEAD"}
+              <div className="section-kicker" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                {activeDuel && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: "50%",
+                      background: realtimeReady ? "var(--teal)" : "var(--amber)",
+                    }}
+                  />
+                )}
+                {activeDuel ? (realtimeReady ? "LIVE ROOM" : "ROOM READY") : "HEAD TO HEAD"}
               </div>
-              <h3>{activeDuel ? `Room ${formatCode(activeDuel.code)}` : "No active room"}</h3>
+              <h3 style={{ marginTop: 4 }}>{activeDuel ? `Room ${formatCode(activeDuel.code)}` : "No active room"}</h3>
             </div>
             {activeDuel && (
-              <div className="duel-code-actions">
-                <button type="button" className="subtle-button" disabled={busy} onClick={() => void handleSyncStats(0)}>
+              <div className="duel-code-actions" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <button type="button" className="subtle-button" disabled={busy} onClick={() => void handleSyncStats(0)} style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }}>
                   Sync
                 </button>
                 {activeDuel.host_id === authUser.id && (
-                  <button type="button" className="text-button" onClick={() => void removeRoom(activeDuel.code)}>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => void removeRoom(activeDuel.code)}
+                    style={{ color: "var(--danger)", fontSize: 12, padding: "4px 6px" }}
+                  >
                     Delete
                   </button>
                 )}
@@ -752,41 +976,170 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
           </div>
 
           {activeDuel ? (
-            <div className="duel-scoreboard">
-              <div className="duel-versus">
-                <div className="duel-player">
-                  <span>{myName || authUser.displayName} (You)</span>
-                  <strong>{myXp} XP</strong>
+            <div className="duel-scoreboard" style={{ display: "grid", gap: 16 }}>
+              {/* Versus Card */}
+              <div
+                style={{
+                  padding: "16px",
+                  borderRadius: 14,
+                  background: "var(--panel-2)",
+                  border: "1px solid var(--line-soft)",
+                  display: "grid",
+                  gap: 12,
+                }}
+              >
+                <div className="duel-versus" style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 12 }}>
+                  <div className="duel-player" style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: 34,
+                        height: 34,
+                        flex: "none",
+                        borderRadius: "50%",
+                        display: "grid",
+                        placeItems: "center",
+                        fontWeight: 800,
+                        fontSize: 13,
+                        color: "var(--accent)",
+                        background: "color-mix(in srgb, var(--accent) 16%, var(--panel))",
+                        border: "1px solid color-mix(in srgb, var(--accent) 36%, transparent)",
+                      }}
+                    >
+                      {myInitial}
+                    </span>
+                    <div style={{ minWidth: 0, display: "grid", gap: 2 }}>
+                      <span style={{ fontSize: 12, color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {myName || authUser.displayName} (You)
+                      </span>
+                      <strong style={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums" }}>
+                        {myXp} XP
+                      </strong>
+                    </div>
+                  </div>
+                  <span
+                    className="duel-vs-badge"
+                    style={{
+                      padding: "4px 9px",
+                      borderRadius: 999,
+                      fontSize: 10,
+                      fontWeight: 800,
+                      letterSpacing: "0.08em",
+                      color: "var(--quiet)",
+                      background: "var(--panel)",
+                      border: "1px solid var(--line)",
+                    }}
+                  >
+                    VS
+                  </span>
+                  <div className="duel-player align-end" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10, minWidth: 0 }}>
+                    <div style={{ minWidth: 0, display: "grid", gap: 2, textAlign: "right" }}>
+                      <span style={{ fontSize: 12, color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {oppName}
+                      </span>
+                      <strong style={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums" }}>
+                        {friendJoined ? `${oppXp} XP` : "—"}
+                      </strong>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: 34,
+                        height: 34,
+                        flex: "none",
+                        borderRadius: "50%",
+                        display: "grid",
+                        placeItems: "center",
+                        fontWeight: 800,
+                        fontSize: 13,
+                        color: "var(--teal)",
+                        background: "color-mix(in srgb, var(--teal) 15%, var(--panel))",
+                        border: "1px solid color-mix(in srgb, var(--teal) 35%, transparent)",
+                      }}
+                    >
+                      {oppInitial}
+                    </span>
+                  </div>
                 </div>
-                <span className="duel-vs-badge">VS</span>
-                <div className="duel-player align-end">
-                  <span>{oppName}</span>
-                  <strong>{friendJoined ? `${oppXp} XP` : "—"}</strong>
+
+                <div
+                  className="duel-lead-bar"
+                  role="img"
+                  aria-label={`You have ${mySharePct}% of combined XP`}
+                  style={{
+                    height: 7,
+                    borderRadius: 999,
+                    overflow: "hidden",
+                    background: "color-mix(in srgb, var(--teal) 26%, var(--panel))",
+                  }}
+                >
+                  <i
+                    style={{
+                      display: "block",
+                      height: "100%",
+                      borderRadius: 999,
+                      width: `${mySharePct}%`,
+                      background: "linear-gradient(90deg, var(--accent), var(--blue))",
+                      transition: "width 0.35s ease",
+                    }}
+                  />
                 </div>
-              </div>
 
-              <div className="duel-lead-bar" role="img" aria-label={`You have ${mySharePct}% of combined XP`}>
-                <i style={{ width: `${mySharePct}%` }} />
-              </div>
-
-              <div className="duel-stat-rows">
-                <div><small>Focus</small><b>{myFocus}m vs {oppFocus}m</b></div>
-                <div><small>Tasks</small><b>{myTasks} vs {oppTasks}</b></div>
-                <div><small>Cards</small><b>{myCards} vs {oppCards}</b></div>
-                <div><small>Quiz XP</small><b>{myQuiz} vs {oppQuiz}</b></div>
+                <div
+                  className="duel-stat-rows"
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                    gap: 8,
+                  }}
+                >
+                  {[
+                    { label: "Focus", val: `${myFocus}m vs ${oppFocus}m` },
+                    { label: "Tasks", val: `${myTasks} vs ${oppTasks}` },
+                    { label: "Cards", val: `${myCards} vs ${oppCards}` },
+                    { label: "Quiz XP", val: `${myQuiz} vs ${oppQuiz}` },
+                  ].map((s) => (
+                    <div
+                      key={s.label}
+                      style={{
+                        padding: "8px 10px",
+                        borderRadius: 10,
+                        background: "var(--panel)",
+                        border: "1px solid var(--line-soft)",
+                        display: "grid",
+                        gap: 3,
+                        textAlign: "center",
+                      }}
+                    >
+                      <small style={{ fontSize: 10.5, color: "var(--quiet)", fontWeight: 600 }}>{s.label}</small>
+                      <b style={{ fontSize: 12, fontVariantNumeric: "tabular-nums" }}>{s.val}</b>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* QUESTION PAIRING */}
-              <div className="qn-pair-panel">
-                <div className="p2p-chat-head">
-                  <div>
-                    <b>Question Pairing</b>
-                    <small>Send a live quiz question — +25 XP for a right answer</small>
+              <div
+                className="qn-pair-panel"
+                style={{
+                  padding: 15,
+                  borderRadius: 14,
+                  background: "var(--panel-2)",
+                  border: "1px solid var(--line-soft)",
+                  display: "grid",
+                  gap: 12,
+                }}
+              >
+                <div className="p2p-chat-head" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+                  <div style={{ display: "grid", gap: 2 }}>
+                    <b style={{ fontSize: 13.5 }}>Question Pairing</b>
+                    <small style={{ fontSize: 11.5, color: "var(--quiet)" }}>Send a live quiz question — +25 XP for a right answer</small>
                   </div>
-                  <div className="duel-code-actions">
+                  <div className="duel-code-actions" style={{ display: "flex", gap: 6 }}>
                     <button
                       type="button"
                       className="subtle-button"
+                      style={{ minHeight: 31, padding: "0 11px", fontSize: 12 }}
                       onClick={() => {
                         const pick = QUICK_QUESTIONS[Math.floor(Math.random() * QUICK_QUESTIONS.length)];
                         void sendPairedQuestion(pick);
@@ -794,22 +1147,28 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                     >
                       Quick Qn
                     </button>
-                    <button type="button" className="subtle-button" onClick={() => setShowCustomQn((v) => !v)}>
+                    <button
+                      type="button"
+                      className="subtle-button"
+                      style={{ minHeight: 31, padding: "0 11px", fontSize: 12 }}
+                      onClick={() => setShowCustomQn((v) => !v)}
+                    >
                       {showCustomQn ? "Close" : "Custom Qn"}
                     </button>
                   </div>
                 </div>
 
                 {showCustomQn && (
-                  <form className="qn-custom-form" onSubmit={(e) => void handleSendCustomQuestion(e)}>
+                  <form className="qn-custom-form" onSubmit={(e) => void handleSendCustomQuestion(e)} style={{ display: "grid", gap: 8, padding: 12, borderRadius: 12, background: "var(--panel)", border: "1px solid var(--line-soft)" }}>
                     <input
                       type="text"
                       placeholder="Type your question…"
                       value={qPrompt}
                       onChange={(e) => setQPrompt(e.target.value)}
                       required
+                      style={{ minHeight: 36, padding: "0 11px", background: "var(--panel-2)", color: "var(--text)", fontSize: 13 }}
                     />
-                    <div className="qn-custom-opts">
+                    <div className="qn-custom-opts" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                       {qOptions.map((opt, idx) => (
                         <input
                           key={idx}
@@ -822,29 +1181,46 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                             setQOptions(next);
                           }}
                           required
+                          style={{ minHeight: 34, padding: "0 10px", background: "var(--panel-2)", color: "var(--text)", fontSize: 12.5 }}
                         />
                       ))}
                     </div>
-                    <div className="duel-code-actions">
-                      <label className="qn-correct-pick">
+                    <div className="duel-code-actions" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                      <label className="qn-correct-pick" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--muted)" }}>
                         Correct:
-                        <select value={qCorrect} onChange={(e) => setQCorrect(Number(e.target.value))}>
+                        <select
+                          value={qCorrect}
+                          onChange={(e) => setQCorrect(Number(e.target.value))}
+                          style={{ minHeight: 30, padding: "0 8px", background: "var(--panel-2)", color: "var(--text)", fontSize: 12 }}
+                        >
                           <option value={0}>A</option>
                           <option value={1}>B</option>
                           <option value={2}>C</option>
                           <option value={3}>D</option>
                         </select>
                       </label>
-                      <button type="submit" className="primary-btn">Send paired Qn</button>
+                      <button type="submit" className="primary-btn" style={{ minHeight: 32, padding: "0 14px", fontSize: 12 }}>Send paired Qn</button>
                     </div>
                   </form>
                 )}
 
                 {activeQuestion && (
-                  <div className="qn-active-card">
-                    <small>From {activeQuestion.senderId === authUser.id ? "You" : activeQuestion.senderName}</small>
-                    <p>{activeQuestion.prompt}</p>
-                    <div className="qn-options-grid">
+                  <div
+                    className="qn-active-card"
+                    style={{
+                      padding: 13,
+                      borderRadius: 12,
+                      background: "var(--panel)",
+                      border: "1px solid color-mix(in srgb, var(--accent) 28%, var(--line))",
+                      display: "grid",
+                      gap: 10,
+                    }}
+                  >
+                    <small style={{ fontSize: 11, fontWeight: 700, color: "var(--accent)" }}>
+                      From {activeQuestion.senderId === authUser.id ? "You" : activeQuestion.senderName}
+                    </small>
+                    <p style={{ margin: 0, fontSize: 14, fontWeight: 600, lineHeight: 1.45 }}>{activeQuestion.prompt}</p>
+                    <div className="qn-options-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                       {activeQuestion.options.map((opt, idx) => {
                         const answered = answeredQuestionIds.includes(activeQuestion.id);
                         const isPicked = selectedOption === idx;
@@ -856,6 +1232,20 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                               ? "is-wrong"
                               : ""
                           : "";
+                        const borderColor = answered
+                          ? isRight
+                            ? "color-mix(in srgb, var(--teal) 60%, transparent)"
+                            : isPicked
+                              ? "color-mix(in srgb, var(--danger) 60%, transparent)"
+                              : "var(--line)"
+                          : "var(--line)";
+                        const background = answered
+                          ? isRight
+                            ? "color-mix(in srgb, var(--teal) 14%, var(--panel-2))"
+                            : isPicked
+                              ? "color-mix(in srgb, var(--danger) 14%, var(--panel-2))"
+                              : "var(--panel-2)"
+                          : "var(--panel-2)";
                         return (
                           <button
                             key={idx}
@@ -863,9 +1253,36 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                             className={`qn-opt-btn ${cls}`}
                             disabled={answered}
                             onClick={() => void handleAnswerQuestion(idx)}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 8,
+                              padding: "9px 11px",
+                              borderRadius: 10,
+                              border: `1px solid ${borderColor}`,
+                              background,
+                              color: "var(--text)",
+                              fontSize: 12.5,
+                              textAlign: "left",
+                            }}
                           >
-                            <span>{String.fromCharCode(65 + idx)}</span>
-                            <span>{opt}</span>
+                            <span
+                              style={{
+                                width: 22,
+                                height: 22,
+                                flex: "none",
+                                borderRadius: 6,
+                                display: "grid",
+                                placeItems: "center",
+                                fontSize: 11,
+                                fontWeight: 700,
+                                background: "var(--panel)",
+                                border: "1px solid var(--line-soft)",
+                              }}
+                            >
+                              {String.fromCharCode(65 + idx)}
+                            </span>
+                            <span style={{ lineHeight: 1.3 }}>{opt}</span>
                           </button>
                         );
                       })}
@@ -874,12 +1291,24 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                 )}
               </div>
 
-              {/* LIVE CHAT */}
-              <div className="p2p-chat-panel">
-                <div className="p2p-chat-head">
-                  <div>
-                    <b>Live Study Chat</b>
-                    <small>{realtimeReady ? "Connected live via Supabase Realtime" : "Connecting room…"}</small>
+              {/* LIVE CHAT (iMessage-inspired) */}
+              <div
+                className="p2p-chat-panel duel-chat-shell"
+                style={{
+                  padding: 15,
+                  borderRadius: 16,
+                  background: "var(--panel-2)",
+                  border: "1px solid var(--line-soft)",
+                  display: "grid",
+                  gap: 12,
+                }}
+              >
+                <div className="p2p-chat-head" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, paddingBottom: 10, borderBottom: "1px solid var(--line-soft)" }}>
+                  <div style={{ display: "grid", gap: 2 }}>
+                    <b style={{ fontSize: 13.5 }}>Live Study Chat</b>
+                    <small style={{ fontSize: 11.5, color: "var(--quiet)" }}>
+                      {realtimeReady ? "Connected live via Supabase Realtime" : "Connecting room…"}
+                    </small>
                   </div>
                   <button
                     type="button"
@@ -892,6 +1321,16 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                     aria-pressed={soundMuted}
                     aria-label={soundMuted ? "Unmute message notification sound" : "Mute message notification sound"}
                     title={soundMuted ? "Message sound muted — tap to unmute" : "Mute message notification sound"}
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 999,
+                      border: "1px solid var(--line)",
+                      background: "var(--panel)",
+                      color: soundMuted ? "var(--quiet)" : "var(--accent)",
+                      display: "grid",
+                      placeItems: "center",
+                    }}
                   >
                     {soundMuted ? (
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -908,34 +1347,116 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
                     )}
                   </button>
                 </div>
-                <div className="p2p-messages" aria-live="polite">
-                  {messages.length ? messages.map((m) => (
-                    <div key={m.id} className={`p2p-msg${m.senderId === authUser.id ? " is-me" : ""}`}>
-                      <small>{m.senderId === authUser.id ? "You" : m.senderName} · {new Date(m.sentAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</small>
-                      <p>{m.text}</p>
+                <div
+                  className="p2p-messages"
+                  aria-live="polite"
+                  style={{
+                    minHeight: 160,
+                    maxHeight: 280,
+                    overflowY: "auto",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                    padding: "2px 2px 4px",
+                  }}
+                >
+                  {messages.length ? messages.map((m) => {
+                    const isMe = m.senderId === authUser.id;
+                    return (
+                      <div
+                        key={m.id}
+                        className={`p2p-msg duel-bubble${isMe ? " is-me" : ""}`}
+                        style={{
+                          alignSelf: isMe ? "flex-end" : "flex-start",
+                          maxWidth: "82%",
+                          padding: "8px 12px",
+                          borderRadius: isMe ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
+                          background: isMe
+                            ? "color-mix(in srgb, var(--accent) 18%, var(--panel))"
+                            : "var(--panel)",
+                          border: isMe
+                            ? "1px solid color-mix(in srgb, var(--accent) 34%, transparent)"
+                            : "1px solid var(--line-soft)",
+                          display: "grid",
+                          gap: 2,
+                        }}
+                      >
+                        <small style={{ fontSize: 10, color: "var(--quiet)" }}>
+                          {isMe ? "You" : m.senderName} · {new Date(m.sentAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                        </small>
+                        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.45, color: "var(--text)", wordBreak: "break-word" }}>{m.text}</p>
+                      </div>
+                    );
+                  }) : (
+                    <div
+                      className="p2p-empty"
+                      style={{
+                        margin: "auto",
+                        padding: "20px 16px",
+                        borderRadius: 12,
+                        fontSize: 12.5,
+                        color: "var(--quiet)",
+                        textAlign: "center",
+                      }}
+                    >
+                      No messages yet. Say hi to your study partner!
                     </div>
-                  )) : (
-                    <div className="p2p-empty">No messages yet. Say hi to your study partner!</div>
                   )}
                   <div ref={chatEndRef} />
                 </div>
-                <form className="p2p-composer" onSubmit={(e) => void handleSendChat(e)}>
+                <form
+                  className="p2p-composer duel-chat-form"
+                  onSubmit={(e) => void handleSendChat(e)}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: 5,
+                    borderRadius: 999,
+                    background: "var(--panel)",
+                    border: "1px solid var(--line)",
+                  }}
+                >
                   <input
                     type="text"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     placeholder="Write a message…"
                     maxLength={400}
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      border: "none",
+                      background: "transparent",
+                      color: "var(--text)",
+                      padding: "6px 12px",
+                      fontSize: 13.5,
+                      boxShadow: "none",
+                    }}
                   />
-                  <button type="submit" className="primary-btn">Send</button>
+                  <button
+                    type="submit"
+                    className="primary-btn"
+                    style={{ minHeight: 34, padding: "0 16px", fontSize: 12.5, flex: "none" }}
+                  >
+                    Send
+                  </button>
                 </form>
               </div>
             </div>
           ) : (
-            <div className="empty-state">
+            <div className="empty-state" style={{ padding: "32px 16px", gap: 8 }}>
+              <span className="empty-icon" aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 12 }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
               <b>Ready to compete?</b>
               <span>Create a 6-character code or enter your friend&apos;s code to start chatting and playing Question Pairing.</span>
-              <small>XP = Focus × 2 + Tasks × 15 + Cards × 5 + Quiz XP</small>
+              <small style={{ color: "var(--quiet)", fontSize: 11 }}>XP = Focus × 2 + Tasks × 15 + Cards × 5 + Quiz XP</small>
             </div>
           )}
         </section>

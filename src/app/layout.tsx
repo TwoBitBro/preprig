@@ -9,6 +9,7 @@ import "./editorial.css";
 import "./studio-final.css";
 import "./edukids-peak.css";
 import "./polish-final.css";
+import "./workspace-remaster.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sakaluosstudent.vercel.app"),

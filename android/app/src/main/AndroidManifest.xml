@@ -30,6 +30,53 @@
             </intent-filter>
         </activity>
 
+        <!-- Dynamic App Icon aliases (switched via NativeAppIconPlugin) -->
+        <activity-alias android:name=".IconAlias_default_dark" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher_default_dark" android:roundIcon="@mipmap/ic_launcher_default_dark" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_default_light" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_default_light" android:roundIcon="@mipmap/ic_launcher_default_light" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_neutral_slate" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_neutral_slate" android:roundIcon="@mipmap/ic_launcher_neutral_slate" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_minecraft" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_minecraft" android:roundIcon="@mipmap/ic_launcher_minecraft" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_minecraft_nether" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_minecraft_nether" android:roundIcon="@mipmap/ic_launcher_minecraft_nether" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_minecraft_end" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_minecraft_end" android:roundIcon="@mipmap/ic_launcher_minecraft_end" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_bts_army" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_bts_army" android:roundIcon="@mipmap/ic_launcher_bts_army" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_naruto" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_naruto" android:roundIcon="@mipmap/ic_launcher_naruto" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_one_piece" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_one_piece" android:roundIcon="@mipmap/ic_launcher_one_piece" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_cyberpunk" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_cyberpunk" android:roundIcon="@mipmap/ic_launcher_cyberpunk" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_bleach" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_bleach" android:roundIcon="@mipmap/ic_launcher_bleach" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_aot" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_aot" android:roundIcon="@mipmap/ic_launcher_aot" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_tanjiro" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_tanjiro" android:roundIcon="@mipmap/ic_launcher_tanjiro" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_spiderverse" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_spiderverse" android:roundIcon="@mipmap/ic_launcher_spiderverse" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAlias_gotham_noir" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_gotham_noir" android:roundIcon="@mipmap/ic_launcher_gotham_noir" android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+
         <receiver android:name=".FocusSessionAlarmReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="app.vercel.sakaluosstudent.FOCUS_SESSION_END" />

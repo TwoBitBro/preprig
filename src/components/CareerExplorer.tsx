@@ -93,6 +93,7 @@ export default function CareerExplorer({
   onOpenScholarships?: () => void;
 }) {
   const [stream, setStream] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [savedIds, setSavedIds] = useState<string[]>(() => loadSaved());
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [question, setQuestion] = useState("");
@@ -118,10 +119,21 @@ export default function CareerExplorer({
     );
   }
 
-  const visible = useMemo(
-    () => CAREERS.filter((c) => stream === "All" || c.stream === stream),
-    [stream],
-  );
+  const visible = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return CAREERS.filter((c) => {
+      if (stream !== "All" && c.stream !== stream) return false;
+      if (
+        q &&
+        ![c.title, c.stream, c.overview, c.subjects, ...c.skills, ...c.pathways].some((v) =>
+          v.toLowerCase().includes(q),
+        )
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [stream, searchQuery]);
 
   const compared = useMemo(
     () => CAREERS.filter((c) => compareIds.includes(c.id)),
@@ -159,101 +171,298 @@ export default function CareerExplorer({
     <div className="page-content tool-page sos-module-page">
       <div className="page-heading tool-heading">
         <div>
-          <div className="eyebrow">PATHWAYS &amp; STREAMS</div>
+          <div className="eyebrow">
+            <span className="live-dot" /> PATHWAYS &amp; STREAMS
+          </div>
           <h1>Career Explorer</h1>
           <p>Explore multiple paths, subject combinations, and skills — no single path is the only right one.</p>
         </div>
-        <div className="heading-actions">
+        <div className="heading-actions" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {onOpenResources && (
-            <button type="button" className="subtle-button" onClick={onOpenResources}>Resources Centre</button>
+            <button type="button" className="subtle-button" onClick={onOpenResources} style={{ minHeight: 36, padding: "0 13px" }}>
+              Resources Centre
+            </button>
           )}
           {onOpenScholarships && (
-            <button type="button" className="primary-btn" onClick={onOpenScholarships}>Scholarship Finder</button>
+            <button type="button" className="primary-btn" onClick={onOpenScholarships} style={{ minHeight: 36, padding: "0 15px" }}>
+              Scholarship Finder
+            </button>
           )}
         </div>
       </div>
 
-      <section className="surface sos-filter-bar">
-        <div className="sos-chip-row">
-          {["All", "Science / STEM", "Biology / Health", "Commerce / Math", "Any Stream"].map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`sos-select-chip${stream === s ? " active" : ""}`}
-              onClick={() => setStream(s)}
-            >
-              {s}
-            </button>
-          ))}
+      {/* Search & Stream Filter Pill Strip */}
+      <section className="surface sos-filter-bar" style={{ padding: 14, display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+          <div
+            style={{
+              flex: "1 1 220px",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              minHeight: 36,
+              padding: "0 12px",
+              borderRadius: 999,
+              border: "1px solid var(--line)",
+              background: "var(--panel-2)",
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--quiet)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search careers, skills, or degrees…"
+              aria-label="Search careers"
+              style={{ flex: 1, minWidth: 0, border: "none", background: "transparent", color: "var(--text)", fontSize: 13, boxShadow: "none", padding: 0 }}
+            />
+          </div>
+          <span style={{ fontSize: 12, color: "var(--muted)", padding: "5px 11px", borderRadius: 999, background: "var(--panel-2)", border: "1px solid var(--line-soft)", fontVariantNumeric: "tabular-nums" }}>
+            Saved: <b style={{ color: "var(--text)" }}>{savedIds.length}</b> · Compare: <b style={{ color: "var(--text)" }}>{compareIds.length}/2</b>
+          </span>
         </div>
-        <small className="muted">Saved: {savedIds.length} · Compare: {compareIds.length}/2</small>
+
+        <div className="sos-chip-row" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {["All", "Science / STEM", "Biology / Health", "Commerce / Math", "Any Stream"].map((s) => {
+            const active = stream === s;
+            return (
+              <button
+                key={s}
+                type="button"
+                className={`sos-select-chip${active ? " active" : ""}`}
+                onClick={() => setStream(s)}
+                style={{
+                  minHeight: 30,
+                  padding: "0 12px",
+                  borderRadius: 999,
+                  fontSize: 12,
+                  fontWeight: active ? 700 : 500,
+                  border: active
+                    ? "1px solid color-mix(in srgb, var(--accent) 55%, transparent)"
+                    : "1px solid var(--line)",
+                  background: active ? "color-mix(in srgb, var(--accent) 15%, var(--panel-2))" : "var(--panel-2)",
+                  color: active ? "var(--text)" : "var(--muted)",
+                }}
+              >
+                {s}
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       {compared.length === 2 && (
-        <section className="surface sos-module-card">
-          <div className="section-kicker">SIDE-BY-SIDE COMPARISON</div>
-          <div className="sos-compare-grid">
+        <section
+          className="surface sos-module-card"
+          style={{
+            padding: 18,
+            display: "grid",
+            gap: 14,
+            borderColor: "color-mix(in srgb, var(--accent) 36%, var(--line))",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            <div className="section-kicker">SIDE-BY-SIDE COMPARISON</div>
+            <button type="button" className="subtle-button" onClick={() => setCompareIds([])} style={{ minHeight: 30, padding: "0 11px", fontSize: 11.5 }}>
+              Clear comparison
+            </button>
+          </div>
+          <div className="sos-compare-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             {compared.map((c) => (
-              <div key={c.id} className="sos-compare-col">
-                <h3>{c.title}</h3>
-                <p><b>Stream:</b> {c.stream}</p>
-                <p><b>Subjects:</b> {c.subjects}</p>
-                <p><b>Key skills:</b> {c.skills.join(", ")}</p>
-                <p><b>Pathways:</b> {c.pathways.join(" · ")}</p>
+              <div
+                key={c.id}
+                className="sos-compare-col"
+                style={{
+                  padding: 14,
+                  borderRadius: 12,
+                  background: "var(--panel-2)",
+                  border: "1px solid var(--line-soft)",
+                  display: "grid",
+                  gap: 6,
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: 15.5 }}>{c.title}</h3>
+                <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}><b style={{ color: "var(--text)" }}>Stream:</b> {c.stream}</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}><b style={{ color: "var(--text)" }}>Subjects:</b> {c.subjects}</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}><b style={{ color: "var(--text)" }}>Key skills:</b> {c.skills.join(", ")}</p>
+                <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}><b style={{ color: "var(--text)" }}>Pathways:</b> {c.pathways.join(" · ")}</p>
               </div>
             ))}
           </div>
-          <button type="button" className="text-button" onClick={() => setCompareIds([])}>Clear comparison</button>
         </section>
       )}
 
-      <div className="sos-resource-grid">
-        {visible.map((c) => {
-          const isSaved = savedIds.includes(c.id);
-          const isComparing = compareIds.includes(c.id);
-          return (
-            <article key={c.id} className="surface sos-resource-card">
-              <div className="sos-resource-head">
-                <span className="pill-tag">{c.stream}</span>
-              </div>
-              <h3>{c.title}</h3>
-              <p>{c.overview}</p>
-              <div className="sos-resource-meta">
-                <span><b>Subjects:</b> {c.subjects}</span>
-                <span><b>Pathways:</b> {c.pathways.join(" · ")}</span>
-                <span><b>Skills:</b> {c.skills.join(", ")}</span>
-              </div>
-              <div className="sos-resource-actions">
-                <button type="button" className={`subtle-button${isComparing ? " is-active-chip" : ""}`} onClick={() => toggleCompare(c.id)}>
-                  {isComparing ? "Comparing ✓" : "Compare"}
-                </button>
-                <button type="button" className="subtle-button" onClick={() => toggleSave(c.id)}>
-                  {isSaved ? "Saved ✓" : "Save"}
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      {visible.length > 0 ? (
+        <div
+          className="sos-resource-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
+            gap: 14,
+          }}
+        >
+          {visible.map((c) => {
+            const isSaved = savedIds.includes(c.id);
+            const isComparing = compareIds.includes(c.id);
+            return (
+              <article
+                key={c.id}
+                className="surface sos-resource-card career-card"
+                style={{
+                  padding: 18,
+                  borderRadius: 16,
+                  display: "grid",
+                  gap: 11,
+                  alignContent: "space-between",
+                  borderColor: isComparing ? "color-mix(in srgb, var(--accent) 45%, var(--line))" : undefined,
+                }}
+              >
+                <div style={{ display: "grid", gap: 9 }}>
+                  <div className="sos-resource-head" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                    <span
+                      className="pill-tag"
+                      style={{
+                        borderRadius: 999,
+                        padding: "3px 10px",
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        color: "var(--accent)",
+                        background: "color-mix(in srgb, var(--accent) 12%, var(--panel-2))",
+                        borderColor: "color-mix(in srgb, var(--accent) 30%, transparent)",
+                      }}
+                    >
+                      {c.stream}
+                    </span>
+                  </div>
+                  <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.25 }}>
+                    {c.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--muted)" }}>{c.overview}</p>
+                  <div style={{ display: "grid", gap: 6, fontSize: 12, color: "var(--muted)" }}>
+                    <span><b style={{ color: "var(--text)" }}>Subjects:</b> {c.subjects}</span>
+                    <span><b style={{ color: "var(--text)" }}>Pathways:</b> {c.pathways.join(" · ")}</span>
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                    {c.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        style={{
+                          padding: "3px 8px",
+                          borderRadius: 999,
+                          fontSize: 10.5,
+                          color: "var(--muted)",
+                          background: "var(--panel-2)",
+                          border: "1px solid var(--line-soft)",
+                        }}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="sos-resource-actions" style={{ display: "flex", gap: 8, paddingTop: 6 }}>
+                  <button
+                    type="button"
+                    className={`subtle-button${isComparing ? " is-active-chip" : ""}`}
+                    onClick={() => toggleCompare(c.id)}
+                    style={{
+                      minHeight: 33,
+                      padding: "0 13px",
+                      fontSize: 12,
+                      borderColor: isComparing ? "color-mix(in srgb, var(--accent) 55%, transparent)" : undefined,
+                      background: isComparing ? "color-mix(in srgb, var(--accent) 14%, var(--panel-2))" : undefined,
+                      color: isComparing ? "var(--text)" : undefined,
+                    }}
+                  >
+                    {isComparing ? "Comparing ✓" : "Compare"}
+                  </button>
+                  <button
+                    type="button"
+                    className="subtle-button"
+                    onClick={() => toggleSave(c.id)}
+                    style={{
+                      minHeight: 33,
+                      padding: "0 13px",
+                      fontSize: 12,
+                      borderColor: isSaved ? "color-mix(in srgb, var(--teal) 50%, transparent)" : undefined,
+                      color: isSaved ? "var(--teal)" : undefined,
+                    }}
+                  >
+                    {isSaved ? "Saved ✓" : "Save"}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <section className="surface empty-state" style={{ padding: "32px 16px", gap: 8 }}>
+          <b>No matching career pathways</b>
+          <span>Try clearing your search or stream filter.</span>
+          <button
+            type="button"
+            className="subtle-button"
+            onClick={() => {
+              setStream("All");
+              setSearchQuery("");
+            }}
+            style={{ marginTop: 4 }}
+          >
+            Reset filters
+          </button>
+        </section>
+      )}
 
-      <section className="surface sos-module-card">
+      {/* AI Career Guidance Card */}
+      <section className="surface sos-module-card" style={{ padding: 20, display: "grid", gap: 12 }}>
         <div className="section-kicker">AI CAREER GUIDANCE</div>
-        <h3>Ask about subject choices or education pathways</h3>
-        <p className="muted">Uses the same AI model pool as AI Personal Tutor &amp; AI Summarizer. General guidance only — always verify official admissions criteria.</p>
-        <form className="sos-module-inline-form" onSubmit={(e) => void askCareerAI(e)}>
+        <h3 style={{ margin: 0, fontSize: 17 }}>Ask about subject choices or education pathways</h3>
+        <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)", lineHeight: 1.55 }}>
+          Uses the same AI model pool as AI Personal Tutor &amp; AI Summarizer. General guidance only — always verify official admissions criteria.
+        </p>
+        <form
+          className="sos-module-inline-form"
+          onSubmit={(e) => void askCareerAI(e)}
+          style={{ display: "flex", flexWrap: "wrap", gap: 8 }}
+        >
           <input
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="e.g. What can I study if I enjoy both Biology and Computer Science?"
             aria-label="Ask career question"
+            style={{
+              flex: "1 1 260px",
+              minHeight: 40,
+              padding: "0 14px",
+              borderRadius: 999,
+              background: "var(--panel-2)",
+              color: "var(--text)",
+              fontSize: 13,
+            }}
           />
-          <button type="submit" className="primary-btn" disabled={aiBusy || !question.trim()}>
+          <button
+            type="submit"
+            className="primary-btn"
+            disabled={aiBusy || !question.trim()}
+            style={{ minHeight: 40, padding: "0 18px" }}
+          >
             {aiBusy ? "Thinking…" : "Ask"}
           </button>
         </form>
         {aiError && <div className="inline-error">{aiError}</div>}
         {aiReply && (
-          <div className="sos-ai-reply-box">
+          <div
+            className="sos-ai-reply-box"
+            style={{
+              padding: 16,
+              borderRadius: 14,
+              background: "var(--panel-2)",
+              border: "1px solid var(--line-soft)",
+            }}
+          >
             <AIAnswer content={aiReply} />
           </div>
         )}
