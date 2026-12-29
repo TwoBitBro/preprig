@@ -3364,28 +3364,26 @@
   }
 }
 
-/* Splash Screen — Fits Every Aspect Ratio Perfectly (No Cropping Ever) */
+/* Splash Screen — Fits Every Aspect Ratio Perfectly (No Cropping, No Cut, No Reposition) */
 .startup-branding {
   position: fixed !important;
   inset: 0 !important;
   z-index: 2000 !important;
   display: grid !important;
   place-items: center !important;
-  width: 100vw !important;
-  height: 100dvh !important;
+  width: 100% !important;
+  height: 100% !important;
   overflow: hidden !important;
-  background: radial-gradient(circle at 50% 48%, #150d2b 0%, #060414 70%) !important;
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  background: #060414 !important;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .startup-branding__video {
-  width: auto !important;
-  height: auto !important;
-  max-width: 100vw !important;
-  max-height: 100dvh !important;
+  width: 100% !important;
+  height: 100% !important;
   object-fit: contain !important;
   object-position: center !important;
-  background: transparent !important;
+  background: #060414 !important;
   display: block !important;
 }
 

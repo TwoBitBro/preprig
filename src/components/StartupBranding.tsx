@@ -77,7 +77,7 @@ export default function StartupBranding() {
 
   if (isAuthPage || !mounted) return null;
 
-  // Native Android keeps its existing splash video.
+  // Native Android: single continuous splash video (no static poster flash, no loop/restart).
   if (isNative) {
     return (
       <div
@@ -88,9 +88,8 @@ export default function StartupBranding() {
           ref={videoRef}
           className="startup-branding__video"
           src="/branding/splash.mp4"
-          poster="/branding/splash-poster.png"
           autoPlay={!reducedMotion}
-          loop={!reducedMotion}
+          loop={false}
           muted
           playsInline
           preload={reducedMotion ? "none" : "auto"}

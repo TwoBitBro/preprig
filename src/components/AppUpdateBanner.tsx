@@ -47,7 +47,9 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
 
         if (!active || error || !data) return;
         const code = Number(data.version_code || 0);
+        const name = String(data.version_name || "").trim();
         if (code <= CURRENT_APP_VERSION_CODE) return;
+        if (name && name === CURRENT_APP_VERSION.trim()) return;
         if (isUpdateDismissed(code)) return;
         if (!data.download_url) return;
 
