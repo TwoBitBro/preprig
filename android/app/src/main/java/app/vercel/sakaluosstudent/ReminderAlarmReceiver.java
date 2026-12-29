@@ -46,6 +46,7 @@ public class ReminderAlarmReceiver extends BroadcastReceiver {
 
         Intent launchIntent = new Intent(context, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        launchIntent.putExtra(NativeNotificationsPlugin.EXTRA_OPEN_VIEW, "To-do List");
         PendingIntent contentIntent = PendingIntent.getActivity(
             context,
             id.hashCode(),

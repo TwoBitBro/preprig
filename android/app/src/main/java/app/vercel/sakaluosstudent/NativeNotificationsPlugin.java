@@ -37,6 +37,8 @@ public class NativeNotificationsPlugin extends Plugin {
     public static final String CHANNEL_MESSAGES_SILENT = "studentos_messages_silent";
     public static final String CHANNEL_REMINDERS = "studentos_reminders";
     public static final String THEME_PREFS = "studentos_notif_theme";
+    public static final String EXTRA_OPEN_VIEW = "open_view";
+    public static final String EXTRA_OPEN_ROOM = "open_room";
 
     private static int parseHexOrDefault(String hex, String fallback) {
         try {
@@ -205,6 +207,9 @@ public class NativeNotificationsPlugin extends Plugin {
         String channelKey = call.getString("channel", "reminders");
         boolean silent = Boolean.TRUE.equals(call.getBoolean("silent", false));
         String tag = call.getString("tag", "studentos-" + System.currentTimeMillis());
+        String defaultView = "messages".equalsIgnoreCase(channelKey) ? "Student Community" : "To-do List";
+        String openView = call.getString("openView", defaultView);
+        String openRoom = call.getString("openRoom", "");
 
         Context ctx = getContext();
         ensureChannels(ctx);
@@ -214,6 +219,12 @@ public class NativeNotificationsPlugin extends Plugin {
 
         Intent launchIntent = new Intent(ctx, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (openView != null && !openView.isEmpty()) {
+            launchIntent.putExtra(EXTRA_OPEN_VIEW, openView);
+        }
+        if (openRoom != null && !openRoom.isEmpty()) {
+            launchIntent.putExtra(EXTRA_OPEN_ROOM, openRoom);
+        }
         PendingIntent pendingIntent = PendingIntent.getActivity(
             ctx,
             tag.hashCode(),

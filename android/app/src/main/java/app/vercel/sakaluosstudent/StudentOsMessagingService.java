@@ -46,6 +46,14 @@ public class StudentOsMessagingService extends FirebaseMessagingService {
             : data.getOrDefault("body", "");
         String channelKey = data.getOrDefault("channel", "messages");
         String tag = data.getOrDefault("tag", "fcm-" + System.currentTimeMillis());
+        String roomCode = data.getOrDefault("room_code", data.getOrDefault("roomCode", ""));
+        if (roomCode.isEmpty() && tag.startsWith("duel-")) {
+            roomCode = tag.substring(5);
+        }
+        String openView = data.getOrDefault(
+            "open_view",
+            "reminders".equalsIgnoreCase(channelKey) ? "To-do List" : "Student Community"
+        );
 
         NativeNotificationsPlugin.ensureChannels(this);
         String channelId = "reminders".equalsIgnoreCase(channelKey)
@@ -54,6 +62,10 @@ public class StudentOsMessagingService extends FirebaseMessagingService {
 
         Intent launchIntent = new Intent(this, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        launchIntent.putExtra(NativeNotificationsPlugin.EXTRA_OPEN_VIEW, openView);
+        if (!roomCode.isEmpty()) {
+            launchIntent.putExtra(NativeNotificationsPlugin.EXTRA_OPEN_ROOM, roomCode);
+        }
         PendingIntent pendingIntent = PendingIntent.getActivity(
             this,
             tag.hashCode(),

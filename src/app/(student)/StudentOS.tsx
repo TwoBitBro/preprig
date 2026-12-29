@@ -266,6 +266,36 @@ export default function Home() {
     const path = studentPathForView(nextView);
     if (pathname !== path) router.push(path);
   }, [pathname, router, view]);
+
+  useEffect(() => {
+    const handleOpenRoute = (raw?: { view?: string; roomCode?: string }) => {
+      if (!raw?.view) return;
+      const target = raw.view as View;
+      const valid = nav.some((item) => item.title === target) || target === "Profile and Settings" || target === "Privacy Policy" || target === "Terms and Conditions";
+      if (!valid) return;
+      if (raw.roomCode && target === "Student Community") {
+        setDuelTargetRoom(raw.roomCode.trim().toUpperCase());
+      }
+      setView(target);
+    };
+
+    const win = window as unknown as {
+      __studentOsPendingRoute?: { view?: string; roomCode?: string };
+    };
+    if (win.__studentOsPendingRoute) {
+      const pending = win.__studentOsPendingRoute;
+      delete win.__studentOsPendingRoute;
+      handleOpenRoute(pending);
+    }
+
+    const onEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string; roomCode?: string }>).detail;
+      delete win.__studentOsPendingRoute;
+      handleOpenRoute(detail);
+    };
+    window.addEventListener("studentos-open-route", onEvent);
+    return () => window.removeEventListener("studentos-open-route", onEvent);
+  }, [setView]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [items, setItems] = useState<LibraryItem[]>([]);
   const [query, setQuery] = useState("");
@@ -274,6 +304,7 @@ export default function Home() {
   const [navDropdown, setNavDropdown] = useState<"ai" | "more" | null>(null);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [quickTaskTitle, setQuickTaskTitle] = useState("");
+  const [duelTargetRoom, setDuelTargetRoom] = useState("");
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
@@ -1262,7 +1293,10 @@ export default function Home() {
     <StudyDuelNotifier
       userId={authUser?.id}
       activeView={view}
-      onOpenChat={() => setView("Student Community")}
+      onOpenChat={(roomCode) => {
+        if (roomCode) setDuelTargetRoom(roomCode.trim().toUpperCase());
+        setView("Student Community");
+      }}
     />
     <SmartReminderEngine
       tasks={tasks}
@@ -1620,6 +1654,7 @@ export default function Home() {
             <div className="dash-v2-main">
               <MagicSpotlight className="dashboard-hero-wrap gsap-item">
                 <DashboardHeroAnalytics
+                  themeId={theme}
                   history={{
                     focusMinutes: focusHistory,
                     completedTasks: completedTaskHistory,
@@ -1941,6 +1976,7 @@ export default function Home() {
             focusMinutes={focusTotal}
             tasksDone={completeCount}
             cardsReviewed={Object.values(flashcardReviewHistory).reduce((sum, v) => sum + (Number.isFinite(v) ? Math.max(0, v) : 0), 0)}
+            initialRoomCode={duelTargetRoom}
             onStatus={setStatus}
           />
         )}

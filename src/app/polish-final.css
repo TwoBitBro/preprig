@@ -6879,3 +6879,523 @@ body.sos-fx-shake {
   .app-shell.naruto .naruto-drive-sticker { width: 58px; right: 10px; }
   .app-shell.naruto .gdrive-backup-box .backup-controls { padding-right: 76px; }
 }
+
+/* ============================================================================
+   High-Craft GPU Transitions (from motion study)
+   Strictly transform / opacity / lightweight box-shadow for silky Android perf
+   ============================================================================ */
+
+/* 1. Siri-style Edge Glow while Sujo is thinking / listening / speaking */
+@keyframes sujo-edge-pulse {
+  0%, 100% {
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.42),
+      0 0 0 1.5px color-mix(in srgb, var(--accent, #6366f1) 68%, transparent),
+      inset 0 0 22px -6px color-mix(in srgb, var(--accent, #6366f1) 42%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.46),
+      0 0 0 2px color-mix(in srgb, var(--secondary, var(--accent, #6366f1)) 76%, transparent),
+      inset 0 0 34px -4px color-mix(in srgb, var(--secondary, var(--accent, #6366f1)) 52%, transparent);
+  }
+}
+
+.sujo-drawer.sujo-edge-glow {
+  animation: sujo-edge-pulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-color: color-mix(in srgb, var(--accent, #6366f1) 65%, transparent) !important;
+}
+
+/* 2. Ring-to-Checkbox micro animation on task completion */
+@keyframes task-ring-pop {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.task-check,
+.todo-check,
+input[type="checkbox"]:checked {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.task-check.checked,
+.task-check[aria-checked="true"],
+input[type="checkbox"]:checked {
+  animation: task-ring-pop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 3. Squash & Stretch tactile switches (Disney animation rule) */
+.switch,
+.toggle-switch,
+.notif-switch {
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.switch::after,
+.toggle-switch::after,
+.notif-switch::after,
+.switch > span,
+.toggle-switch > span {
+  transition: transform 0.28s cubic-bezier(0.34, 1.45, 0.64, 1), width 0.18s ease;
+}
+
+.switch:active::after,
+.toggle-switch:active::after,
+.notif-switch:active::after {
+  transform: scaleX(1.22) scaleY(0.88);
+}
+
+/* 4. Odometer vertical roll utility for timers & stats */
+@keyframes odometer-roll {
+  0% { transform: translateY(45%); opacity: 0.25; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.odometer-digit,
+.timer-display .odometer-digit {
+  display: inline-block;
+  animation: odometer-roll 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* 5. Icon Swap crossfade & Text Morph micro-transition */
+@keyframes icon-swap-in {
+  0% { opacity: 0; transform: scale(0.76) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.icon-swap-enter {
+  animation: icon-swap-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-morph {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 6. Staggered reveal for nav dropdowns and grouped action sheets */
+@keyframes stagger-item-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.studio-dropdown > button,
+.mobile-more-sheet button,
+.stagger-in > * {
+  animation: stagger-item-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.studio-dropdown > button:nth-child(2), .mobile-more-sheet button:nth-child(2), .stagger-in > *:nth-child(2) { animation-delay: 25ms; }
+.studio-dropdown > button:nth-child(3), .mobile-more-sheet button:nth-child(3), .stagger-in > *:nth-child(3) { animation-delay: 50ms; }
+.studio-dropdown > button:nth-child(4), .mobile-more-sheet button:nth-child(4), .stagger-in > *:nth-child(4) { animation-delay: 75ms; }
+.studio-dropdown > button:nth-child(5), .mobile-more-sheet button:nth-child(5), .stagger-in > *:nth-child(5) { animation-delay: 100ms; }
+.studio-dropdown > button:nth-child(6), .mobile-more-sheet button:nth-child(6), .stagger-in > *:nth-child(6) { animation-delay: 125ms; }
+.studio-dropdown > button:nth-child(7), .mobile-more-sheet button:nth-child(7), .stagger-in > *:nth-child(7) { animation-delay: 150ms; }
+.studio-dropdown > button:nth-child(8), .mobile-more-sheet button:nth-child(8), .stagger-in > *:nth-child(8) { animation-delay: 175ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sujo-drawer.sujo-edge-glow,
+  .task-check.checked,
+  .task-check[aria-checked="true"],
+  input[type="checkbox"]:checked,
+  .odometer-digit,
+  .icon-swap-enter,
+  .studio-dropdown > button,
+  .mobile-more-sheet button,
+  .stagger-in > * {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Interactive Peak Analytics & Zero-Lag Mobile Ring Tracker
+   ============================================================================ */
+.ha-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.14));
+  background: transparent;
+  color: var(--quiet, inherit);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.ha-preview-toggle:hover {
+  border-color: var(--accent, #6366f1);
+  color: var(--text, inherit);
+}
+
+.ha-preview-toggle:active {
+  transform: scale(0.96);
+}
+
+.ha-preview-toggle.active {
+  border-color: var(--accent, #6366f1);
+  background: color-mix(in srgb, var(--accent, #6366f1) 16%, transparent);
+  color: var(--accent, #6366f1);
+}
+
+.ha-preview-toggle--sm {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.ha-preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.78;
+}
+
+.hero-analytics.is-preview {
+  border-color: color-mix(in srgb, var(--accent, #6366f1) 52%, var(--line, transparent));
+}
+
+.ha-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ha-preview-cta {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent, #6366f1) 55%, transparent);
+  background: color-mix(in srgb, var(--accent, #6366f1) 14%, var(--panel, #141820));
+  color: var(--accent, #6366f1);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+.ha-preview-cta:hover {
+  background: color-mix(in srgb, var(--accent, #6366f1) 24%, var(--panel, #141820));
+}
+
+.ha-preview-cta:active {
+  transform: scale(0.96);
+}
+
+.ha-tooltip-delta {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--quiet, #9ca3af);
+}
+
+.ha-tooltip-delta.is-up {
+  color: #34d399;
+}
+
+.ha-node-dot {
+  transition: r 0.16s ease;
+}
+
+.ha-kpi-card {
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.ha-kpi-card:hover {
+  transform: translateY(-1px);
+}
+
+.rt-head-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.round-tracker-arc {
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke-width 0.2s ease;
+}
+
+.round-tracker-row--interactive {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  border-radius: 10px;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+
+.round-tracker-row--interactive:hover,
+.round-tracker-row--interactive.is-selected {
+  background: color-mix(in srgb, var(--accent, #6366f1) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent, #6366f1) 35%, transparent);
+}
+
+.round-tracker-row--interactive:active {
+  transform: scale(0.985);
+}
+
+.rt-hint {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--quiet, rgba(255, 255, 255, 0.55));
+  letter-spacing: 0.01em;
+}
+
+.ha-legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ha-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft, rgba(255, 255, 255, 0.1));
+  background: color-mix(in srgb, var(--panel, #141820) 70%, transparent);
+  color: var(--quiet, inherit);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.14s ease, color 0.18s ease;
+}
+
+.ha-legend-chip:hover {
+  border-color: var(--line, rgba(255, 255, 255, 0.25));
+  color: var(--text, inherit);
+  transform: translateY(-1px);
+}
+
+.ha-legend-chip b {
+  color: var(--text, inherit);
+  font-weight: 700;
+}
+
+.ha-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.ha-tooltip--rich {
+  min-width: 132px;
+}
+
+.ha-tooltip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.ha-tooltip-rows > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--quiet, #cbd5e1);
+}
+
+.ha-tooltip-rows b {
+  margin-left: auto;
+  font-size: 11.5px;
+}
+
+.hero-analytics__desktop .hero-analytics__chart-wrap {
+  width: 100%;
+  margin: 6px 0 2px;
+  padding: 0;
+}
+
+.hero-analytics__desktop .hero-analytics__svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* ============================================================================
+   Web Startup Arc-Flying Loading Button (replaces heavy video splash on web)
+   ============================================================================ */
+.startup-fly-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg, #0c0e15) 72%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.36s ease, background-color 0.36s ease;
+}
+
+.startup-fly-overlay.is-flying {
+  background: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+
+.startup-fly-overlay.is-done {
+  opacity: 0;
+}
+
+.startup-fly-edge {
+  position: fixed;
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--accent, #6366f1) 42%, transparent);
+  box-shadow: inset 0 0 42px -8px color-mix(in srgb, var(--accent, #6366f1) 38%, transparent);
+  opacity: 0.9;
+  transition: opacity 0.32s ease;
+}
+
+.startup-fly-overlay.is-flying .startup-fly-edge,
+.startup-fly-overlay.is-done .startup-fly-edge {
+  opacity: 0;
+}
+
+@keyframes startup-arc-fly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(-18vw, -26vh, 0) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50vw + 82px), calc(-50vh + 34px), 0) scale(0.68);
+    opacity: 0;
+  }
+}
+
+.startup-fly-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 999px;
+  background: var(--panel, #141820);
+  border: 1px solid color-mix(in srgb, var(--accent, #6366f1) 45%, var(--line, rgba(255, 255, 255, 0.14)));
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.35),
+    0 0 0 1px color-mix(in srgb, var(--accent, #6366f1) 20%, transparent);
+  will-change: transform, opacity;
+}
+
+.startup-fly-overlay.is-flying .startup-fly-pill {
+  animation: startup-arc-fly 0.68s cubic-bezier(0.32, 0.72, 0.24, 1) forwards;
+}
+
+.startup-fly-ring {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+@keyframes startup-spin {
+  to { transform: rotate(360deg); }
+}
+
+.startup-fly-spinner {
+  width: 28px;
+  height: 28px;
+  animation: startup-spin 0.9s linear infinite;
+}
+
+.startup-ring-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent, #6366f1) 22%, transparent);
+  stroke-width: 2.6;
+}
+
+.startup-ring-arc {
+  fill: none;
+  stroke: var(--accent, #6366f1);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 42 26;
+}
+
+.startup-fly-check {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes startup-check-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.startup-check-circle {
+  fill: var(--accent, #6366f1);
+  transform-origin: center;
+  animation: startup-check-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes startup-check-draw {
+  from { stroke-dashoffset: 18; }
+  to { stroke-dashoffset: 0; }
+}
+
+.startup-check-mark {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 18;
+  animation: startup-check-draw 0.24s ease-out 0.08s both;
+}
+
+.startup-fly-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.startup-fly-label b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text, #f1f5f9);
+}
+
+.startup-fly-label b span {
+  color: var(--accent, #6366f1);
+}
+
+.startup-fly-label small {
+  font-size: 11px;
+  color: var(--quiet, #94a3b8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup-fly-overlay,
+  .startup-fly-spinner,
+  .startup-check-circle,
+  .startup-check-mark,
+  .startup-fly-overlay.is-flying .startup-fly-pill {
+    animation: none !important;
+  }
+}

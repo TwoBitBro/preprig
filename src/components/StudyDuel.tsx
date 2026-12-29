@@ -50,6 +50,7 @@ type Props = {
   focusMinutes: number;
   tasksDone: number;
   cardsReviewed: number;
+  initialRoomCode?: string;
   onStatus?: (message: string) => void;
 };
 
@@ -118,6 +119,7 @@ export default function StudyDuel({
   focusMinutes,
   tasksDone,
   cardsReviewed,
+  initialRoomCode,
   onStatus,
 }: Props) {
   const [tab, setTab] = useState<"host" | "join">("host");
@@ -164,6 +166,14 @@ export default function StudyDuel({
   useEffect(() => {
     void loadMyDuels();
   }, [loadMyDuels]);
+
+  useEffect(() => {
+    if (!initialRoomCode) return;
+    const normalized = initialRoomCode.trim().toUpperCase();
+    if (normalized) {
+      setActiveCode(normalized);
+    }
+  }, [initialRoomCode]);
 
   const activeDuel = useMemo(
     () => duels.find((d) => d.code === activeCode) || null,

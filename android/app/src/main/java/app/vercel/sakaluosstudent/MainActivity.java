@@ -122,6 +122,7 @@ public class MainActivity extends BridgeActivity {
             }
         });
         handleAuthIntent(getIntent(), 700);
+        handleNotificationIntent(getIntent(), 850);
     }
 
     @Override
@@ -146,6 +147,30 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         handleAuthIntent(intent, 250);
+        handleNotificationIntent(intent, 180);
+    }
+
+    private void handleNotificationIntent(Intent intent, long delayMs) {
+        if (intent == null) return;
+        String openView = intent.getStringExtra(NativeNotificationsPlugin.EXTRA_OPEN_VIEW);
+        String openRoom = intent.getStringExtra(NativeNotificationsPlugin.EXTRA_OPEN_ROOM);
+        if (openView == null || openView.trim().isEmpty()) return;
+
+        // Clear extras so subsequent config changes/rotations don't re-navigate.
+        intent.removeExtra(NativeNotificationsPlugin.EXTRA_OPEN_VIEW);
+        intent.removeExtra(NativeNotificationsPlugin.EXTRA_OPEN_ROOM);
+
+        final String quotedView = JSONObject.quote(openView.trim());
+        final String quotedRoom = JSONObject.quote(openRoom == null ? "" : openRoom.trim());
+        final String detail = "{view:" + quotedView + ",roomCode:" + quotedRoom + "}";
+        final String js = "window.__studentOsPendingRoute=" + detail + ";"
+                + "window.dispatchEvent(new CustomEvent('studentos-open-route',{detail:" + detail + "}));";
+
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                getBridge().getWebView().evaluateJavascript(js, null);
+            }
+        }, delayMs);
     }
 
     private void handleAuthIntent(Intent intent, long delayMs) {

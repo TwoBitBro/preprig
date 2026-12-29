@@ -71,7 +71,7 @@ export default function StudyDuelNotifier({
 }: {
   userId?: string | null;
   activeView: string;
-  onOpenChat: () => void;
+  onOpenChat: (roomCode?: string) => void;
 }) {
   const [alert, setAlert] = useState<IncomingAlert | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -134,6 +134,8 @@ export default function StudyDuelNotifier({
             channel: "messages",
             tag: `duel-${roomCode}`,
             silent: isDuelSoundMuted(),
+            openView: "Student Community",
+            openRoom: roomCode,
           });
         } else if (
           typeof Notification !== "undefined" &&
@@ -147,7 +149,7 @@ export default function StudyDuelNotifier({
             });
             n.onclick = () => {
               window.focus();
-              onOpenChat();
+              onOpenChat(roomCode);
               n.close();
             };
           } catch {
@@ -225,8 +227,9 @@ export default function StudyDuelNotifier({
       type="button"
       className="duel-toast-alert"
       onClick={() => {
+        const targetRoom = alert.roomCode;
         setAlert(null);
-        onOpenChat();
+        onOpenChat(targetRoom);
       }}
       role="status"
       aria-live="polite"
