@@ -23,7 +23,19 @@ export default function StartupBranding() {
 
   useEffect(() => {
     setHydrated(true);
-    setIsNative(Capacitor.isNativePlatform());
+    const native = Capacitor.isNativePlatform();
+    setIsNative(native);
+    if (native) {
+      try {
+        if (window.sessionStorage.getItem("sos-splash-played") === "1") {
+          setMounted(false);
+          return;
+        }
+        window.sessionStorage.setItem("sos-splash-played", "1");
+      } catch {
+        // Ignore storage errors and show splash once.
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -67,15 +79,14 @@ export default function StartupBranding() {
     motionPreference.addEventListener("change", updateMotionPreference);
 
     if (isNative) {
-      // Let the native splash video play cleanly to completion (safety fallback at 7.2s).
+      // Short 2.3s splash plays once per cold launch (safety fallback at 3.0s).
       const vid = videoRef.current;
       if (vid && !motionPreference.matches) {
         vid.play().catch(() => {
-          // If autoplay is blocked, finish cleanly instead of hanging.
-          fallbackTimer = window.setTimeout(finish, 900);
+          fallbackTimer = window.setTimeout(finish, 700);
         });
       }
-      fallbackTimer = window.setTimeout(finish, 7200);
+      fallbackTimer = window.setTimeout(finish, 3000);
       return () => {
         motionPreference.removeEventListener("change", updateMotionPreference);
         if (flyTimer !== undefined) window.clearTimeout(flyTimer);
