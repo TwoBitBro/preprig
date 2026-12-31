@@ -3,6 +3,7 @@ package app.vercel.sakaluosstudent;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -60,7 +61,7 @@ public class MainActivity extends BridgeActivity {
         // and 3-button / gesture nav bar NEVER overlap sidebar, topbar, or footer.
         View rootContent = findViewById(android.R.id.content);
         if (rootContent != null) {
-            rootContent.setBackgroundColor(Color.parseColor("#0b0f0c"));
+            rootContent.setBackgroundColor(Color.parseColor("#060414"));
             ViewCompat.setOnApplyWindowInsetsListener(rootContent, (view, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
                         WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
@@ -81,7 +82,17 @@ public class MainActivity extends BridgeActivity {
 
         if (getBridge() != null && getBridge().getWebView() != null) {
             WebView webView = getBridge().getWebView();
+            webView.setBackgroundColor(Color.parseColor("#060414"));
+            webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
             webView.setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
+                @Override
+                public Bitmap getDefaultVideoPoster() {
+                    // Prevent Android WebView from ever flashing its giant grey default play-button poster
+                    Bitmap bmp = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                    bmp.eraseColor(Color.parseColor("#060414"));
+                    return bmp;
+                }
+
                 @Override
                 public void onPermissionRequest(final PermissionRequest request) {
                     runOnUiThread(() -> {

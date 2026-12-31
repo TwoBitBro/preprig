@@ -18,6 +18,7 @@ export default function StartupBranding() {
   const [isNative, setIsNative] = useState(false);
   const [mounted, setMounted] = useState(true);
   const [phase, setPhase] = useState<"loading" | "flying" | "done">("loading");
+  const [videoReady, setVideoReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -122,7 +123,15 @@ export default function StartupBranding() {
           loop={false}
           muted
           playsInline
+          controls={false}
+          disableRemotePlayback
+          tabIndex={-1}
           preload={reducedMotion ? "none" : "auto"}
+          style={{
+            opacity: videoReady ? 1 : 0,
+            transition: "opacity 160ms ease",
+          }}
+          onPlaying={() => setVideoReady(true)}
           onEnded={() => {
             setPhase("done");
             window.setTimeout(() => setMounted(false), 320);
