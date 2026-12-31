@@ -2,6 +2,7 @@
 
 import { Capacitor } from "@capacitor/core";
 import Link from "next/link";
+import DownloadApkButton from "@/components/DownloadApkButton";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
@@ -231,6 +232,8 @@ function LoginForm() {
         <Link href="/" className="sos-auth-back">
           Continue to Student OS workspace →
         </Link>
+
+        <DownloadApkButton />
 
         <div className="sos-auth-security-note">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

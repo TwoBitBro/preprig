@@ -49,6 +49,7 @@ import StudentResourcesCentre from "@/components/StudentResourcesCentre";
 import CareerExplorer from "@/components/CareerExplorer";
 import SmartNotificationSettings from "@/components/SmartNotificationSettings";
 import AppIconPickerCard, { AppIconSettingsRow, matchIconForTheme } from "@/components/AppIconPickerCard";
+import DownloadApkButton from "@/components/DownloadApkButton";
 import { getActiveAppIcon, switchAppIcon } from "@/lib/native-app-icon";
 import StudyDuelNotifier from "@/components/StudyDuelNotifier";
 import SmartReminderEngine from "@/components/SmartReminderEngine";
@@ -1470,6 +1471,7 @@ export default function Home() {
       <label className="nav-search"><Icon name="search" size={16}/><input placeholder="Find a tool…" value={query} onChange={(e) => setQuery(e.target.value)}/><kbd>⌘ K</kbd></label>
       <nav className="main-nav" aria-label="Student OS navigation">{[...new Set(visibleNav.map((item) => item.group))].map((group) => <div className="nav-group" key={group}><div className="nav-caption">{group}</div>{visibleNav.filter((item) => item.group === group).map((item) => <button key={item.title} className={`nav-link ${view === item.title ? "active" : ""}`} data-tooltip={item.title} aria-label={item.title} aria-current={view === item.title ? "page" : undefined} onClick={() => { setView(item.title); const nextFeature=featureFor[item.title]; if(nextFeature)setAiFeature(nextFeature); if(item.title==="Exam Mode"||item.title==="Revision Centre")setAiFeature("questions"); setMenuOpen(false); setStatus(""); }}>{view === item.title && <i/>}<Icon name={item.icon}/><span>{item.title}</span>{["AI Question Generator", "Focus Mode"].includes(item.title) && <span className="nav-shortcut">↵</span>}</button>)}</div>)}</nav>
       <div className="sidebar-bottom">
+        <DownloadApkButton compact />
         <button className="profile-chip" onClick={() => setView("Profile and Settings")}><span className="avatar">{avatarInitial}</span><span className="profile-text"><b>{activeDisplayName || "This device"}</b><small>{authUser ? authUser.email : "Private workspace"}</small></span><Icon name="settings" size={16}/></button></div>
     </aside>
     <main className="main-area">
