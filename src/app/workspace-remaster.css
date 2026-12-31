@@ -2224,3 +2224,54 @@
   color: var(--danger, #ef4444);
   background: color-mix(in srgb, var(--danger, #ef4444) 10%, transparent);
 }
+
+/* Web-only Download APK button: topbar on PC, sidebar on tablet/phone */
+.sos-dl-topbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 72%, transparent);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.sos-dl-topbar:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.sos-dl-sidebar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #7c5cff 0%, #5b4bdb 100%);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  box-shadow: 0 8px 22px rgba(124, 92, 255, 0.28);
+}
+
+@media (max-width: 900px) {
+  .sos-dl-topbar {
+    display: none;
+  }
+  .sos-dl-sidebar {
+    display: flex;
+  }
+}

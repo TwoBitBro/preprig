@@ -6,11 +6,17 @@ import { Capacitor } from "@capacitor/core";
 const LATEST_APK_RELEASE_URL = "https://github.com/TwoBitBro/sakaluosstudent/releases/latest";
 
 /**
- * Web-only "Download APK for Phone" button.
- * Hidden automatically inside the native Android APK and Tauri Desktop app.
- * Always points to GitHub Releases /latest so it never goes stale on new versions.
+ * Web-only Android APK download control.
+ * - variant="topbar": compact pill beside the moon/bell icons (PC/desktop web > 900px only).
+ * - variant="sidebar": shown in the side menu on phone/tablet web (<= 900px only).
+ * - variant="login": full button on /login web view.
+ * Always hidden inside the native Android APK and Tauri Desktop app.
  */
-export default function DownloadApkButton({ compact = false }: { compact?: boolean }) {
+export default function DownloadApkButton({
+  variant = "login",
+}: {
+  variant?: "topbar" | "sidebar" | "login";
+}) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -25,6 +31,55 @@ export default function DownloadApkButton({ compact = false }: { compact?: boole
 
   if (!show) return null;
 
+  const icon = (size: number) => (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+  );
+
+  if (variant === "topbar") {
+    return (
+      <a
+        href={LATEST_APK_RELEASE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sos-dl-topbar"
+        aria-label="Download Student OS APK for Android phone"
+        title="Download APK for Phone"
+      >
+        {icon(15)}
+        <span>Download</span>
+      </a>
+    );
+  }
+
+  if (variant === "sidebar") {
+    return (
+      <a
+        href={LATEST_APK_RELEASE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sos-dl-sidebar"
+        aria-label="Download Student OS APK for Android phone"
+      >
+        {icon(15)}
+        <span>Download APK for Phone</span>
+      </a>
+    );
+  }
+
   return (
     <a
       href={LATEST_APK_RELEASE_URL}
@@ -37,12 +92,11 @@ export default function DownloadApkButton({ compact = false }: { compact?: boole
         justifyContent: "center",
         gap: 9,
         width: "100%",
-        padding: compact ? "10px 12px" : "12px 18px",
-        marginBottom: compact ? 8 : 0,
-        marginTop: compact ? 0 : 12,
+        padding: "12px 18px",
+        marginTop: 12,
         borderRadius: 12,
         textDecoration: "none",
-        fontSize: compact ? 12.5 : 14,
+        fontSize: 14,
         fontWeight: 700,
         color: "#ffffff",
         background: "linear-gradient(135deg, #7c5cff 0%, #5b4bdb 100%)",
@@ -50,21 +104,7 @@ export default function DownloadApkButton({ compact = false }: { compact?: boole
         boxShadow: "0 8px 22px rgba(124, 92, 255, 0.28)",
       }}
     >
-      <svg
-        width={compact ? 15 : 17}
-        height={compact ? 15 : 17}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3v12" />
-        <path d="m7 10 5 5 5-5" />
-        <path d="M5 21h14" />
-      </svg>
+      {icon(17)}
       <span>Download APK for Phone</span>
     </a>
   );

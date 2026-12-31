@@ -1471,7 +1471,7 @@ export default function Home() {
       <label className="nav-search"><Icon name="search" size={16}/><input placeholder="Find a tool…" value={query} onChange={(e) => setQuery(e.target.value)}/><kbd>⌘ K</kbd></label>
       <nav className="main-nav" aria-label="Student OS navigation">{[...new Set(visibleNav.map((item) => item.group))].map((group) => <div className="nav-group" key={group}><div className="nav-caption">{group}</div>{visibleNav.filter((item) => item.group === group).map((item) => <button key={item.title} className={`nav-link ${view === item.title ? "active" : ""}`} data-tooltip={item.title} aria-label={item.title} aria-current={view === item.title ? "page" : undefined} onClick={() => { setView(item.title); const nextFeature=featureFor[item.title]; if(nextFeature)setAiFeature(nextFeature); if(item.title==="Exam Mode"||item.title==="Revision Centre")setAiFeature("questions"); setMenuOpen(false); setStatus(""); }}>{view === item.title && <i/>}<Icon name={item.icon}/><span>{item.title}</span>{["AI Question Generator", "Focus Mode"].includes(item.title) && <span className="nav-shortcut">↵</span>}</button>)}</div>)}</nav>
       <div className="sidebar-bottom">
-        <DownloadApkButton compact />
+        <DownloadApkButton variant="sidebar" />
         <button className="profile-chip" onClick={() => setView("Profile and Settings")}><span className="avatar">{avatarInitial}</span><span className="profile-text"><b>{activeDisplayName || "This device"}</b><small>{authUser ? authUser.email : "Private workspace"}</small></span><Icon name="settings" size={16}/></button></div>
     </aside>
     <main className="main-area">
@@ -1584,6 +1584,7 @@ export default function Home() {
             )}
           </button>
           <button className="icon-btn notification-btn" onClick={() => setView("Notifications")} aria-label="Notifications" title="Notifications"><Icon name="bell"/></button>
+          <DownloadApkButton variant="topbar" />
           {authUser ? (
             <button type="button" className="studio-login-btn" onClick={() => setView("Profile and Settings")} title={authUserOffline ? `Offline profile (${authUser.email}) — reconnect to sync` : `Signed in as ${authUser.email} — open Settings`}>
               {authUser.displayName}{authUserOffline ? " · Offline" : ""}
