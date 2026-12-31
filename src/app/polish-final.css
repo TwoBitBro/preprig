@@ -6904,19 +6904,13 @@ body.sos-fx-shake {
   border-color: color-mix(in srgb, var(--accent, #6366f1) 65%, transparent) !important;
 }
 
-/* Full-screen 4-sided viewport edge glow while Sujo is thinking/listening/speaking */
+/* Subtle, GPU-composited (opacity-only, zero-lag) 4-sided edge glow while Sujo is active */
 @keyframes sujo-screen-glow-breathe {
   0%, 100% {
-    opacity: 0.72;
-    box-shadow:
-      inset 0 0 28px 2px color-mix(in srgb, var(--accent, #6366f1) 62%, transparent),
-      inset 0 0 68px 6px color-mix(in srgb, var(--accent, #6366f1) 30%, transparent);
+    opacity: 0.35;
   }
   50% {
-    opacity: 1;
-    box-shadow:
-      inset 0 0 40px 4px color-mix(in srgb, var(--accent, #6366f1) 82%, transparent),
-      inset 0 0 96px 10px color-mix(in srgb, var(--accent, #6366f1) 42%, transparent);
+    opacity: 0.85;
   }
 }
 
@@ -6925,8 +6919,11 @@ body.sos-fx-shake {
   inset: 0;
   z-index: 1205;
   pointer-events: none;
-  border: 2px solid color-mix(in srgb, var(--accent, #6366f1) 70%, transparent);
-  animation: sujo-screen-glow-breathe 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border: 1.5px solid color-mix(in srgb, var(--accent, #6366f1) 46%, transparent);
+  box-shadow:
+    inset 0 0 14px 0px color-mix(in srgb, var(--accent, #6366f1) 34%, transparent),
+    inset 0 0 28px 0px color-mix(in srgb, var(--accent, #6366f1) 14%, transparent);
+  animation: sujo-screen-glow-breathe 2.4s ease-in-out infinite;
   will-change: opacity;
 }
 
