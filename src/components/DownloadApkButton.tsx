@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 
-const LATEST_APK_RELEASE_URL = "https://github.com/TwoBitBro/sakaluosstudent/releases/latest";
+const DIRECT_APK_DOWNLOAD_URL = "/api/download-apk";
 
 /**
- * Web-only Android APK download control.
- * - variant="topbar": compact pill beside the moon/bell icons (PC/desktop web > 900px only).
+ * Web-only Android APK auto-download control.
+ * - Points to /api/download-apk which 302-redirects straight to the latest .apk file
+ *   so users never have to click through the GitHub Releases page.
+ * - variant="topbar": pill beside moon/bell on PC, compact icon-only button on phone/tablet.
  * - variant="sidebar": shown in the side menu on phone/tablet web (<= 900px only).
  * - variant="login": full button on /login web view.
  * Always hidden inside the native Android APK and Tauri Desktop app.
@@ -52,15 +54,13 @@ export default function DownloadApkButton({
   if (variant === "topbar") {
     return (
       <a
-        href={LATEST_APK_RELEASE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={DIRECT_APK_DOWNLOAD_URL}
         className="sos-dl-topbar"
         aria-label="Download Student OS APK for Android phone"
         title="Download APK for Phone"
       >
         {icon(15)}
-        <span>Download</span>
+        <span className="sos-dl-topbar-label">Download</span>
       </a>
     );
   }
@@ -68,9 +68,7 @@ export default function DownloadApkButton({
   if (variant === "sidebar") {
     return (
       <a
-        href={LATEST_APK_RELEASE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={DIRECT_APK_DOWNLOAD_URL}
         className="sos-dl-sidebar"
         aria-label="Download Student OS APK for Android phone"
       >
@@ -82,9 +80,7 @@ export default function DownloadApkButton({
 
   return (
     <a
-      href={LATEST_APK_RELEASE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={DIRECT_APK_DOWNLOAD_URL}
       aria-label="Download Student OS APK for Android phone"
       style={{
         display: "flex",

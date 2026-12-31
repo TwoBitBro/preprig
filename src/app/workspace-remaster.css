@@ -2269,6 +2269,11 @@
 
 @media (max-width: 900px) {
   .sos-dl-topbar {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sos-dl-topbar-label {
     display: none;
   }
   .sos-dl-sidebar {
