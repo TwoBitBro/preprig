@@ -14,13 +14,19 @@ export default function StartupBranding() {
   const pathname = usePathname();
   const isAuthPage = pathname === "/login" || pathname.startsWith("/auth/");
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isNative] = useState(() => (typeof window !== "undefined" ? Capacitor.isNativePlatform() : false));
+  const [hydrated, setHydrated] = useState(false);
+  const [isNative, setIsNative] = useState(false);
   const [mounted, setMounted] = useState(true);
   const [phase, setPhase] = useState<"loading" | "flying" | "done">("loading");
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (isAuthPage) return;
+    setHydrated(true);
+    setIsNative(Capacitor.isNativePlatform());
+  }, []);
+
+  useEffect(() => {
+    if (isAuthPage || !hydrated) return;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let flyTimer: number | undefined;
     let hideTimer: number | undefined;
@@ -44,7 +50,7 @@ export default function StartupBranding() {
 
       if (isNative) {
         setPhase("done");
-        hideTimer = window.setTimeout(() => setMounted(false), 260);
+        hideTimer = window.setTimeout(() => setMounted(false), 320);
         return;
       }
 
@@ -58,12 +64,31 @@ export default function StartupBranding() {
 
     updateMotionPreference();
     motionPreference.addEventListener("change", updateMotionPreference);
+
+    if (isNative) {
+      // Let the native splash video play cleanly to completion (safety fallback at 7.2s).
+      const vid = videoRef.current;
+      if (vid && !motionPreference.matches) {
+        vid.play().catch(() => {
+          // If autoplay is blocked, finish cleanly instead of hanging.
+          fallbackTimer = window.setTimeout(finish, 900);
+        });
+      }
+      fallbackTimer = window.setTimeout(finish, 7200);
+      return () => {
+        motionPreference.removeEventListener("change", updateMotionPreference);
+        if (flyTimer !== undefined) window.clearTimeout(flyTimer);
+        if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+        if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+      };
+    }
+
     window.addEventListener("student-os:ready", finish, { once: true });
 
     if (document.documentElement.dataset.studentOsReady === "true") {
       finish();
     } else {
-      fallbackTimer = window.setTimeout(finish, isNative ? 4000 : 1800);
+      fallbackTimer = window.setTimeout(finish, 1800);
     }
 
     return () => {
@@ -73,9 +98,14 @@ export default function StartupBranding() {
       if (hideTimer !== undefined) window.clearTimeout(hideTimer);
       if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
     };
-  }, [isAuthPage, isNative]);
+  }, [isAuthPage, hydrated, isNative]);
 
   if (isAuthPage || !mounted) return null;
+
+  // Before hydration, render a dark solid frame so Android never flashes the web loading pill.
+  if (!hydrated) {
+    return <div className="startup-branding" aria-hidden="true" />;
+  }
 
   // Native Android: single continuous splash video (no static poster flash, no loop/restart).
   if (isNative) {
@@ -93,6 +123,14 @@ export default function StartupBranding() {
           muted
           playsInline
           preload={reducedMotion ? "none" : "auto"}
+          onEnded={() => {
+            setPhase("done");
+            window.setTimeout(() => setMounted(false), 320);
+          }}
+          onError={() => {
+            setPhase("done");
+            setMounted(false);
+          }}
         />
       </div>
     );

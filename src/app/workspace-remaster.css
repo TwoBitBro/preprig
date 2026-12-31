@@ -1814,67 +1814,105 @@
 .tt-phone-miniweek {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ws-hairline) 72%, transparent);
+  background: color-mix(in srgb, var(--panel) 48%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .tt-miniweek-row {
   display: grid;
   grid-template-columns: 38px repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  align-items: center;
+  gap: 0;
+  align-items: stretch;
+  border-bottom: 1px solid color-mix(in srgb, var(--ws-hairline) 42%, transparent);
+}
+
+.tt-miniweek-row:last-child {
+  border-bottom: 0;
+}
+
+.tt-miniweek-head {
+  background: color-mix(in srgb, var(--panel-2, var(--panel)) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ws-hairline) 72%, transparent);
 }
 
 .tt-miniweek-day {
   border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--ws-hairline) 32%, transparent);
   background: transparent;
-  color: var(--quiet);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 0;
+  color: var(--muted, var(--quiet));
+  font-size: 10.5px;
+  font-weight: 680;
+  padding: 8px 0;
   cursor: pointer;
 }
 
 .tt-miniweek-day.is-today {
   color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  font-weight: 800;
 }
 
 .tt-miniweek-time {
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 9px;
+  font-weight: 650;
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 5px 0 2px;
+  white-space: nowrap;
 }
 
 .tt-miniweek-empty {
-  height: 40px;
-  border-radius: 7px;
-  border: 1px dashed color-mix(in srgb, var(--ws-hairline) 75%, transparent);
+  height: 46px;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--ws-hairline) 32%, transparent);
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.tt-miniweek-empty:active,
+.tt-miniweek-empty:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .tt-miniweek-tile {
-  height: 40px;
-  border-radius: 8px;
+  height: 46px;
+  margin: 0;
+  border-radius: 6px;
   border: 1px solid transparent;
-  padding: 2px;
-  display: grid;
-  place-items: center;
+  border-left-width: 1px;
+  padding: 3px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   cursor: pointer;
   min-width: 0;
+  backdrop-filter: blur(4px);
 }
 
 .tt-miniweek-tile.is-done {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .tt-miniweek-tile b {
-  font-size: 9.5px;
-  font-weight: 720;
+  font-size: 9.2px;
+  font-weight: 700;
+  line-height: 1.12;
   color: var(--text);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
   max-width: 100%;
 }
 
@@ -1934,6 +1972,7 @@
   padding: 12px;
   border-radius: 14px;
   border: 0;
+  backdrop-filter: blur(6px);
 }
 
 .tt-soft-block.is-done {

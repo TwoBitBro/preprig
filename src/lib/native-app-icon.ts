@@ -9,7 +9,7 @@ export type AppIconOption = {
 };
 
 export const APP_ICON_OPTIONS: AppIconOption[] = [
-  { id: "default_dark", label: "Dark Default", group: "Core", previewSrc: "/icons/app-icon-default_dark.png", accent: "#a78bfa" },
+  { id: "default_dark", label: "Original (Default)", group: "Core", previewSrc: "/icons/app-icon-default_dark.png", accent: "#7c5cff" },
   { id: "default_light", label: "Light Default", group: "Core", previewSrc: "/icons/app-icon-default_light.png", accent: "#5b4bdb" },
   { id: "neutral_slate", label: "Slate Gray", group: "Core", previewSrc: "/icons/app-icon-neutral_slate.png", accent: "#94a3b8" },
   { id: "sunset", label: "Sunset", group: "Core", previewSrc: "/icons/app-icon-sunset.png", accent: "#f2a65a" },

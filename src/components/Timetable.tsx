@@ -966,13 +966,57 @@ export default function Timetable() {
             (a, b) => (parseTime(a[0]) ?? 0) - (parseTime(b[0]) ?? 0),
           );
 
+          const SOFT_PALETTE = [
+            "#7cb8ff", // soft sky blue
+            "#b79bff", // soft lavender
+            "#6ee7b7", // soft mint
+            "#fcd38d", // soft butter peach
+            "#fda4af", // soft rose
+            "#7dd3fc", // soft aqua
+            "#f9a8d4", // soft sakura pink
+            "#c4b5fd", // soft periwinkle
+          ];
+
+          const hashKey = (raw: string) => {
+            let h = 0;
+            const s = raw.trim().toLowerCase();
+            for (let i = 0; i < s.length; i += 1) {
+              h = (h * 31 + s.charCodeAt(i)) >>> 0;
+            }
+            return h;
+          };
+
+          const colorForSession = (session: { subject?: string; title?: string; category?: string }) => {
+            const key = (session.subject || session.title || session.category || "study").trim();
+            const base = SOFT_PALETTE[hashKey(key) % SOFT_PALETTE.length];
+            return `color-mix(in srgb, ${base} 78%, var(--accent, #6366f1) 22%)`;
+          };
+
           const colorForCategory = (cat: string) => {
-            if (cat === "Deep Study") return "var(--accent, #2563eb)";
-            if (cat === "Revision") return "var(--teal, #10b981)";
-            if (cat === "Class / Lecture") return "var(--blue, #3b82f6)";
-            if (cat === "Practice") return "var(--amber, #f59e0b)";
-            if (cat === "Break") return "var(--purple, #8b5cf6)";
-            return "var(--accent, #2563eb)";
+            if (cat === "Deep Study") return colorForSession({ subject: "deep-study" });
+            if (cat === "Revision") return colorForSession({ subject: "revision" });
+            if (cat === "Class/Lecture" || cat === "Class / Lecture") return colorForSession({ subject: "lecture" });
+            if (cat === "Practice") return colorForSession({ subject: "practice" });
+            if (cat === "Break") return colorForSession({ subject: "break" });
+            return colorForSession({ subject: cat });
+          };
+
+          const shortWeekLabel = (raw: string) => {
+            const cleaned = raw.trim();
+            const lower = cleaned.toLowerCase();
+            if (lower.startsWith("mathematics")) return "Math";
+            if (lower.startsWith("physics")) return "Physics";
+            if (lower.startsWith("chemistry")) return "Chem";
+            if (lower.startsWith("biology")) return "Bio";
+            if (lower.startsWith("active recall")) return "Recall";
+            if (lower.startsWith("computer")) return "CS";
+            if (lower.startsWith("history")) return "History";
+            if (lower.startsWith("geography")) return "Geo";
+            if (lower.startsWith("economics")) return "Econ";
+            if (lower.startsWith("english")) return "Eng";
+            if (cleaned.length <= 8) return cleaned;
+            const firstWord = cleaned.split(/\s+/)[0];
+            return firstWord.length <= 8 ? firstWord : `${firstWord.slice(0, 6)}.`;
           };
 
           const mobileDaySessions = filteredSchedule
@@ -1044,14 +1088,14 @@ export default function Timetable() {
                                 </button>
                               );
                             }
-                            const tone = colorForCategory(match.category);
+                            const tone = colorForSession(match);
                             return (
                               <div
                                 key={match.id}
                                 className={`tt-matrix-card${match.done ? " is-done" : ""}`}
                                 style={{
-                                  background: `color-mix(in srgb, ${tone} 16%, var(--panel))`,
-                                  borderColor: `color-mix(in srgb, ${tone} 26%, transparent)`,
+                                  background: `color-mix(in srgb, ${tone} 18%, transparent)`,
+                                  borderColor: `color-mix(in srgb, ${tone} 32%, transparent)`,
                                 }}
                               >
                                 <span className="tt-card-corner-dot" style={{ background: tone }} aria-hidden="true" />
@@ -1140,20 +1184,20 @@ export default function Timetable() {
                                 />
                               );
                             }
-                            const tone = colorForCategory(match.category);
+                            const tone = colorForSession(match);
                             return (
                               <button
                                 key={match.id}
                                 type="button"
                                 className={`tt-miniweek-tile${match.done ? " is-done" : ""}`}
                                 style={{
-                                  background: `color-mix(in srgb, ${tone} 22%, var(--panel))`,
-                                  borderColor: `color-mix(in srgb, ${tone} 40%, transparent)`,
+                                  background: `color-mix(in srgb, ${tone} 22%, transparent)`,
+                                  borderColor: `color-mix(in srgb, ${tone} 34%, transparent)`,
                                 }}
                                 onClick={() => openEdit(match)}
                                 title={`${match.subject || match.title} (${start}–${end})`}
                               >
-                                <b>{(match.subject || match.title).slice(0, 4)}</b>
+                                <b>{shortWeekLabel(match.subject || match.title)}</b>
                               </button>
                             );
                           })}
@@ -1191,16 +1235,21 @@ export default function Timetable() {
                           </div>
                         ) : (
                           mobileDaySessions.map((session) => {
-                            const tone = colorForCategory(session.category);
+                            const tone = colorForSession(session);
                             return (
                               <div
                                 key={session.id}
                                 className={`tt-soft-block${session.done ? " is-done" : ""}`}
                                 style={{
-                                  background: `color-mix(in srgb, ${tone} 13%, var(--panel))`,
+                                  background: `color-mix(in srgb, ${tone} 15%, transparent)`,
+                                  border: `1px solid color-mix(in srgb, ${tone} 26%, transparent)`,
                                 }}
                               >
-                                <div className="tt-soft-swatch" style={{ background: tone }} aria-hidden="true" />
+                                <div
+                                  className="tt-soft-swatch"
+                                  style={{ background: `color-mix(in srgb, ${tone} 58%, transparent)` }}
+                                  aria-hidden="true"
+                                />
                                 <button type="button" className="tt-day-card-body" onClick={() => toggleDone(session.id)}>
                                   <span className="tt-soft-time">{displayTime(session.start)} – {displayTime(session.end)}</span>
                                   <b>{session.subject || session.title}</b>

@@ -1,12 +1,40 @@
 import type { Metadata } from "next";
 import { studentSectionParams, studentViewFromPath } from "@/lib/student-routes";
 
+const SECTION_TITLES: Record<string, string> = {
+  "AI Personal Tutor": "Free AI Personal Tutor for Students",
+  "Study Planner": "Free Weekly Timetable & Study Planner",
+  "To-do List": "Student To-do List & Homework Tracker",
+  "Focus Mode": "Pomodoro Focus Timer for Students",
+  "Notes Editor": "Offline Markdown Notes App for Students",
+  "AI Question Generator": "AI Question & Quiz Generator for Exams",
+  "AI Summarizer": "AI PDF & Notes Summarizer for Students",
+  "Ask My Notes": "Ask My Notes — AI Study Assistant",
+  "Smart Flashcards": "Spaced Repetition Smart Flashcards",
+  "Vocabulary Builder": "Academic Vocabulary Builder Tool",
+  "Mistake Notebook": "Exam Mistake Notebook & Error Log",
+  "Exam Mode": "Timed Exam Practice & Mock Test Mode",
+  "Syllabus Tracker": "Chapter & Syllabus Progress Tracker",
+  "Performance Analytics": "Study Analytics & Focus Streak Tracker",
+  "Scholarship Finder": "Student Scholarship Finder & Guide",
+  "AI Doubt Solver": "Free AI Doubt Solver (Photo & Text)",
+  "Revision Centre": "All-in-One Revision Centre",
+  "Student Community": "1v1 Study Duels & Peer Quiz Battles",
+  "Document Library": "Offline Study Document & PDF Library",
+  "Student Wellness": "Student Wellness, Sleep & Stress Tracker",
+  "Student Resources Centre": "Free Student Resources & Study Tools",
+  "Career Explorer": "Student Career Explorer & Path Guide",
+  "Privacy Policy": "Privacy Policy",
+  "Terms and Conditions": "Terms and Conditions",
+  "Profile and Settings": "Themes, App Icon & Backup Settings",
+};
+
 const SECTION_DESCRIPTIONS: Record<string, string> = {
   "AI Personal Tutor": "Free AI personal tutor for students with step-by-step explanations, voice chat, diagrams, and multilingual support (English, Bengali, Hindi).",
-  "Study Planner": "Smart weekly timetable and study planner for students — organize classes, breaks, and study blocks offline on web and Android.",
+  "Study Planner": "Smart weekly timetable and study planner for students — organize classes, breaks, and study blocks offline on web, Android, and Windows.",
   "To-do List": "Simple, private student to-do list to track homework, assignments, and daily study tasks offline.",
   "Focus Mode": "Distraction-free Pomodoro focus timer for students with daily goals, streak tracking, and Android Do Not Disturb support.",
-  "Notes Editor": "Fast Markdown notes editor for students with local-first privacy, instant search, and offline access.",
+  "Notes Editor": "Fast Markdown notes editor for students with local-first privacy, instant search, math formulas, and offline access.",
   "AI Question Generator": "Generate practice MCQs, short questions, and exam-ready quizzes from your notes or syllabus with AI.",
   "AI Summarizer": "Turn dense chapters, PDFs, and class notes into clear summaries, mind maps, and cheat sheets.",
   "Ask My Notes": "Ask questions directly from your uploaded PDFs and study notes with grounded AI answers.",
@@ -21,9 +49,12 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Revision Centre": "Focused revision hub combining flashcards, practice questions, and key cheat sheets.",
   "Student Community": "Private 1v1 Study Duels — connect with a friend using a 6-character code, chat live, and battle with Question Pairing.",
   "Document Library": "Private local-first library for your saved notes, AI answers, and study PDFs.",
+  "Student Wellness": "Track study-life balance, hydration, breaks, mood, and breathing exercises inside your all-in-one study tool.",
+  "Student Resources Centre": "Curated free study resources, formula sheets, guides, and productivity links for students.",
+  "Career Explorer": "Explore career paths, required skills, and study roadmaps tailored for students.",
   "Privacy Policy": "Read how Student OS protects student data with local-first storage, optional Google Drive backup, and strict privacy.",
-  "Terms and Conditions": "Read the Student OS Terms & Conditions for web and Android open beta.",
-  "Profile and Settings": "Customize Student OS with 31 themes, Sujo natural voice settings, local backups, and Google Drive backup.",
+  "Terms and Conditions": "Read the Student OS Terms & Conditions for web, Android, and Windows.",
+  "Profile and Settings": "Customize Student OS with 40 themes, custom app icons, Sujo natural voice settings, local backups, and Google Drive backup.",
 };
 
 export const dynamicParams = false;
@@ -39,17 +70,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { section } = await params;
   const view = studentViewFromPath(`/${section}`);
+  const title = SECTION_TITLES[view] || view;
   const description =
     SECTION_DESCRIPTIONS[view] ||
-    "Plan your study, find your focus, and learn with AI in a calm, private student workspace.";
+    "Plan your study, find your focus, and learn with AI in a free all-in-one study tool for students.";
   const canonical = `/${section}`;
 
   return {
-    title: view,
+    title,
     description,
+    keywords: [
+      view.toLowerCase(),
+      `${view.toLowerCase()} for students`,
+      "study tool",
+      "all in one study tool",
+      "free study app",
+      "Student OS",
+    ],
     alternates: { canonical },
     openGraph: {
-      title: `${view} | Student OS`,
+      title: `${title} | Student OS`,
       description,
       url: canonical,
       siteName: "Student OS",
@@ -57,7 +97,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${view} | Student OS`,
+      title: `${title} | Student OS`,
       description,
     },
   };
