@@ -1490,7 +1490,7 @@ export default function Home() {
       </div>
     )}
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
-      <div className="side-brand"><span className="brand-mark preprig-brand-mark"><img src="/branding/app-icon.png" alt="" className="preprig-mark-img" /></span><span className="preprig-wordmark">Prep<b>Rig</b></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
+      <div className="side-brand"><span className="brand-mark preprig-brand-mark"><img src="/branding/app-icon.png?v=preprig-sunset" alt="" className="preprig-mark-img" /></span><span className="preprig-wordmark">Prep<b>Rig</b></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
       <div className="workspace-label">YOUR WORKSPACE <span className="workspace-dot"/></div>
       <label className="nav-search"><Icon name="search" size={16}/><input placeholder="Find a tool…" value={query} onChange={(e) => setQuery(e.target.value)}/><kbd>⌘ K</kbd></label>
       <nav className="main-nav" aria-label="PrepRig navigation">{[...new Set(visibleNav.map((item) => item.group))].map((group) => <div className="nav-group" key={group}><div className="nav-caption">{group}</div>{visibleNav.filter((item) => item.group === group).map((item) => <button key={item.title} className={`nav-link ${view === item.title ? "active" : ""}`} data-tooltip={item.title} aria-label={item.title} aria-current={view === item.title ? "page" : undefined} onClick={() => { setView(item.title); const nextFeature=featureFor[item.title]; if(nextFeature)setAiFeature(nextFeature); if(item.title==="Exam Mode"||item.title==="Revision Centre")setAiFeature("questions"); setMenuOpen(false); setStatus(""); }}>{view === item.title && <i/>}<Icon name={item.icon}/><span>{item.title}</span>{["AI Question Generator", "Focus Mode"].includes(item.title) && <span className="nav-shortcut">↵</span>}</button>)}</div>)}</nav>
@@ -1503,7 +1503,7 @@ export default function Home() {
         <div className="topbar-left">
           <button className="mobile-menu icon-btn" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Icon name="menu"/></button>
           <button type="button" className="studio-brand" onClick={() => { setView("Dashboard"); setNavDropdown(null); }}>
-            <span className="brand-mark preprig-brand-mark"><img src="/branding/app-icon.png" alt="" className="preprig-mark-img" /></span>
+            <span className="brand-mark preprig-brand-mark"><img src="/branding/app-icon.png?v=preprig-sunset" alt="" className="preprig-mark-img" /></span>
             <span className="preprig-wordmark">Prep<b>Rig</b></span>
           </button>
         </div>

@@ -5870,15 +5870,21 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1;
+  line-height: 1.28;
+  padding: 0.04em 0.06em 0.14em 0;
   color: var(--text, #fff8f1);
   display: inline-flex;
   align-items: baseline;
+  overflow: visible;
   text-shadow: 0 1px 18px rgba(251, 146, 60, 0.16);
 }
 .preprig-wordmark > b,
 .preprig-wordmark > span {
   font-weight: 900;
+  display: inline-block;
+  line-height: 1.28;
+  padding: 0.02em 0.05em 0.16em 0;
+  margin-bottom: -0.16em;
   background: linear-gradient(112deg, #fde68a 0%, #fb923c 52%, #fb7185 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -7574,12 +7580,17 @@ input[type="checkbox"]:checked {
   font-size: clamp(36px, 6.2vw, 58px);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1;
+  line-height: 1.26;
+  padding-bottom: 0.14em;
   color: #fff8f1;
 }
 
 .startup-sunset-wordmark span {
   font-weight: 900;
+  display: inline-block;
+  line-height: 1.26;
+  padding: 0 0.06em 0.16em 0;
+  margin-bottom: -0.16em;
   background: linear-gradient(112deg, #fde68a 0%, #fb923c 52%, #fb7185 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -7707,8 +7718,67 @@ input[type="checkbox"]:checked {
   color: #f3e4d7;
 }
 
+/* Compact Sunset Sliding Pill (Website / PC Browser — zero full-screen curtain) */
+.startup-web-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.startup-web-overlay.is-done {
+  opacity: 0;
+}
+
+@keyframes startup-web-arc-fly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(-16vw, -24vh, 0) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50vw + 82px), calc(-50vh + 34px), 0) scale(0.68);
+    opacity: 0;
+  }
+}
+
+.startup-web-overlay .startup-fly-pill {
+  background: rgba(24, 15, 12, 0.92);
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(249, 115, 22, 0.16);
+  margin-top: 0;
+  will-change: transform, opacity;
+}
+
+.startup-web-overlay.is-flying .startup-fly-pill {
+  animation: startup-web-arc-fly 0.68s cubic-bezier(0.32, 0.72, 0.24, 1) forwards;
+}
+
+.startup-web-overlay .startup-fly-label b {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff8f1;
+}
+
+.startup-web-overlay .startup-fly-label b span {
+  background: linear-gradient(112deg, #fde68a 0%, #fb923c 52%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .startup-fly-overlay,
+  .startup-web-overlay,
   .startup-fly-spinner,
   .startup-check-circle,
   .startup-check-mark {

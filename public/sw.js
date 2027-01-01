@@ -1,4 +1,4 @@
-const CACHE_NAME = "student-os-shell-v10";
+const CACHE_NAME = "preprig-shell-v11";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
