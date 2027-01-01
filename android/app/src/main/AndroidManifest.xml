@@ -99,6 +99,18 @@
             </intent-filter>
         </service>
 
+        <receiver
+            android:name=".StudentOsWidgetProvider"
+            android:exported="false"
+            android:label="Student OS Quick Launch">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/studentos_widget_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

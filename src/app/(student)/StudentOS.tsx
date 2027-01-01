@@ -31,6 +31,9 @@ import Timetable from "@/components/Timetable";
 import SujoRobot from "@/components/SujoRobot";
 import SujoAssistant from "@/components/SujoAssistant";
 import SyllabusTracker from "@/components/SyllabusTracker";
+import AttendanceTracker from "@/components/AttendanceTracker";
+import ExamCountdown from "@/components/ExamCountdown";
+import StudyShareCard from "@/components/StudyShareCard";
 import NotesEditor from "@/components/NotesEditor";
 import MistakeNotebook from "@/components/MistakeNotebook";
 import VocabularyBuilder from "@/components/VocabularyBuilder";
@@ -121,6 +124,8 @@ const nav: { title: View; icon: string; group: string }[] = [
   { title: "Mistake Notebook", icon: "help", group: "REVISION & ASSESSMENT" },
   { title: "AI Doubt Solver", icon: "help", group: "REVISION & ASSESSMENT" },
   { title: "Syllabus Tracker", icon: "list", group: "ACADEMIC PROGRESS" },
+  { title: "Attendance Tracker", icon: "check", group: "ACADEMIC PROGRESS" },
+  { title: "Exam Countdown", icon: "timer", group: "ACADEMIC PROGRESS" },
   { title: "Performance Analytics", icon: "chart", group: "ACADEMIC PROGRESS" },
   { title: "Scholarship Finder", icon: "award", group: "ACADEMIC PROGRESS" },
   { title: "Student Wellness", icon: "spark", group: "STUDENT WELLNESS" },
@@ -148,6 +153,8 @@ const pageDescriptions: Record<View, string> = {
   "Mistake Notebook": "Log tricky problems, causes, and corrections to revise before exams.",
   "Exam Mode": "Practice with questions based on the study material you provide.",
   "Syllabus Tracker": "Track chapters across every subject privately on this device.",
+  "Attendance Tracker": "Track attendance offline with an instant 75% safe-skip and recovery calculator.",
+  "Exam Countdown": "Pin exam dates and calculate realistic daily chapter targets automatically.",
   "Performance Analytics": "Review the focus sessions and task progress you have logged on this device.",
   "Scholarship Finder": "Review scholarship matches using information processed locally in your browser.",
   "AI Doubt Solver": "Get a step-by-step explanation for the part of a study problem where you are stuck.",
@@ -2275,6 +2282,8 @@ export default function Home() {
         {view === "Study Planner" && <Timetable/>}
         {view === "Notes Editor" && <NotesEditor/>}
         {view === "Syllabus Tracker" && <SyllabusTracker/>}
+        {view === "Attendance Tracker" && <AttendanceTracker/>}
+        {view === "Exam Countdown" && <ExamCountdown/>}
         {view === "Mistake Notebook" && <MistakeNotebook/>}
         {view === "Vocabulary Builder" && <VocabularyBuilder/>}
         {view === "Privacy Policy" && <PrivacyPolicy onBack={() => setView("Dashboard")}/>}
@@ -2594,18 +2603,28 @@ export default function Home() {
         />}
 
         {view === "Performance Analytics" && (
-          <ProgressAnalytics
-            completedCount={completeCount}
-            taskCount={tasks.length}
-            focusTotal={focusTotal}
-            notesCount={items.length}
-            history={{
-              focusMinutes: focusHistory,
-              completedTasks: completedTaskHistory,
-              flashcardsReviewed: flashcardReviewHistory,
-            }}
-            onStartFocus={() => setView("Focus Mode")}
-          />
+          <>
+            <ProgressAnalytics
+              completedCount={completeCount}
+              taskCount={tasks.length}
+              focusTotal={focusTotal}
+              notesCount={items.length}
+              history={{
+                focusMinutes: focusHistory,
+                completedTasks: completedTaskHistory,
+                flashcardsReviewed: flashcardReviewHistory,
+              }}
+              onStartFocus={() => setView("Focus Mode")}
+            />
+            <div className="page-content tool-page" style={{ paddingTop: 0 }}>
+              <StudyShareCard
+                displayName={activeDisplayName || "Student"}
+                focusMinutesWeek={Object.values(focusHistory).reduce((s, v) => s + (Number.isFinite(v) ? Math.max(0, v) : 0), 0)}
+                streakDays={Object.values(focusHistory).filter((v) => Number(v) > 0).length}
+                completedTasks={completeCount}
+              />
+            </div>
+          </>
         )}
 
         {view === "Profile and Settings" && (
