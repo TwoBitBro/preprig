@@ -3374,7 +3374,7 @@
   width: 100% !important;
   height: 100% !important;
   overflow: hidden !important;
-  background: #060414 !important;
+  background: #110a08 !important;
   transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
@@ -3383,7 +3383,7 @@
   height: 100% !important;
   object-fit: cover !important;
   object-position: center !important;
-  background: #060414 !important;
+  background: #110a08 !important;
   display: block !important;
 }
 
@@ -7471,38 +7471,62 @@ input[type="checkbox"]:checked {
 }
 
 /* ============================================================================
-   Web Startup Arc-Flying Loading Button (replaces heavy video splash on web)
+   PrepRig Sunset Splash Screen (Website, PC, Tablet & Non-Native Mobile)
+   Obsidian-cocoa + glowing amber/coral horizon — ZERO blue, ZERO purple.
    ============================================================================ */
 .startup-fly-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--bg, #0c0e15) 72%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 58% at 50% 108%, rgba(251, 146, 60, 0.36) 0%, rgba(251, 113, 133, 0.22) 28%, rgba(124, 45, 18, 0.14) 52%, transparent 74%),
+    radial-gradient(60% 42% at 50% 42%, rgba(253, 230, 138, 0.08) 0%, transparent 72%),
+    #110a08;
   pointer-events: none;
-  transition: opacity 0.36s ease, background-color 0.36s ease;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.startup-fly-overlay::after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -26vh;
+  height: 46vh;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(50% 60% at 50% 0%, rgba(253, 230, 138, 0.42) 0%, rgba(249, 115, 22, 0.26) 42%, rgba(17, 10, 8, 0.92) 78%);
+  border-top: 1.5px solid rgba(253, 230, 138, 0.55);
+  box-shadow: 0 -24px 80px rgba(249, 115, 22, 0.32), 0 -6px 32px rgba(251, 113, 133, 0.24);
+  pointer-events: none;
+  transition: opacity 0.38s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .startup-fly-overlay.is-flying {
-  background: transparent;
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
+  background: #110a08;
+  opacity: 0.92;
+}
+
+.startup-fly-overlay.is-flying::after {
+  transform: translateY(18px) scale(1.04);
+  opacity: 0.45;
 }
 
 .startup-fly-overlay.is-done {
   opacity: 0;
+  transform: scale(1.015);
 }
 
 .startup-fly-edge {
   position: fixed;
   inset: 0;
-  border: 2px solid color-mix(in srgb, var(--accent, #6366f1) 42%, transparent);
-  box-shadow: inset 0 0 42px -8px color-mix(in srgb, var(--accent, #6366f1) 38%, transparent);
-  opacity: 0.9;
+  border: 1px solid rgba(253, 230, 138, 0.14);
+  box-shadow: inset 0 0 60px -12px rgba(249, 115, 22, 0.22);
+  opacity: 1;
   transition: opacity 0.32s ease;
 }
 
@@ -7511,42 +7535,105 @@ input[type="checkbox"]:checked {
   opacity: 0;
 }
 
-@keyframes startup-arc-fly {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-  42% {
-    transform: translate3d(-18vw, -26vh, 0) scale(0.92);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(calc(-50vw + 82px), calc(-50vh + 34px), 0) scale(0.68);
-    opacity: 0;
-  }
+.startup-sunset-hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  gap: 14px;
+  transform: translateY(-4vh);
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.startup-fly-overlay.is-flying .startup-sunset-hero {
+  transform: translateY(-5.5vh) scale(1.02);
+}
+
+.startup-sunset-icon {
+  width: clamp(68px, 10vw, 88px);
+  height: clamp(68px, 10vw, 88px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  box-shadow:
+    0 20px 56px rgba(249, 115, 22, 0.32),
+    0 0 0 1px rgba(251, 113, 133, 0.16);
+}
+
+.startup-sunset-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.startup-sunset-wordmark {
+  font-size: clamp(36px, 6.2vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #fff8f1;
+}
+
+.startup-sunset-wordmark span {
+  font-weight: 900;
+  background: linear-gradient(112deg, #fde68a 0%, #fb923c 52%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(251, 146, 60, 0.32));
+}
+
+.startup-sunset-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(220px, 60vw);
+}
+
+.startup-sunset-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.7), transparent);
+}
+
+.startup-sunset-divider svg {
+  width: 13px;
+  height: 13px;
+  color: #fde68a;
+  filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.7));
+}
+
+.startup-sunset-tagline {
+  margin: 0;
+  font-size: clamp(13.5px, 1.8vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: #e7d5c4;
 }
 
 .startup-fly-pill {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 20px 12px 14px;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 15px 8px 10px;
   border-radius: 999px;
-  background: var(--panel, #141820);
-  border: 1px solid color-mix(in srgb, var(--accent, #6366f1) 45%, var(--line, rgba(255, 255, 255, 0.14)));
-  box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.35),
-    0 0 0 1px color-mix(in srgb, var(--accent, #6366f1) 20%, transparent);
-  will-change: transform, opacity;
-}
-
-.startup-fly-overlay.is-flying .startup-fly-pill {
-  animation: startup-arc-fly 0.68s cubic-bezier(0.32, 0.72, 0.24, 1) forwards;
+  background: rgba(34, 20, 16, 0.78);
+  border: 1px solid rgba(253, 230, 138, 0.24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .startup-fly-ring {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -7557,28 +7644,28 @@ input[type="checkbox"]:checked {
 }
 
 .startup-fly-spinner {
-  width: 28px;
-  height: 28px;
-  animation: startup-spin 0.9s linear infinite;
+  width: 24px;
+  height: 24px;
+  animation: startup-spin 0.85s linear infinite;
 }
 
 .startup-ring-track {
   fill: none;
-  stroke: color-mix(in srgb, var(--accent, #6366f1) 22%, transparent);
+  stroke: rgba(253, 230, 138, 0.2);
   stroke-width: 2.6;
 }
 
 .startup-ring-arc {
   fill: none;
-  stroke: var(--accent, #6366f1);
+  stroke: #fb923c;
   stroke-width: 2.8;
   stroke-linecap: round;
   stroke-dasharray: 42 26;
 }
 
 .startup-fly-check {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
 }
 
 @keyframes startup-check-pop {
@@ -7587,7 +7674,7 @@ input[type="checkbox"]:checked {
 }
 
 .startup-check-circle {
-  fill: var(--accent, #6366f1);
+  fill: #f97316;
   transform-origin: center;
   animation: startup-check-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -7599,7 +7686,7 @@ input[type="checkbox"]:checked {
 
 .startup-check-mark {
   fill: none;
-  stroke: #ffffff;
+  stroke: #fff8f1;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -7610,30 +7697,22 @@ input[type="checkbox"]:checked {
 .startup-fly-label {
   display: flex;
   flex-direction: column;
+  text-align: left;
   line-height: 1.15;
 }
 
-.startup-fly-label b {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text, #f1f5f9);
-}
-
-.startup-fly-label b span {
-  color: var(--accent, #6366f1);
-}
-
 .startup-fly-label small {
-  font-size: 11px;
-  color: var(--quiet, #94a3b8);
+  font-size: 12px;
+  font-weight: 600;
+  color: #f3e4d7;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .startup-fly-overlay,
   .startup-fly-spinner,
   .startup-check-circle,
-  .startup-check-mark,
-  .startup-fly-overlay.is-flying .startup-fly-pill {
+  .startup-check-mark {
     animation: none !important;
+    transition: none !important;
   }
 }

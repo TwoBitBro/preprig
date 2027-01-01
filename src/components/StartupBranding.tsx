@@ -156,31 +156,46 @@ export default function StartupBranding() {
     );
   }
 
-  // Website: sleek, zero-video arc-flying loading button → checkmark settling into place.
+  // Website, PC & Tablet: full-screen Sunset horizon splash (zero blue/purple, responsive).
   return (
     <div
       className={`startup-fly-overlay is-${phase}`}
       aria-hidden="true"
     >
       <div className="startup-fly-edge" />
-      <div className="startup-fly-pill">
-        <span className="startup-fly-ring">
-          {phase === "loading" ? (
-            <svg viewBox="0 0 28 28" className="startup-fly-spinner">
-              <circle cx="14" cy="14" r="10" className="startup-ring-track" />
-              <circle cx="14" cy="14" r="10" className="startup-ring-arc" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 28 28" className="startup-fly-check">
-              <circle cx="14" cy="14" r="11" className="startup-check-circle" />
-              <path d="M9.5 14.5l3 3 6-6.5" className="startup-check-mark" />
-            </svg>
-          )}
-        </span>
-        <span className="startup-fly-label">
-          <b className="preprig-wordmark">Prep<span>Rig</span></b>
-          <small>{phase === "loading" ? "Loading workspace…" : "Ready"}</small>
-        </span>
+      <div className="startup-sunset-hero">
+        <div className="startup-sunset-icon">
+          <img src="/branding/app-icon.png" alt="" />
+        </div>
+        <div className="startup-sunset-wordmark">
+          Prep<span>Rig</span>
+        </div>
+        <div className="startup-sunset-divider">
+          <i />
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" />
+          </svg>
+          <i />
+        </div>
+        <p className="startup-sunset-tagline">Build Your Study Setup.</p>
+        <div className="startup-fly-pill">
+          <span className="startup-fly-ring">
+            {phase === "loading" ? (
+              <svg viewBox="0 0 28 28" className="startup-fly-spinner">
+                <circle cx="14" cy="14" r="10" className="startup-ring-track" />
+                <circle cx="14" cy="14" r="10" className="startup-ring-arc" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 28 28" className="startup-fly-check">
+                <circle cx="14" cy="14" r="11" className="startup-check-circle" />
+                <path d="M9.5 14.5l3 3 6-6.5" className="startup-check-mark" />
+              </svg>
+            )}
+          </span>
+          <span className="startup-fly-label">
+            <small>{phase === "loading" ? "Opening workspace…" : "Ready"}</small>
+          </span>
+        </div>
       </div>
     </div>
   );
