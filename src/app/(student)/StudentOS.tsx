@@ -321,7 +321,7 @@ export default function Home() {
   const [quickTaskTitle, setQuickTaskTitle] = useState("");
   const [duelTargetRoom, setDuelTargetRoom] = useState("");
   const [appIconPageOpen, setAppIconPageOpen] = useState(false);
-  const [activeAppIconId, setActiveAppIconId] = useState("default_dark");
+  const [activeAppIconId, setActiveAppIconId] = useState("sunset");
   const [widgetPreset, setWidgetPreset] = useState<WidgetThemePreset>("auto");
   const [iconToast, setIconToast] = useState<{ themeName: string; iconId: string } | null>(null);
   useEffect(() => {
@@ -331,13 +331,13 @@ export default function Home() {
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const [theme, setTheme] = useState("edukids");
+  const [theme, setTheme] = useState("sunset");
   const activeThemeRef = useRef(theme);
-  const [selectedThemeId, setSelectedThemeId] = useState("edukids");
+  const [selectedThemeId, setSelectedThemeId] = useState("sunset");
   const [themeTransition, setThemeTransition] = useState<ThemeTransitionRequest | null>(null);
   const themeTransitionRef = useRef<ThemeTransitionRequest | null>(null);
   const transitionTokenRef = useRef(0);
-  const [themeCategory, setThemeCategory] = useState<ThemeCategory>("light");
+  const [themeCategory, setThemeCategory] = useState<ThemeCategory>("dark");
   const [localStateLoaded, setLocalStateLoaded] = useState(false);
   const [localStateError, setLocalStateError] = useState("");
   const [localStateAttempt, setLocalStateAttempt] = useState(0);
@@ -1490,7 +1490,7 @@ export default function Home() {
       </div>
     )}
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
-      <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>Prep<span>Rig</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
+      <div className="side-brand"><span className="brand-mark preprig-brand-mark"><img src="/branding/app-icon.png" alt="" className="preprig-mark-img" /></span><span className="preprig-wordmark">Prep<b>Rig</b></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
       <div className="workspace-label">YOUR WORKSPACE <span className="workspace-dot"/></div>
       <label className="nav-search"><Icon name="search" size={16}/><input placeholder="Find a tool…" value={query} onChange={(e) => setQuery(e.target.value)}/><kbd>⌘ K</kbd></label>
       <nav className="main-nav" aria-label="PrepRig navigation">{[...new Set(visibleNav.map((item) => item.group))].map((group) => <div className="nav-group" key={group}><div className="nav-caption">{group}</div>{visibleNav.filter((item) => item.group === group).map((item) => <button key={item.title} className={`nav-link ${view === item.title ? "active" : ""}`} data-tooltip={item.title} aria-label={item.title} aria-current={view === item.title ? "page" : undefined} onClick={() => { setView(item.title); const nextFeature=featureFor[item.title]; if(nextFeature)setAiFeature(nextFeature); if(item.title==="Exam Mode"||item.title==="Revision Centre")setAiFeature("questions"); setMenuOpen(false); setStatus(""); }}>{view === item.title && <i/>}<Icon name={item.icon}/><span>{item.title}</span>{["AI Question Generator", "Focus Mode"].includes(item.title) && <span className="nav-shortcut">↵</span>}</button>)}</div>)}</nav>
@@ -1503,8 +1503,8 @@ export default function Home() {
         <div className="topbar-left">
           <button className="mobile-menu icon-btn" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Icon name="menu"/></button>
           <button type="button" className="studio-brand" onClick={() => { setView("Dashboard"); setNavDropdown(null); }}>
-            <span className="brand-mark"><Icon name="spark" size={16}/></span>
-            <span>Prep<b>Rig</b></span>
+            <span className="brand-mark preprig-brand-mark"><img src="/branding/app-icon.png" alt="" className="preprig-mark-img" /></span>
+            <span className="preprig-wordmark">Prep<b>Rig</b></span>
           </button>
         </div>
 
@@ -1592,11 +1592,11 @@ export default function Home() {
           </button>
           <button
             className="icon-btn theme-btn"
-            onClick={() => selectTheme(theme === "sunset" ? "edukids" : "sunset")}
-            aria-label={theme === "sunset" ? "Switch to Warm Studio theme" : "Switch to Sunset theme"}
-            title={theme === "sunset" ? "Switch to Warm Studio" : "Switch to Sunset"}
+            onClick={() => selectTheme(themes.find((item) => item.id === theme)?.category === "dark" ? "edukids" : "sunset")}
+            aria-label={themes.find((item) => item.id === theme)?.category === "dark" ? "Switch to Warm Studio (light)" : "Switch to Sunset (dark)"}
+            title={themes.find((item) => item.id === theme)?.category === "dark" ? "Switch to Warm Studio" : "Switch to Sunset"}
           >
-            {theme === "sunset" ? (
+            {themes.find((item) => item.id === theme)?.category === "dark" ? (
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
