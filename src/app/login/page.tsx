@@ -229,7 +229,16 @@ function LoginForm() {
           </form>
         )}
 
-        <Link href="/" className="sos-auth-back">
+        <Link
+          href="/"
+          className="sos-auth-back"
+          onClick={(e) => {
+            if (isTauriDesktop) {
+              e.preventDefault();
+              window.location.assign("/index.html");
+            }
+          }}
+        >
           Continue to Student OS workspace →
         </Link>
 

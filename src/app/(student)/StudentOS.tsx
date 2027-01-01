@@ -1603,7 +1603,17 @@ export default function Home() {
               {authUser.displayName}{authUserOffline ? " · Offline" : ""}
             </button>
           ) : (
-            <Link href="/login" className="studio-login-btn" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>
+            <Link
+              href="/login"
+              className="studio-login-btn"
+              style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+              onClick={(e) => {
+                if (typeof window !== "undefined" && Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__)) {
+                  e.preventDefault();
+                  window.location.assign("/login.html");
+                }
+              }}
+            >
               Sign in
             </Link>
           )}
@@ -2682,7 +2692,21 @@ export default function Home() {
                 <div className="settings-row">
                   <span><b>Account &amp; sessions</b><small>{authUser ? `Signed in as ${authUser.email}.` : "Sign in with Google to unlock live Study Duels and Drive backup."}</small></span>
                   <div className="demon-slayer-alert-actions">
-                    {!authUser && <Link href="/login" className="primary-btn" style={{ textDecoration: "none" }}>Sign in</Link>}
+                    {!authUser && (
+                      <Link
+                        href="/login"
+                        className="primary-btn"
+                        style={{ textDecoration: "none" }}
+                        onClick={(e) => {
+                          if (typeof window !== "undefined" && Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__)) {
+                            e.preventDefault();
+                            window.location.assign("/login.html");
+                          }
+                        }}
+                      >
+                        Sign in
+                      </Link>
+                    )}
                     <SignOutAllDevicesButton onStatus={setStatus} />
                   </div>
                 </div>
