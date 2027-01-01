@@ -1421,20 +1421,21 @@ export default function Home() {
   }, []);
 
   if (!localStateLoaded) {
-    return <main className="app-shell purple">
-      <section className="page-content tool-page">
-        <div className="surface module-placeholder">
-          <div className="section-kicker">PRIVATE DEVICE STORAGE</div>
-          <h2>{localStateError ? "Your local workspace could not be opened" : "Opening your local workspace…"}</h2>
-          <p>{localStateError
-            ? `${localStateError} Existing data has not been replaced.`
-            : "Your tasks, notes, planner, focus history and flashcards are being loaded from this device."}</p>
-          {localStateError && <button className="primary-btn" onClick={() => setLocalStateAttempt((attempt) => attempt + 1)}>
-            Try again <Icon name="refresh" size={15}/>
-          </button>}
-        </div>
-      </section>
-    </main>;
+    if (localStateError) {
+      return <main className={`app-shell ${theme}`}>
+        <section className="page-content tool-page">
+          <div className="surface module-placeholder">
+            <div className="section-kicker">PRIVATE DEVICE STORAGE</div>
+            <h2>Your local workspace could not be opened</h2>
+            <p>{`${localStateError} Existing data has not been replaced.`}</p>
+            <button className="primary-btn" onClick={() => setLocalStateAttempt((attempt) => attempt + 1)}>
+              Try again <Icon name="refresh" size={15}/>
+            </button>
+          </div>
+        </section>
+      </main>;
+    }
+    return <main className={`app-shell ${theme}`} aria-busy="true" />;
   }
 
   const activeDisplayName = authUser?.displayName || studentProfile?.username || "";
