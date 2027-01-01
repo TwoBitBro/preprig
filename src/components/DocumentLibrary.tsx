@@ -137,7 +137,7 @@ export default function DocumentLibrary({
   }
 
   async function removeDocument(id: string) {
-    if (!window.confirm("Delete this imported document from Student OS? This cannot be undone.")) return;
+    if (!window.confirm("Delete this imported document from PrepRig? This cannot be undone.")) return;
     await deleteDocument(id);
     setDocuments((current) => current.filter((document) => document.id !== id));
     if (expandedId === id) setExpandedId(null);

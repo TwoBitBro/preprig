@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
       response = await fetch(endpoint, {
         signal: controller.signal,
         headers: {
-          "User-Agent": "StudentOS/1.0 (https://sakaluosstudent.vercel.app; educational diagram lookup)",
+          "User-Agent": "PrepRig/1.0 (https://preprig.vercel.app; educational diagram lookup)",
         },
         next: { revalidate: 86400 },
       });

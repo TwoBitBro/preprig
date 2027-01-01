@@ -651,7 +651,7 @@ function saveLocalChat(code: string, msgs: LiveChatMessage[]) {
           </div>
           <h2 style={{ margin: 0, fontSize: 22, letterSpacing: "-0.03em" }}>Sign in to connect with a friend</h2>
           <p style={{ margin: 0, color: "var(--muted)", fontSize: 13.5, lineHeight: 1.6 }}>
-            To keep rooms private and stop spam, only signed-in Student OS members can create or join live 6-character rooms, chat, and play Question Pairing.
+            To keep rooms private and stop spam, only signed-in PrepRig members can create or join live 6-character rooms, chat, and play Question Pairing.
           </p>
           <div className="duel-code-actions" style={{ marginTop: 4 }}>
             <Link href="/login?next=/student-community" className="primary-btn" style={{ textDecoration: "none", padding: "0 18px", minHeight: 40 }}>

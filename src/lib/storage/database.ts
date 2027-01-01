@@ -67,7 +67,7 @@ export function openStorageDatabase(): Promise<IDBDatabase> {
     };
     request.onblocked = () => {
       databasePromise = null;
-      reject(new Error("Local storage is blocked by another open Student OS tab."));
+      reject(new Error("Local storage is blocked by another open PrepRig tab."));
     };
   });
   return databasePromise;

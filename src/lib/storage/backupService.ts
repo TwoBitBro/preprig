@@ -399,7 +399,7 @@ function validateStores(
     stores[storeName as StorageStore] = rows as StoredRecord[];
   }
   if (requireEveryStore && STORAGE_STORES.some((storeName) => !Array.isArray(stores[storeName]))) {
-    throw new Error("The backup is missing one or more required Student OS data categories.");
+    throw new Error("The backup is missing one or more required PrepRig data categories.");
   }
   return stores;
 }
@@ -484,7 +484,7 @@ function parseVersion2(
     || !isPlainObject(manifestValue.recordCounts)
     || !isPlainObject(dataValue)
     || !isPlainObject(dataValue.stores)) {
-    throw new Error("This backup version is invalid or incompatible with Student OS.");
+    throw new Error("This backup version is invalid or incompatible with PrepRig.");
   }
   const stores = validateStores(dataValue.stores, true);
   const localPreferences = validateLocalPreferences(dataValue.localPreferences);
@@ -581,7 +581,7 @@ function parseLegacyZip(
 function parseLegacyJson(value: unknown, filename: string): ParsedBackup {
   if (!isPlainObject(value)
     || (!Array.isArray(value.tasks) && !Array.isArray(value.items) && !Array.isArray(value.flashcards))) {
-    throw new Error("This file is not a Student OS backup.");
+    throw new Error("This file is not a PrepRig backup.");
   }
   const stores: Partial<Record<StorageStore, StoredRecord[]>> = {};
   if (Array.isArray(value.tasks)) stores.tasks = value.tasks as StoredRecord[];
@@ -642,7 +642,7 @@ async function parseBackup(file: File): Promise<ParsedBackup> {
   }
   const archiveNames = Object.keys(archive);
   const dataFile = archive["data.json"];
-  if (!dataFile) throw new Error("This backup does not contain Student OS data.");
+  if (!dataFile) throw new Error("This backup does not contain PrepRig data.");
   const dataValue = parseJson(dataFile);
   if (archive["manifest.json"]) {
     return parseVersion2(

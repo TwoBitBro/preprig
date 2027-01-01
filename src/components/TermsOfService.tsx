@@ -21,7 +21,7 @@ export default function TermsOfService({ onBack }: { onBack?: () => void }) {
           <h2>1. Using PrepRig</h2>
           <p>
             PrepRig is a study productivity workspace built for students. By accessing or using the
-            website (<code>sakaluosstudent.vercel.app</code>) or the Android app, you agree to use it
+            website (<code>preprig.vercel.app</code>) or the Android app, you agree to use it
             responsibly and in accordance with these terms.
           </p>
           <p>

@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 
-const FALLBACK_URL = "https://github.com/TwoBitBro/sakaluosstudent/releases/latest";
-const GITHUB_LATEST_API = "https://api.github.com/repos/TwoBitBro/sakaluosstudent/releases/latest";
+const FALLBACK_URL = "https://github.com/TwoBitBro/preprig/releases/latest";
+const GITHUB_LATEST_API = "https://api.github.com/repos/TwoBitBro/preprig/releases/latest";
 
 export async function GET() {
   try {
     const res = await fetch(GITHUB_LATEST_API, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "StudentOS-Web",
+        "User-Agent": "PrepRig-Web",
       },
       next: { revalidate: 60 },
     });

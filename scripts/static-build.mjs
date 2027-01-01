@@ -10,7 +10,7 @@ const result = spawnSync(process.execPath, [nextBin, "build"], {
   env: {
     ...process.env,
     STATIC_EXPORT: "1",
-    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://sakaluosstudent.vercel.app",
+    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://preprig.vercel.app",
   },
 });
 

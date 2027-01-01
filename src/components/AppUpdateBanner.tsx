@@ -66,7 +66,7 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
         setRelease({
           version_code: code,
           version_name: String(data.version_name || ""),
-          notes: String(data.notes || "A newer Student OS update is ready to install."),
+          notes: String(data.notes || "A newer PrepRig update is ready to install."),
           download_url: String(data.download_url),
           sha256: data.sha256 ? String(data.sha256) : null,
         });
@@ -83,7 +83,7 @@ export default function AppUpdateBanner({ userId }: { userId?: string | null }) 
   if (!release) return null;
 
   const lines = parseNotesLines(release.notes);
-  const summary = lines.length === 1 ? lines[0] : "A fresh Student OS build is ready with improvements and polish.";
+  const summary = lines.length === 1 ? lines[0] : "A fresh PrepRig build is ready with improvements and polish.";
   const highlights = lines.length > 1 ? lines : [];
 
   function handleDismiss() {

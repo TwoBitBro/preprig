@@ -94,7 +94,7 @@ export function saveStudentProfile(
   const validationError = getUsernameValidationError(normalized);
   if (validationError) throw new Error(validationError);
   if (typeof window === "undefined") {
-    throw new Error("Your username can only be saved in a browser or the Student OS app.");
+    throw new Error("Your username can only be saved in a browser or the PrepRig app.");
   }
 
   const email = googleInfo?.email || previous?.email;

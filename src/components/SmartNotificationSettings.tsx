@@ -58,7 +58,7 @@ export default function SmartNotificationSettings({
     const res = await dispatchLocalNotification({
       dedupeKey: `preview-${Date.now()}`,
       category: "sujo",
-      title: "Sujo · Student OS",
+      title: "Sujo · PrepRig",
       body,
       prefs,
       forcePreview: true,

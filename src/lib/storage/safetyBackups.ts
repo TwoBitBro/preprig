@@ -22,7 +22,7 @@ function openSafetyDatabase(): Promise<IDBDatabase> {
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Could not open safety backup storage."));
-    request.onblocked = () => reject(new Error("Safety backup storage is blocked by another Student OS tab."));
+    request.onblocked = () => reject(new Error("Safety backup storage is blocked by another PrepRig tab."));
   });
 }
 

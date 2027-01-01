@@ -359,7 +359,7 @@ export default function ProgressAnalytics({
             </span>
             <b>Your progress starts with the next session.</b>
             <p style={{ margin: 0, maxWidth: 420, fontSize: 13, color: "var(--muted)", lineHeight: 1.55 }}>
-              Focus time, task completions, and flashcard reviews will appear here as you use Student OS. Nothing is estimated or filled in.
+              Focus time, task completions, and flashcard reviews will appear here as you use PrepRig. Nothing is estimated or filled in.
             </p>
             <button type="button" className="primary-btn" onClick={onStartFocus} style={{ marginTop: 6 }}>
               Start a focus session

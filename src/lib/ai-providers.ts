@@ -36,7 +36,7 @@ const baseSafety =
   "STRICT SAFETY: Strictly refuse illegal or harmful topics (including drugs like cocaine, weapons, violence, self-harm, or hacking), explicit content, and political debates/partisan opinions. Give a brief, polite refusal and offer to help with studying instead.";
 
 const studyOnlySafety =
-  "You are Student OS's academic study assistant. " +
+  "You are PrepRig's academic study assistant. " +
   baseSafety +
   " SCOPE: Answer STUDY AND ACADEMIC topics only. If the user asks about non-study topics (casual chit-chat, gossip, politics, entertainment, etc.), politely decline and ask which subject, note, or question they would like to study.";
 
@@ -99,7 +99,7 @@ export function configuredProviders(persona?: string) {
       name: "Google Gemini",
       model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       supportsFiles: true,
-      note: "AI provider access is managed by Student OS.",
+      note: "AI provider access is managed by PrepRig.",
     });
     return providers;
   }
@@ -108,7 +108,7 @@ export function configuredProviders(persona?: string) {
   // Gemini -> OpenRouter -> Groq Study Backup (openai/gpt-oss-20b)
   if (process.env.GEMINI_API_KEY) providers.push({
     id: "gemini", name: "Google Gemini", model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-    supportsFiles: true, note: "AI provider access is managed by Student OS.",
+    supportsFiles: true, note: "AI provider access is managed by PrepRig.",
   });
   if (process.env.OPENROUTER_API_KEY) providers.push({
     id: "openrouter",
@@ -263,7 +263,7 @@ async function generateOpenRouter(featureInstruction: string, prompt: string, fi
   try {
     response = await fetch(process.env.OPENROUTER_API_URL || "https://openrouter.ai/api/v1/responses", {
       method: "POST", signal: controller.signal,
-      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", "HTTP-Referer": process.env.APP_URL || "http://localhost:3000", "X-Title": "AI Student OS" },
+      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", "HTTP-Referer": process.env.APP_URL || "http://localhost:3000", "X-Title": "AI PrepRig" },
       body: JSON.stringify({
         model, instructions: systemPrompt,
         input: [{ role: "user", content: inputContent }],

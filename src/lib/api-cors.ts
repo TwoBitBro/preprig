@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const ALLOWED_ORIGINS = new Set([
+  "https://preprig.vercel.app",
   "https://sakaluosstudent.vercel.app",
   "https://localhost",
   "http://localhost",

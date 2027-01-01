@@ -17,7 +17,7 @@ export default function SignOutAllDevicesButton({
       onStatus?.("Supabase auth is not configured on this build.");
       return;
     }
-    if (!window.confirm("Sign out of Student OS on ALL devices?")) return;
+    if (!window.confirm("Sign out of PrepRig on ALL devices?")) return;
     setBusy(true);
     try {
       const supabase = createSupabaseBrowserClient();

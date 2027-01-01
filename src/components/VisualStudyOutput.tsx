@@ -568,7 +568,7 @@ export default function VisualStudyOutput({
           <small>Qualitative topic</small>
         </div>
         <p className="visual-no-graph-note">
-          This topic does not contain numeric data or a mathematical equation, so Student OS skipped generating a graph instead of inventing misleading numbers.
+          This topic does not contain numeric data or a mathematical equation, so PrepRig skipped generating a graph instead of inventing misleading numbers.
         </p>
       </div>
     );

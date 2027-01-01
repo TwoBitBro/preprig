@@ -1504,7 +1504,7 @@ export default function Home() {
           <button className="mobile-menu icon-btn" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Icon name="menu"/></button>
           <button type="button" className="studio-brand" onClick={() => { setView("Dashboard"); setNavDropdown(null); }}>
             <span className="brand-mark"><Icon name="spark" size={16}/></span>
-            <span>student<b>OS</b></span>
+            <span>Prep<b>Rig</b></span>
           </button>
         </div>
 

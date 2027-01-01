@@ -70,7 +70,7 @@ export default function DesktopUpdateBanner({ userId }: { userId?: string | null
         setRelease({
           version: String(data.version),
           platform,
-          notes: String(data.notes || "A newer Student OS desktop build is ready."),
+          notes: String(data.notes || "A newer PrepRig desktop build is ready."),
           download_url: String(data.download_url),
         });
       } catch {

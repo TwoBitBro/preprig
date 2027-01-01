@@ -130,7 +130,7 @@ export default function ScreenTimeTracker({ currentView }: { currentView: string
           <div className="section-kicker">DIGITAL WELLBEING · 100% LOCAL</div>
           <h1 style={{ margin: 0 }}>Screen Time</h1>
           <p style={{ margin: "6px 0 0", color: "var(--muted)", fontSize: 13.5 }}>
-            Tracks your active study time inside Student OS privately on this device. Zero server storage.
+            Tracks your active study time inside PrepRig privately on this device. Zero server storage.
           </p>
         </div>
       </div>

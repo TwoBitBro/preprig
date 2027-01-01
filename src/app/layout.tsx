@@ -12,7 +12,7 @@ import "./polish-final.css";
 import "./workspace-remaster.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sakaluosstudent.vercel.app"),
+  metadataBase: new URL("https://preprig.vercel.app"),
   title: {
     default: "PrepRig — Free All-in-One Study Tool & AI Workspace for Students",
     template: "%s | PrepRig — All-in-One Study Tool",
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     "AI study assistant",
     "PrepRig",
     "PrepRig study tool",
-    "Student OS",
     "student productivity app",
     "student workspace",
     "all in one student app",
@@ -109,8 +108,8 @@ const jsonLd = {
       alternateName: "PrepRig All-in-One Study Tool",
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web, Android, Windows",
-      url: "https://sakaluosstudent.vercel.app/",
-      image: "https://sakaluosstudent.vercel.app/opengraph-image",
+      url: "https://preprig.vercel.app/",
+      image: "https://preprig.vercel.app/opengraph-image",
       description:
         "Free all-in-one study tool for students with AI Personal Tutor, Sujo Live real-time voice chat, Pomodoro focus timer, weekly timetable, smart flashcards, mind maps, Student Wellness, Career Explorer, and 1v1 Study Duels.",
       keywords:
@@ -135,8 +134,8 @@ const jsonLd = {
     {
       "@type": "WebSite",
       name: "PrepRig",
-      alternateName: ["PrepRig", "PrepRig Study Tool", "All-in-One Study Tool", "Student OS"],
-      url: "https://sakaluosstudent.vercel.app/",
+      alternateName: ["PrepRig", "PrepRig Study Tool", "All-in-One Study Tool"],
+      url: "https://preprig.vercel.app/",
     },
     {
       "@type": "FAQPage",
@@ -146,20 +145,20 @@ const jsonLd = {
           name: "What is the best free all-in-one study tool for students?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Student OS combines an AI Personal Tutor, weekly timetable, Pomodoro focus timer, offline notes, spaced-repetition flashcards, PDF summarizer, syllabus tracker, exam mode, and 1v1 Study Duels in one free workspace.",
+            text: "PrepRig combines an AI Personal Tutor, weekly timetable, Pomodoro focus timer, offline notes, spaced-repetition flashcards, PDF summarizer, syllabus tracker, exam mode, and 1v1 Study Duels in one free workspace.",
           },
         },
         {
           "@type": "Question",
-          name: "Is Student OS free for students?",
+          name: "Is PrepRig free for students?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Student OS is free to use on web, Android, and Windows with no paid subscription required.",
+            text: "Yes. PrepRig is free to use on web, Android, and Windows with no paid subscription required.",
           },
         },
         {
           "@type": "Question",
-          name: "Does Student OS work offline?",
+          name: "Does PrepRig work offline?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "Yes. Notes, tasks, timetable, flashcards, focus history, wellness routines, and theme stickers are stored locally on your device and work offline.",

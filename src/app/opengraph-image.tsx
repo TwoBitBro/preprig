@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Student OS — your calm academic workspace";
+export const alt = "PrepRig — Build Your Study Setup.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
             S
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginLeft: 16 }}>
-            <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: 1.5 }}>STUDENT OS</span>
+            <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: 1.5 }}>PREPRIG</span>
             <span style={{ marginTop: 4, color: "#aaa4bf", fontSize: 13, letterSpacing: 2.2 }}>
               YOUR ACADEMIC HOME
             </span>
@@ -94,7 +94,7 @@ export default function OpenGraphImage() {
           <span style={{ margin: "0 16px", color: "#6d6489" }}>·</span>
           <span>LEARN</span>
           <span style={{ marginLeft: "auto", color: "#89869a", fontSize: 15, letterSpacing: 0 }}>
-            sakaluosstudent.vercel.app
+            preprig.vercel.app
           </span>
         </div>
       </div>

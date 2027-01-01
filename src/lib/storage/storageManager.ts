@@ -23,7 +23,7 @@ export async function initializeLocalStorage(): Promise<void> {
       const legacy = JSON.parse(raw) as LegacyData;
       await migrateLegacyData(legacy);
     } catch {
-      throw new Error("Existing Student OS data could not be migrated. Your browser copy was not changed.");
+      throw new Error("Existing PrepRig data could not be migrated. Your browser copy was not changed.");
     }
 
   }

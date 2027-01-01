@@ -58,7 +58,7 @@ function openHandleStore(): Promise<IDBDatabase> {
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Could not open browser folder storage."));
-    request.onblocked = () => reject(new Error("Browser folder storage is blocked by another Student OS tab."));
+    request.onblocked = () => reject(new Error("Browser folder storage is blocked by another PrepRig tab."));
   });
 }
 

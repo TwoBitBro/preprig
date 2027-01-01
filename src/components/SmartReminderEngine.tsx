@@ -41,7 +41,7 @@ export default function SmartReminderEngine({
       const todayIso = new Date().toISOString().slice(0, 10);
 
       // Sync upcoming task alarms into native Android AlarmManager so reminders
-      // fire even when Student OS is completely swiped away / closed / rebooted.
+      // fire even when PrepRig is completely swiped away / closed / rebooted.
       if (isAndroidNativeNotificationsAvailable() && prefs.categories.tasks) {
         for (const task of tasks) {
           const alarmId = `task-${task.id}`;
@@ -59,7 +59,7 @@ export default function SmartReminderEngine({
             });
             void scheduleNativeReminder({
               id: alarmId,
-              title: "Task reminder · Student OS",
+              title: "Task reminder · PrepRig",
               body,
               triggerAtMs: triggerMs,
             });
@@ -80,7 +80,7 @@ export default function SmartReminderEngine({
         await dispatchLocalNotification({
           dedupeKey: `task-due-${nextTask.id}-${todayIso}`,
           category: "tasks",
-          title: pendingDue.length === 1 ? "Task reminder · Student OS" : `${pendingDue.length} tasks due · Student OS`,
+          title: pendingDue.length === 1 ? "Task reminder · PrepRig" : `${pendingDue.length} tasks due · PrepRig`,
           body,
           prefs,
           inFocusMode,

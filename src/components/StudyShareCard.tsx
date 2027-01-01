@@ -100,7 +100,7 @@ export default function StudyShareCard({
 
       ctx.fillStyle = muted;
       ctx.font = "600 28px system-ui, -apple-system, sans-serif";
-      ctx.fillText("sakaluosstudent.vercel.app · Free Study Tool", 540, 1678);
+      ctx.fillText("preprig.vercel.app · Free Study Tool", 540, 1678);
 
       const url = canvas.toDataURL("image/png");
       const a = document.createElement("a");

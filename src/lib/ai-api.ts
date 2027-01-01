@@ -6,6 +6,7 @@ import { ensurePublicQuotaUser, quotaSnapshot, reserveAIRequest, type ProviderId
 const MAX_REQUEST_BYTES = 16 * 1024 * 1024 + 64 * 1024;
 const MAX_PROMPT_LENGTH = 12000;
 const ALLOWED_ORIGINS = new Set([
+  "https://preprig.vercel.app",
   "https://sakaluosstudent.vercel.app",
   "https://localhost",
 ]);
