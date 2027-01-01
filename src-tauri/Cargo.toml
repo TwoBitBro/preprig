@@ -1,6 +1,6 @@
 [package]
 name = "student-os-desktop"
-version = "2.0.12"
+version = "2.2.1"
 description = "Student OS Desktop — offline-first AI study workspace"
 authors = ["Student OS"]
 edition = "2021"

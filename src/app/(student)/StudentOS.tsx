@@ -471,12 +471,23 @@ export default function Home() {
       if (Number.isFinite(savedGoal) && savedGoal >= 15 && savedGoal <= 720) setDailyGoalMinutes(savedGoal);
     }, 0);
     if ("serviceWorker" in navigator) {
-      if (process.env.NODE_ENV === "production") {
+      const isTauriDesktop =
+        typeof window !== "undefined" &&
+        Boolean(
+          (window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ ||
+          (window as unknown as { __TAURI__?: unknown }).__TAURI__,
+        );
+      if (process.env.NODE_ENV === "production" && !isTauriDesktop) {
         navigator.serviceWorker.register("/sw.js").catch(() => undefined);
       } else {
         navigator.serviceWorker.getRegistrations().then((regs) => {
           regs.forEach((reg) => void reg.unregister());
         }).catch(() => undefined);
+        if (isTauriDesktop && "caches" in window) {
+          caches.keys().then((keys) => {
+            keys.forEach((key) => void caches.delete(key));
+          }).catch(() => undefined);
+        }
       }
     }
     const onGlobalKey = (event: KeyboardEvent) => {

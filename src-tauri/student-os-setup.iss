@@ -1,7 +1,7 @@
 [Setup]
 AppId={{8D6B5E2A-91C4-4F3B-A7E2-50A1B9C8D7E6}
 AppName=Student OS
-AppVersion=2.2.0
+AppVersion=2.2.1
 AppPublisher=Student OS
 AppPublisherURL=https://sakaluosstudent.vercel.app
 AppSupportURL=https://sakaluosstudent.vercel.app
@@ -10,7 +10,7 @@ DefaultGroupName=Student OS
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=target\release\bundle\inno
-OutputBaseFilename=StudentOS-Setup-v2.2.0
+OutputBaseFilename=StudentOS-Setup-v2.2.1
 SetupIconFile=icons\icon.ico
 UninstallDisplayIcon={app}\Student OS.exe
 Compression=lzma2/ultra64
