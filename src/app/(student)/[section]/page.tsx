@@ -48,7 +48,7 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Syllabus Tracker": "Track chapters, topics, and completion percentage across every subject.",
   "Attendance Tracker": "Track college and school attendance offline with an instant 75% bunk calculator showing safe skips and classes needed.",
   "Exam Countdown": "Pin exam dates and automatically calculate daily chapter targets to finish your syllabus on time.",
-  "Screen Time": "Track active study screen time inside Student OS with daily goals, 7-day charts, and top tools — privately offline.",
+  "Screen Time": "Track active study screen time inside PrepRig with daily goals, 7-day charts, and top tools — privately offline.",
   "Performance Analytics": "Real study analytics showing focus minutes, task completion, streaks, and flashcard progress.",
   "Scholarship Finder": "Explore scholarship guidance and prepare requirements inside your study workspace.",
   "AI Doubt Solver": "Upload a tough question or photo and get step-by-step doubt solving from Sujo AI.",
@@ -58,9 +58,9 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Student Wellness": "Track study-life balance, hydration, breaks, mood, and breathing exercises inside your all-in-one study tool.",
   "Student Resources Centre": "Curated free study resources, formula sheets, guides, and productivity links for students.",
   "Career Explorer": "Explore career paths, required skills, and study roadmaps tailored for students.",
-  "Privacy Policy": "Read how Student OS protects student data with local-first storage, optional Google Drive backup, and strict privacy.",
-  "Terms and Conditions": "Read the Student OS Terms & Conditions for web, Android, and Windows.",
-  "Profile and Settings": "Customize Student OS with 40 themes, custom app icons, Sujo natural voice settings, local backups, and Google Drive backup.",
+  "Privacy Policy": "Read how PrepRig protects student data with local-first storage, optional Google Drive backup, and strict privacy.",
+  "Terms and Conditions": "Read the PrepRig Terms & Conditions for web, Android, and Windows.",
+  "Profile and Settings": "Customize PrepRig with 40 themes, custom app icons, Sujo natural voice settings, local backups, and Google Drive backup.",
 };
 
 export const dynamicParams = false;
@@ -91,19 +91,19 @@ export async function generateMetadata({
       "study tool",
       "all in one study tool",
       "free study app",
-      "Student OS",
+      "PrepRig",
     ],
     alternates: { canonical },
     openGraph: {
-      title: `${title} | Student OS`,
+      title: `${title} | PrepRig`,
       description,
       url: canonical,
-      siteName: "Student OS",
+      siteName: "PrepRig",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Student OS`,
+      title: `${title} | PrepRig`,
       description,
     },
   };

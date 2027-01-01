@@ -315,7 +315,7 @@ export default function BackupManager({
         } : {}),
       });
       setCandidate(null);
-      onStatus(`Backup restored. A safety copy was saved on this device (${result.safetyBackup.info.filename}). Reloading Student OS.`);
+      onStatus(`Backup restored. A safety copy was saved on this device (${result.safetyBackup.info.filename}). Reloading PrepRig.`);
       window.location.reload();
     } catch (cause) {
       setError(errorMessage(cause, "Could not restore the backup."));
@@ -476,7 +476,7 @@ export default function BackupManager({
       <div className="backup-location">
         <div>
           <b>{location?.accessible ? "Backup folder ready" : location?.selected ? "Folder access needs attention" : "No backup folder selected"}</b>
-          <small>{location?.folderName || (location?.supported ? "Choose where Student OS should save backups." : "This browser does not support direct folder access.")}</small>
+          <small>{location?.folderName || (location?.supported ? "Choose where PrepRig should save backups." : "This browser does not support direct folder access.")}</small>
           <small>Last backup: {lastBackup}</small>
         </div>
         <button className="subtle-button" type="button" onClick={() => void chooseFolder()} disabled={busy || (!isAndroid && location?.supported === false)}>
@@ -642,11 +642,11 @@ export default function BackupManager({
         <div className="backup-confirm-scrim" role="presentation">
           <section className="surface backup-confirm" role="dialog" aria-modal="true" aria-labelledby="backup-confirm-title">
             <div className="section-head">
-              <div><div className="section-kicker">RESTORE REVIEW</div><h3 id="backup-confirm-title">Replace local Student OS data?</h3></div>
+              <div><div className="section-kicker">RESTORE REVIEW</div><h3 id="backup-confirm-title">Replace local PrepRig data?</h3></div>
               <button className="icon-btn" type="button" aria-label="Cancel restore" onClick={() => setCandidate(null)} disabled={busy}>×</button>
             </div>
             <p><b>{candidate.file.name}</b> · version {candidate.summary.version} · created {new Date(candidate.summary.createdAt).toLocaleString()}</p>
-            <p>Current local data will be replaced. Student OS first creates a safety copy on this device. The backup will restore these categories:</p>
+            <p>Current local data will be replaced. PrepRig first creates a safety copy on this device. The backup will restore these categories:</p>
             <ul>{candidate.summary.categories.map((category) => <li key={category}>{category}{candidate.summary.counts[category as keyof typeof candidate.summary.counts] !== undefined ? ` · ${candidate.summary.counts[category as keyof typeof candidate.summary.counts]} records` : ""}</li>)}</ul>
             {candidate.summary.fileCount > 0 && <p>{candidate.summary.fileCount} imported file(s) are included.</p>}
             {error && <div className="inline-error" role="alert">{error}</div>}

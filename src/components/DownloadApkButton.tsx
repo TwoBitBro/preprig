@@ -56,7 +56,7 @@ export default function DownloadApkButton({
       <a
         href={DIRECT_APK_DOWNLOAD_URL}
         className="sos-dl-topbar"
-        aria-label="Download Student OS APK for Android phone"
+        aria-label="Download PrepRig APK for Android phone"
         title="Download APK for Phone"
       >
         {icon(15)}
@@ -70,7 +70,7 @@ export default function DownloadApkButton({
       <a
         href={DIRECT_APK_DOWNLOAD_URL}
         className="sos-dl-sidebar"
-        aria-label="Download Student OS APK for Android phone"
+        aria-label="Download PrepRig APK for Android phone"
       >
         {icon(15)}
         <span>Download APK for Phone</span>
@@ -81,7 +81,7 @@ export default function DownloadApkButton({
   return (
     <a
       href={DIRECT_APK_DOWNLOAD_URL}
-      aria-label="Download Student OS APK for Android phone"
+      aria-label="Download PrepRig APK for Android phone"
       style={{
         display: "flex",
         alignItems: "center",

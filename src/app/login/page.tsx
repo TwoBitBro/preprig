@@ -168,18 +168,18 @@ function LoginForm() {
 
   return (
     <main className="sos-auth-shell">
-      <section className="sos-auth-card" aria-label="Student OS Google Sign-In">
+      <section className="sos-auth-card" aria-label="PrepRig Google Sign-In">
         <div className="sos-auth-brand">
           <span className="sos-auth-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
             </svg>
           </span>
-          <span>student<b>OS</b></span>
+          <span>Prep<b>Rig</b></span>
         </div>
 
         <div className="sos-auth-heading">
-          <h1>Sign in to Student OS</h1>
+          <h1>Sign in to PrepRig</h1>
           <p>Continue directly with your Google account — no passwords or typing required. You can change your display name anytime in Settings.</p>
         </div>
 
@@ -239,7 +239,7 @@ function LoginForm() {
             }
           }}
         >
-          Continue to Student OS workspace →
+          Continue to PrepRig workspace →
         </Link>
 
         <DownloadApkButton />

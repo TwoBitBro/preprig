@@ -7,7 +7,7 @@ export default function TermsOfService({ onBack }: { onBack?: () => void }) {
         <div>
           <div className="eyebrow">OPEN BETA TERMS</div>
           <h1>Terms &amp; Conditions</h1>
-          <p>Last updated: December 26, 2026 · Applies to the Student OS website and Android app.</p>
+          <p>Last updated: December 26, 2026 · Applies to the PrepRig website and Android app.</p>
         </div>
         {onBack && (
           <button type="button" className="subtle-button" onClick={onBack}>
@@ -18,14 +18,14 @@ export default function TermsOfService({ onBack }: { onBack?: () => void }) {
 
       <article className="surface privacy-article">
         <section>
-          <h2>1. Using Student OS</h2>
+          <h2>1. Using PrepRig</h2>
           <p>
-            Student OS is a study productivity workspace built for students. By accessing or using the
+            PrepRig is a study productivity workspace built for students. By accessing or using the
             website (<code>sakaluosstudent.vercel.app</code>) or the Android app, you agree to use it
             responsibly and in accordance with these terms.
           </p>
           <p>
-            Student OS is currently in open beta. Core study tools work locally on your device without
+            PrepRig is currently in open beta. Core study tools work locally on your device without
             an account, while certain connected features (such as Google Sign-In, Google Drive backup,
             and live Study Duel rooms) require signing in with a valid Google account.
           </p>
@@ -67,7 +67,7 @@ export default function TermsOfService({ onBack }: { onBack?: () => void }) {
           <h2>5. Availability &amp; Fair Use</h2>
           <p>
             Shared free-tier AI and voice quotas may change or be temporarily rate-limited to keep
-            Student OS available for everyone. We may update, pause, or improve features during open
+            PrepRig available for everyone. We may update, pause, or improve features during open
             beta without prior notice.
           </p>
         </section>
@@ -75,8 +75,8 @@ export default function TermsOfService({ onBack }: { onBack?: () => void }) {
         <section>
           <h2>6. Limitation of Liability</h2>
           <p>
-            Student OS is provided &ldquo;as is&rdquo; without warranties of any kind. To the fullest
-            extent permitted by law, Student OS and its creator are not liable for accidental loss of
+            PrepRig is provided &ldquo;as is&rdquo; without warranties of any kind. To the fullest
+            extent permitted by law, PrepRig and its creator are not liable for accidental loss of
             local data, missed deadlines, exam outcomes, or third-party service interruptions.
           </p>
         </section>
@@ -84,7 +84,7 @@ export default function TermsOfService({ onBack }: { onBack?: () => void }) {
         <section>
           <h2>7. Updates &amp; Contact</h2>
           <p>
-            We may revise these Terms &amp; Conditions as Student OS evolves. Continued use after
+            We may revise these Terms &amp; Conditions as PrepRig evolves. Continued use after
             updates means you accept the revised terms. Questions or feedback can be sent to{" "}
             <code>krishnahridaygps90@gmail.com</code>.
           </p>

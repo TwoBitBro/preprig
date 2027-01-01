@@ -14,8 +14,8 @@ import "./workspace-remaster.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://sakaluosstudent.vercel.app"),
   title: {
-    default: "Student OS — Free All-in-One Study Tool & AI Workspace for Students",
-    template: "%s | Student OS — All-in-One Study Tool",
+    default: "PrepRig — Free All-in-One Study Tool & AI Workspace for Students",
+    template: "%s | PrepRig — All-in-One Study Tool",
   },
   description: "Free all-in-one study tool for students: AI Personal Tutor, Sujo Live voice chat, Pomodoro focus timer, weekly timetable, offline notes, smart flashcards, PDF summarizer, mind maps, and 1v1 Study Duels — on web, Android, and Windows.",
   keywords: [
@@ -27,6 +27,8 @@ export const metadata: Metadata = {
     "best study tool for students",
     "AI study tool",
     "AI study assistant",
+    "PrepRig",
+    "PrepRig study tool",
     "Student OS",
     "student productivity app",
     "student workspace",
@@ -53,10 +55,10 @@ export const metadata: Metadata = {
     "college study tool",
     "school study app",
   ],
-  applicationName: "Student OS",
+  applicationName: "PrepRig",
   category: "education",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Student OS", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "PrepRig", statusBarStyle: "default" },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: {
@@ -69,19 +71,19 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Student OS",
-    title: "Student OS — One platform. Every student’s academic life.",
+    siteName: "PrepRig",
+    title: "PrepRig — Build Your Study Setup.",
     description: "Plan your study, find your focus, and learn with AI in a calm, private academic workspace.",
     images: [{
       url: "/opengraph-image",
       width: 1200,
       height: 630,
-      alt: "Student OS, your calm academic workspace",
+      alt: "PrepRig, your calm all-in-one study workspace",
     }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Student OS — One platform. Every student’s academic life.",
+    title: "PrepRig — Build Your Study Setup.",
     description: "Plan your study, find your focus, and learn with AI in a calm, private academic workspace.",
     images: ["/opengraph-image"],
   },
@@ -103,8 +105,8 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: "Student OS",
-      alternateName: "All-in-One Study Tool",
+      name: "PrepRig",
+      alternateName: "PrepRig All-in-One Study Tool",
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web, Android, Windows",
       url: "https://sakaluosstudent.vercel.app/",
@@ -132,8 +134,8 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      name: "Student OS",
-      alternateName: ["studentOS", "Student OS Study Tool", "All-in-One Study Tool", "SakaluOS Student"],
+      name: "PrepRig",
+      alternateName: ["PrepRig", "PrepRig Study Tool", "All-in-One Study Tool", "Student OS"],
       url: "https://sakaluosstudent.vercel.app/",
     },
     {

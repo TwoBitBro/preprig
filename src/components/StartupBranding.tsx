@@ -178,7 +178,7 @@ export default function StartupBranding() {
           )}
         </span>
         <span className="startup-fly-label">
-          <b>student<span>OS</span></b>
+          <b>Prep<span>Rig</span></b>
           <small>{phase === "loading" ? "Loading workspace…" : "Ready"}</small>
         </span>
       </div>

@@ -96,7 +96,7 @@ export default function StudyShareCard({
 
       ctx.fillStyle = accent;
       ctx.font = "800 54px system-ui, -apple-system, sans-serif";
-      ctx.fillText("studentOS", 540, 1620);
+      ctx.fillText("PrepRig", 540, 1620);
 
       ctx.fillStyle = muted;
       ctx.font = "600 28px system-ui, -apple-system, sans-serif";
@@ -105,7 +105,7 @@ export default function StudyShareCard({
       const url = canvas.toDataURL("image/png");
       const a = document.createElement("a");
       a.href = url;
-      a.download = "student-os-weekly-card.png";
+      a.download = "preprig-weekly-card.png";
       a.click();
       setNote("Weekly Study Card saved — ready for WhatsApp Status or Instagram Story!");
     } catch {

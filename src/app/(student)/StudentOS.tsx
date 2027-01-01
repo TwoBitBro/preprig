@@ -142,7 +142,7 @@ const nav: { title: View; icon: string; group: string }[] = [
 ];
 
 const pageDescriptions: Record<View, string> = {
-  Dashboard: "Your private Student OS dashboard for planning study, finding focus, and learning with AI.",
+  Dashboard: "Your private PrepRig dashboard for planning study, finding focus, and learning with AI.",
   "Notes Editor": "Write and organize private Markdown study notes saved locally on this device.",
   "AI Personal Tutor": "Work through difficult ideas step by step with your private AI study companion.",
   "Study Planner": "Organize classes and study sessions into a clear weekly timetable.",
@@ -163,16 +163,16 @@ const pageDescriptions: Record<View, string> = {
   "Scholarship Finder": "Review scholarship matches using information processed locally in your browser.",
   "AI Doubt Solver": "Get a step-by-step explanation for the part of a study problem where you are stuck.",
   "Revision Centre": "Prepare for revision with questions based on the material you share.",
-  "Student Community": "Explore the Student OS workspace and its study tools.",
+  "Student Community": "Explore the PrepRig workspace and its study tools.",
   "Document Library": "Browse and manage notes and study materials saved on this device.",
   "Student Wellness": "Optional private routines, hydration, sleep, mood check-ins, and study-balance guidance.",
   "Student Resources Centre": "Curated verified learning portals, textbooks, Olympiads, and admissions links.",
   "Career Explorer": "Explore careers, academic streams, skills, and side-by-side education pathways.",
   "Interactive Labs": "Interactive offline physics & math simulations with live sliders.",
-  Notifications: "Review Student OS alerts and configure Sujo Smart Notifications.",
-  "Privacy Policy": "Read how Student OS handles local-first storage, AI processing, device backups, and Android permissions.",
-  "Terms and Conditions": "Read the terms for using Student OS, AI study tools, Google Drive backup, and Study Duel rooms.",
-  "Profile and Settings": "Manage your private device workspace, backups, and Student OS themes.",
+  Notifications: "Review PrepRig alerts and configure Sujo Smart Notifications.",
+  "Privacy Policy": "Read how PrepRig handles local-first storage, AI processing, device backups, and Android permissions.",
+  "Terms and Conditions": "Read the terms for using PrepRig, AI study tools, Google Drive backup, and Study Duel rooms.",
+  "Profile and Settings": "Manage your private device workspace, backups, and PrepRig themes.",
 };
 
 function Icon({ name, size = 18 }: { name: string; size?: number }) {
@@ -574,9 +574,9 @@ export default function Home() {
               const key = new Date().toISOString().slice(0, 10);
               setFocusTotal(savedFocusTotal + savedSession.durationMinutes);
               setFocusHistory({ ...savedFocusHistory, [key]: (savedFocusHistory[key] || 0) + savedSession.durationMinutes });
-              setStatus("Your focus session completed while Student OS was closed. Your local focus history is updated.");
+              setStatus("Your focus session completed while PrepRig was closed. Your local focus history is updated.");
             } else {
-              setStatus("Your break ended while Student OS was closed. Start another focus session whenever you’re ready.");
+              setStatus("Your break ended while PrepRig was closed. Start another focus session whenever you’re ready.");
             }
           } else {
             setFocusSession({ ...savedSession, remainingSeconds: remaining });
@@ -1188,7 +1188,7 @@ export default function Home() {
       window.setTimeout(() => {
         answerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
       }, 60);
-      setAnswerProvider("Student OS AI");
+      setAnswerProvider("PrepRig AI");
       if (result.data.monthlyRemaining !== undefined) setAiMonthlyRemaining(result.data.monthlyRemaining);
       if (result.data.monthlyLimit !== undefined) setAiMonthlyLimit(result.data.monthlyLimit);
     } catch (error) {
@@ -1269,7 +1269,7 @@ export default function Home() {
   const filteredTasks = tasks.filter((task) => taskFilter === "all" ? true : taskFilter === "open" ? !task.completed : task.completed);
 
   useEffect(() => {
-    const title = view === "Dashboard" ? "Student OS — One platform. Every student’s academic life." : `${view} | Student OS`;
+    const title = view === "Dashboard" ? "PrepRig — Build Your Study Setup." : `${view} | PrepRig`;
     const description = pageDescriptions[view];
     document.title = title;
     for (const [selector, content] of [
@@ -1490,10 +1490,10 @@ export default function Home() {
       </div>
     )}
     <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
-      <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>student<span>OS</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
+      <div className="side-brand"><span className="brand-mark"><Icon name="spark" size={19}/></span><span>Prep<span>Rig</span></span><button className="mobile-close icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close"/></button></div>
       <div className="workspace-label">YOUR WORKSPACE <span className="workspace-dot"/></div>
       <label className="nav-search"><Icon name="search" size={16}/><input placeholder="Find a tool…" value={query} onChange={(e) => setQuery(e.target.value)}/><kbd>⌘ K</kbd></label>
-      <nav className="main-nav" aria-label="Student OS navigation">{[...new Set(visibleNav.map((item) => item.group))].map((group) => <div className="nav-group" key={group}><div className="nav-caption">{group}</div>{visibleNav.filter((item) => item.group === group).map((item) => <button key={item.title} className={`nav-link ${view === item.title ? "active" : ""}`} data-tooltip={item.title} aria-label={item.title} aria-current={view === item.title ? "page" : undefined} onClick={() => { setView(item.title); const nextFeature=featureFor[item.title]; if(nextFeature)setAiFeature(nextFeature); if(item.title==="Exam Mode"||item.title==="Revision Centre")setAiFeature("questions"); setMenuOpen(false); setStatus(""); }}>{view === item.title && <i/>}<Icon name={item.icon}/><span>{item.title}</span>{["AI Question Generator", "Focus Mode"].includes(item.title) && <span className="nav-shortcut">↵</span>}</button>)}</div>)}</nav>
+      <nav className="main-nav" aria-label="PrepRig navigation">{[...new Set(visibleNav.map((item) => item.group))].map((group) => <div className="nav-group" key={group}><div className="nav-caption">{group}</div>{visibleNav.filter((item) => item.group === group).map((item) => <button key={item.title} className={`nav-link ${view === item.title ? "active" : ""}`} data-tooltip={item.title} aria-label={item.title} aria-current={view === item.title ? "page" : undefined} onClick={() => { setView(item.title); const nextFeature=featureFor[item.title]; if(nextFeature)setAiFeature(nextFeature); if(item.title==="Exam Mode"||item.title==="Revision Centre")setAiFeature("questions"); setMenuOpen(false); setStatus(""); }}>{view === item.title && <i/>}<Icon name={item.icon}/><span>{item.title}</span>{["AI Question Generator", "Focus Mode"].includes(item.title) && <span className="nav-shortcut">↵</span>}</button>)}</div>)}</nav>
       <div className="sidebar-bottom">
         <DownloadApkButton variant="sidebar" />
         <button className="profile-chip" onClick={() => setView("Profile and Settings")}><span className="avatar">{avatarInitial}</span><span className="profile-text"><b>{activeDisplayName || "This device"}</b><small>{authUser ? authUser.email : "Private workspace"}</small></span><Icon name="settings" size={16}/></button></div>
@@ -1633,7 +1633,7 @@ export default function Home() {
       </header>
       {cmdOpen && (
         <div className="studio-cmd-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setCmdOpen(false); }}>
-          <div className="studio-cmd-dialog" role="dialog" aria-modal="true" aria-label="Find a Student OS tool">
+          <div className="studio-cmd-dialog" role="dialog" aria-modal="true" aria-label="Find a PrepRig tool">
             <div className="studio-cmd-input-row">
               <Icon name="search" size={16}/>
               <input placeholder="Jump to any tool or module…" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus />
@@ -2102,7 +2102,7 @@ export default function Home() {
                 <img src="/images/gaming/mc-shulker.png" alt="" className="mc-dim-mob mc-dim-mob--shulker" />
               </div>
             )}
-            <span>STUDENT OS <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/>{isArmyTheme && <img src="/images/bts/bts-chibi-ot7.png" alt="" aria-hidden="true" className="bts-footer-orbit" width={528} height={807} />}{theme === "one-piece" && <img src="/images/one-piece/op-hat-clean.png" alt="" aria-hidden="true" className="op-footer-merry" width={735} height={507} />}{theme === "naruto" && <img src="/images/naruto/naruto-hug-kurama.png" alt="" aria-hidden="true" className="naruto-footer-hug" width={529} height={440} />}</footer>
+            <span>PREPRIG <i>·</i> PRIVATE &amp; LOCAL-FIRST</span><span className="footer-links"><button onClick={() => setView("Privacy Policy")}>Privacy Policy</button><button onClick={() => setView("Terms and Conditions")}>Terms</button><button onClick={() => setView("Profile and Settings")}>Settings &amp; backup</button></span><DemonSlayerThemeStickers themeId={theme} placement="giyu"/>{isArmyTheme && <img src="/images/bts/bts-chibi-ot7.png" alt="" aria-hidden="true" className="bts-footer-orbit" width={528} height={807} />}{theme === "one-piece" && <img src="/images/one-piece/op-hat-clean.png" alt="" aria-hidden="true" className="op-footer-merry" width={735} height={507} />}{theme === "naruto" && <img src="/images/naruto/naruto-hug-kurama.png" alt="" aria-hidden="true" className="naruto-footer-hug" width={529} height={440} />}</footer>
         </GsapReveal>}
 
         {isAiView && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow"><span className="live-dot"/> AI STUDY SPACE</div><h1>{view}</h1><p>{aiDesc[feature] || "A little support for the next step in your learning."}</p></div></div>
@@ -2789,7 +2789,7 @@ export default function Home() {
                 </div>
                 <BackupManager onStatus={setStatus} authUser={authUser} />
                 <div className="settings-row">
-                  <span><b>Legal policies</b><small>Review how Student OS protects your data and terms of use.</small></span>
+                  <span><b>Legal policies</b><small>Review how PrepRig protects your data and terms of use.</small></span>
                   <div className="demon-slayer-alert-actions">
                     <button type="button" className="subtle-button" onClick={() => setView("Privacy Policy")}>Privacy Policy</button>
                     <button type="button" className="subtle-button" onClick={() => setView("Terms and Conditions")}>Terms &amp; Conditions</button>
@@ -2878,7 +2878,7 @@ export default function Home() {
             )}
           </div>
         )}
-        {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Student Wellness","Student Resources Centre","Career Explorer","Interactive Labs","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR STUDENT OS</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
+        {!["Dashboard","Notes Editor","Syllabus Tracker","Mistake Notebook","Vocabulary Builder","Student Community","Student Wellness","Student Resources Centre","Career Explorer","Interactive Labs","Privacy Policy","Terms and Conditions","Notifications","To-do List","Study Planner","Focus Mode","Smart Flashcards","Document Library","Performance Analytics","Profile and Settings",...Object.keys(featureFor),"Exam Mode","Revision Centre"].includes(view) && <div className="page-content tool-page"><div className="page-heading tool-heading"><div><div className="eyebrow">YOUR STUDENT SPACE</div><h1>{view}</h1><p>A thoughtful place to keep your academic life moving.</p></div></div><section className="surface module-placeholder"><span className="quick-icon qi-purple"><Icon name="users" size={20}/></span><div className="section-kicker">IN YOUR PREPRIG</div><h2>Ready to study</h2><div className="placeholder-actions"><button className="primary-btn" onClick={()=>setView("Study Planner")}>Open your planner <Icon name="arrow" size={15}/></button><button className="subtle-button" onClick={()=>setView("Dashboard")}>Back to dashboard</button></div></section></div>}
         </motion.div>
         <div className={`mobile-bottom-nav mobile-bottom-nav--five${dockCompact ? " is-compact" : ""}`} role="navigation" aria-label="Quick navigation">
           {([
