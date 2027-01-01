@@ -111,6 +111,42 @@
                 android:resource="@xml/studentos_widget_info" />
         </receiver>
 
+        <receiver
+            android:name=".SujoLiveWidgetProvider"
+            android:exported="false"
+            android:label="Student OS · AI Tutor &amp; Sujo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sujo_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".DuelWidgetProvider"
+            android:exported="false"
+            android:label="Student OS · 1v1 Duel &amp; Chat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/duel_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".FocusRingWidgetProvider"
+            android:exported="false"
+            android:label="Student OS · Focus &amp; Screen Time">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/focus_widget_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

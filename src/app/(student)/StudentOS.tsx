@@ -33,7 +33,9 @@ import SujoAssistant from "@/components/SujoAssistant";
 import SyllabusTracker from "@/components/SyllabusTracker";
 import AttendanceTracker from "@/components/AttendanceTracker";
 import ExamCountdown from "@/components/ExamCountdown";
+import ScreenTimeTracker from "@/components/ScreenTimeTracker";
 import StudyShareCard from "@/components/StudyShareCard";
+import { getSavedWidgetPreset, saveWidgetPreset, syncAndroidWidgets, WIDGET_THEME_PRESETS, type WidgetThemePreset } from "@/lib/native-widgets";
 import NotesEditor from "@/components/NotesEditor";
 import MistakeNotebook from "@/components/MistakeNotebook";
 import VocabularyBuilder from "@/components/VocabularyBuilder";
@@ -126,6 +128,7 @@ const nav: { title: View; icon: string; group: string }[] = [
   { title: "Syllabus Tracker", icon: "list", group: "ACADEMIC PROGRESS" },
   { title: "Attendance Tracker", icon: "check", group: "ACADEMIC PROGRESS" },
   { title: "Exam Countdown", icon: "timer", group: "ACADEMIC PROGRESS" },
+  { title: "Screen Time", icon: "chart", group: "ACADEMIC PROGRESS" },
   { title: "Performance Analytics", icon: "chart", group: "ACADEMIC PROGRESS" },
   { title: "Scholarship Finder", icon: "award", group: "ACADEMIC PROGRESS" },
   { title: "Student Wellness", icon: "spark", group: "STUDENT WELLNESS" },
@@ -155,6 +158,7 @@ const pageDescriptions: Record<View, string> = {
   "Syllabus Tracker": "Track chapters across every subject privately on this device.",
   "Attendance Tracker": "Track attendance offline with an instant 75% safe-skip and recovery calculator.",
   "Exam Countdown": "Pin exam dates and calculate realistic daily chapter targets automatically.",
+  "Screen Time": "Track active study screen time, daily limits, and top tools privately on this device.",
   "Performance Analytics": "Review the focus sessions and task progress you have logged on this device.",
   "Scholarship Finder": "Review scholarship matches using information processed locally in your browser.",
   "AI Doubt Solver": "Get a step-by-step explanation for the part of a study problem where you are stuck.",
@@ -318,9 +322,11 @@ export default function Home() {
   const [duelTargetRoom, setDuelTargetRoom] = useState("");
   const [appIconPageOpen, setAppIconPageOpen] = useState(false);
   const [activeAppIconId, setActiveAppIconId] = useState("default_dark");
+  const [widgetPreset, setWidgetPreset] = useState<WidgetThemePreset>("auto");
   const [iconToast, setIconToast] = useState<{ themeName: string; iconId: string } | null>(null);
   useEffect(() => {
     void getActiveAppIcon().then((id) => setActiveAppIconId(id));
+    setWidgetPreset(getSavedWidgetPreset());
   }, []);
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
@@ -2284,6 +2290,7 @@ export default function Home() {
         {view === "Syllabus Tracker" && <SyllabusTracker/>}
         {view === "Attendance Tracker" && <AttendanceTracker/>}
         {view === "Exam Countdown" && <ExamCountdown/>}
+        {view === "Screen Time" && <ScreenTimeTracker currentView={view} />}
         {view === "Mistake Notebook" && <MistakeNotebook/>}
         {view === "Vocabulary Builder" && <VocabularyBuilder/>}
         {view === "Privacy Policy" && <PrivacyPolicy onBack={() => setView("Dashboard")}/>}
@@ -2683,6 +2690,35 @@ export default function Home() {
                   activeIconId={activeAppIconId}
                   onOpen={() => setAppIconPageOpen(true)}
                 />
+                <div className="settings-row">
+                  <span>
+                    <b>Home screen widgets</b>
+                    <small>Match your app theme or pick a separate Liquid Glass style.</small>
+                  </span>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {WIDGET_THEME_PRESETS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className={widgetPreset === p.id ? "primary-btn" : "subtle-button"}
+                        style={{ padding: "6px 10px", fontSize: 12 }}
+                        onClick={() => {
+                          setWidgetPreset(p.id);
+                          saveWidgetPreset(p.id);
+                          void syncAndroidWidgets({
+                            focusMinutes: focusTotal,
+                            tasksOpen: tasks.filter((t) => !t.completed).length,
+                            streakDays: Object.values(focusHistory).filter((v) => Number(v) > 0).length,
+                            presetOverride: p.id,
+                          });
+                          setStatus(`Widgets updated to ${p.label}.`);
+                        }}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </section>
 
               <section className="surface settings-card">

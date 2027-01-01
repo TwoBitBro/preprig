@@ -43,6 +43,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(NativeSpeechPlugin.class);
         registerPlugin(NativeNotificationsPlugin.class);
         registerPlugin(NativeAppIconPlugin.class);
+        registerPlugin(NativeWidgetsPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Create notification channels and ask for Android 13+ notification permission once.

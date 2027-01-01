@@ -15,6 +15,7 @@ const studentRoutes = [
   { view: "Syllabus Tracker", path: "/syllabus-tracker" },
   { view: "Attendance Tracker", path: "/attendance-tracker" },
   { view: "Exam Countdown", path: "/exam-countdown" },
+  { view: "Screen Time", path: "/screen-time" },
   { view: "Performance Analytics", path: "/performance-analytics" },
   { view: "Scholarship Finder", path: "/scholarship-finder" },
   { view: "AI Doubt Solver", path: "/ai-doubt-solver" },
