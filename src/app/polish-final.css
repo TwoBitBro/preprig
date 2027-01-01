@@ -5706,6 +5706,148 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
   display: flex;
   gap: 8px;
 }
+.ilab-hub {
+  padding-bottom: 108px;
+}
+.ilab-ai-card {
+  padding: 15px 16px !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--craft-hairline) !important;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ilab-ai-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ilab-ai-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.ilab-ai-head small {
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+.ilab-ai-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ilab-ai-form input {
+  flex: 1 1 220px;
+  min-height: 42px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2, var(--bg));
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+}
+.ilab-ai-form input:focus {
+  border-color: var(--craft-accent);
+}
+.ilab-ai-form button {
+  min-height: 42px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+.ilab-ai-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ilab-ai-examples > button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--craft-hairline);
+  background: transparent;
+  color: var(--text);
+  font-size: 11.5px;
+  opacity: 0.85;
+  cursor: pointer;
+}
+.ilab-ai-examples > button:hover {
+  border-color: var(--craft-accent);
+  opacity: 1;
+}
+.ilab-ai-error {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--craft-accent);
+}
+.ilab-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.ilab-filters::-webkit-scrollbar {
+  display: none;
+}
+.ilab-filters > button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ilab-filters > button span {
+  opacity: 0.65;
+  font-size: 11px;
+}
+.ilab-filters > button.active {
+  background: var(--craft-accent);
+  color: var(--craft-accent-ink, #fff);
+  border-color: var(--craft-accent);
+}
+.ilab-filters > button.active span {
+  opacity: 0.85;
+}
+.ilab-tab-custom {
+  border-style: dashed !important;
+}
+.ilab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 12px;
+  opacity: 0.88;
+}
+.ilab-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ilab-legend-item i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+.ilab-insight {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--craft-hairline);
+  background: color-mix(in srgb, var(--craft-accent) 9%, transparent);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
 
 /* ============================================================
    AI FEATURES FINAL POLISH (All AI Tools — Tutor, Summarizer,
