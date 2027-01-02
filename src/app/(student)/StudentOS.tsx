@@ -2794,6 +2794,25 @@ export default function Home() {
                 </div>
                 <BackupManager onStatus={setStatus} authUser={authUser} />
                 <div className="settings-row">
+                  <span><b>Share PrepRig</b><small>Send your friends the free web app and Android APK link.</small></span>
+                  <div className="demon-slayer-alert-actions">
+                    <button
+                      type="button"
+                      className="primary-btn"
+                      onClick={() => {
+                        const shareText = "Check out PrepRig — a free all-in-one study tool with AI tutor, offline notes, timetable, flashcards & interactive labs: https://preprig.vercel.app";
+                        if (typeof navigator !== "undefined" && navigator.share) {
+                          void navigator.share({ title: "PrepRig", text: shareText, url: "https://preprig.vercel.app" }).catch(() => undefined);
+                        } else if (typeof navigator !== "undefined" && navigator.clipboard) {
+                          void navigator.clipboard.writeText(shareText).then(() => setStatus("PrepRig share link copied — paste it into WhatsApp or chat!")).catch(() => undefined);
+                        }
+                      }}
+                    >
+                      Share link
+                    </button>
+                  </div>
+                </div>
+                <div className="settings-row">
                   <span><b>Legal policies</b><small>Review how PrepRig protects your data and terms of use.</small></span>
                   <div className="demon-slayer-alert-actions">
                     <button type="button" className="subtle-button" onClick={() => setView("Privacy Policy")}>Privacy Policy</button>
