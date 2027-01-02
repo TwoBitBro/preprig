@@ -33,6 +33,7 @@ import SujoAssistant from "@/components/SujoAssistant";
 import SyllabusTracker from "@/components/SyllabusTracker";
 import AttendanceTracker from "@/components/AttendanceTracker";
 import FormulaVault from "@/components/FormulaVault";
+import FocusStoryCardButton from "@/components/FocusStoryCardButton";
 import ExamCountdown from "@/components/ExamCountdown";
 import ScreenTimeTracker from "@/components/ScreenTimeTracker";
 import StudyShareCard from "@/components/StudyShareCard";
@@ -2488,6 +2489,13 @@ export default function Home() {
           <div className="focus-summary">
             <span><Icon name="chart" size={16}/> <b>{Math.floor(focusTotal / 60)}h {focusTotal % 60}m</b> focused on this device</span>
             <span><Icon name="spark" size={16}/> A good place to start: <button onClick={() => setView("To-do List")}>{tasks.filter((task) => !task.completed)[0]?.title || "add one small task"}</button></span>
+            <FocusStoryCardButton
+              todayMinutes={focusMinutes}
+              totalMinutes={focusTotal}
+              dailyGoalMinutes={dailyGoalMinutes}
+              tasksDone={tasks.filter((task) => task.completed).length}
+              displayName={activeFirstName}
+            />
             {theme === "aot" && (
               <img
                 src="/images/aot/aot-levi-tea.png"
