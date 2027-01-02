@@ -5930,6 +5930,159 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 }
 
 /* ============================================================
+   FORMULA SHEET VAULT (Offline Physics, Math & Chem Reference)
+   ============================================================ */
+.fv-page {
+  padding-bottom: 108px;
+}
+.fv-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fv-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+}
+.fv-search:focus {
+  border-color: var(--craft-accent);
+}
+.fv-add-form {
+  padding: 15px 16px !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--craft-hairline) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fv-add-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 680px) {
+  .fv-add-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.fv-add-form input,
+.fv-add-form select {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2, var(--bg));
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.fv-formula-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 650;
+}
+.fv-add-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fv-add-actions small {
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+.fv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+}
+.fv-card {
+  padding: 14px 15px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--craft-hairline) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fv-card.is-pinned {
+  border-color: var(--craft-accent) !important;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--craft-accent) 12%, transparent);
+}
+.fv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fv-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fv-icon-btn,
+.fv-copy-btn,
+.fv-del-btn {
+  border: 1px solid var(--craft-hairline);
+  background: var(--panel-2, transparent);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fv-icon-btn.active {
+  background: var(--craft-accent);
+  color: var(--craft-accent-ink, #fff);
+  border-color: var(--craft-accent);
+}
+.fv-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.fv-expression {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line-soft, var(--craft-hairline));
+  background: color-mix(in srgb, var(--bg) 72%, var(--panel));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+.fv-note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.74;
+  line-height: 1.4;
+}
+.fv-empty {
+  padding: 28px 20px !important;
+  border-radius: 16px !important;
+  text-align: center;
+}
+.fv-empty h3 {
+  margin: 0 0 6px;
+}
+.fv-empty p {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+/* ============================================================
    AI FEATURES FINAL POLISH (All AI Tools — Tutor, Summarizer,
    Doubt Solver, Ask My Notes, Question Generator, Exam Mode,
    Revision Centre). Leaves Sujo & Dashboard untouched.

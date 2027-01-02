@@ -26,6 +26,7 @@ const studentRoutes = [
   { view: "Student Resources Centre", path: "/student-resources" },
   { view: "Career Explorer", path: "/career-explorer" },
   { view: "Interactive Labs", path: "/interactive-labs" },
+  { view: "Formula Vault", path: "/formula-vault" },
   { view: "Notifications", path: "/notifications" },
   { view: "Privacy Policy", path: "/privacy-policy" },
   { view: "Terms and Conditions", path: "/terms" },

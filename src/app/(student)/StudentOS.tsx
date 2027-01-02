@@ -32,6 +32,7 @@ import SujoRobot from "@/components/SujoRobot";
 import SujoAssistant from "@/components/SujoAssistant";
 import SyllabusTracker from "@/components/SyllabusTracker";
 import AttendanceTracker from "@/components/AttendanceTracker";
+import FormulaVault from "@/components/FormulaVault";
 import ExamCountdown from "@/components/ExamCountdown";
 import ScreenTimeTracker from "@/components/ScreenTimeTracker";
 import StudyShareCard from "@/components/StudyShareCard";
@@ -127,6 +128,7 @@ const nav: { title: View; icon: string; group: string }[] = [
   { title: "AI Doubt Solver", icon: "help", group: "REVISION & ASSESSMENT" },
   { title: "Syllabus Tracker", icon: "list", group: "ACADEMIC PROGRESS" },
   { title: "Attendance Tracker", icon: "check", group: "ACADEMIC PROGRESS" },
+  { title: "Formula Vault", icon: "book", group: "ACADEMIC PROGRESS" },
   { title: "Exam Countdown", icon: "timer", group: "ACADEMIC PROGRESS" },
   { title: "Screen Time", icon: "chart", group: "ACADEMIC PROGRESS" },
   { title: "Performance Analytics", icon: "chart", group: "ACADEMIC PROGRESS" },
@@ -157,6 +159,7 @@ const pageDescriptions: Record<View, string> = {
   "Exam Mode": "Practice with questions based on the study material you provide.",
   "Syllabus Tracker": "Track chapters across every subject privately on this device.",
   "Attendance Tracker": "Track attendance offline with an instant 75% safe-skip and recovery calculator.",
+  "Formula Vault": "Search 36 Physics, Math & Chemistry formulas, pin favorites, and save custom formulas offline.",
   "Exam Countdown": "Pin exam dates and calculate realistic daily chapter targets automatically.",
   "Screen Time": "Track active study screen time, daily limits, and top tools privately on this device.",
   "Performance Analytics": "Review the focus sessions and task progress you have logged on this device.",
@@ -2311,6 +2314,7 @@ export default function Home() {
         {view === "Notes Editor" && <NotesEditor/>}
         {view === "Syllabus Tracker" && <SyllabusTracker/>}
         {view === "Attendance Tracker" && <AttendanceTracker/>}
+        {view === "Formula Vault" && <FormulaVault/>}
         {view === "Exam Countdown" && <ExamCountdown/>}
         {view === "Screen Time" && <ScreenTimeTracker currentView={view} />}
         {view === "Mistake Notebook" && <MistakeNotebook/>}
