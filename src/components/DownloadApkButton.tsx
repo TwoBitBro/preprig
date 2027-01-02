@@ -113,18 +113,18 @@ export default function DownloadApkButton({
                 </div>
 
                 {/* macOS (Apple) */}
-                <div className={`dl-card${os === "macos" ? " is-detected" : ""}`}>
+                <div className="dl-card">
                   <div className="dl-card-title">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M16.365 12.64c-.02-2.1 1.72-3.11 1.8-3.16-.98-1.44-2.52-1.64-3.06-1.66-1.3-.13-2.54.77-3.2.77-.66 0-1.68-.75-2.76-.73-1.42.02-2.73.83-3.46 2.1-1.48 2.56-.38 6.35 1.06 8.43.7 1.02 1.54 2.16 2.64 2.12 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.76.66 1.14-.02 1.86-1.04 2.56-2.06.8-1.18 1.14-2.32 1.16-2.38-.03-.01-2.22-.85-2.24-3.41zM14.27 6.4c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.27-.54.62-1.01 1.62-.88 2.57.94.07 1.89-.48 2.47-1.17z" />
                     </svg>
                     <span>macOS</span>
                   </div>
-                  <a href="/api/download-macos" className={`dl-btn${os === "macos" ? " is-primary" : ""}`}>
-                    <b>Download</b>
+                  <button type="button" className="dl-btn is-disabled" disabled aria-disabled="true">
+                    <b>Coming soon</b>
                     <small>Apple Silicon · .dmg</small>
-                  </a>
-                  <span className="dl-meta">macOS 12+ · Auto-latest</span>
+                  </button>
+                  <span className="dl-meta">macOS 12+ · In progress</span>
                 </div>
               </div>
 
