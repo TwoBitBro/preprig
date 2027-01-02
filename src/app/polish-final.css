@@ -6083,6 +6083,172 @@ html[data-sos-theme-vt="1"]::view-transition-new(root) {
 }
 
 /* ============================================================
+   DOWNLOAD PREPRIG MODAL (VS Code-inspired 3-platform picker)
+   ============================================================ */
+.dl-login-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 12px 18px;
+  margin-top: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--craft-accent-ink, #fff);
+  background: var(--craft-accent, var(--accent, #f97316));
+  border: 1px solid color-mix(in srgb, var(--craft-accent, #f97316) 65%, #fff);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--craft-accent, #f97316) 28%, transparent);
+  cursor: pointer;
+}
+.dl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(8, 6, 5, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.dl-modal {
+  position: relative;
+  width: min(860px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 28px 26px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--craft-hairline, rgba(255, 255, 255, 0.14));
+  background: var(--panel, #171210);
+  color: var(--text, #fff8f1);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+.dl-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--craft-hairline, rgba(255, 255, 255, 0.12));
+  background: var(--panel-2, transparent);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dl-modal-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.dl-modal-head p {
+  margin: 0 0 20px;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted, #cbbab0);
+}
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .dl-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--craft-hairline, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--bg, #0f0b09) 60%, var(--panel, #171210));
+}
+.dl-card.is-detected {
+  border-color: color-mix(in srgb, var(--craft-accent, #f97316) 62%, transparent);
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--craft-accent, #f97316) 18%, transparent), transparent 68%),
+    color-mix(in srgb, var(--bg, #0f0b09) 55%, var(--panel, #171210));
+}
+.dl-card.is-soon {
+  opacity: 0.78;
+}
+.dl-card-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.dl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  text-decoration: none;
+  border: 1px solid var(--craft-hairline, rgba(255, 255, 255, 0.16));
+  background: var(--panel-2, rgba(255, 255, 255, 0.04));
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.dl-btn:hover:not(.is-disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.dl-btn.is-primary {
+  background: var(--craft-accent, var(--accent, #f97316));
+  border-color: transparent;
+  color: var(--craft-accent-ink, #fff);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--craft-accent, #f97316) 28%, transparent);
+}
+.dl-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.dl-btn b {
+  font-size: 14.5px;
+  font-weight: 750;
+}
+.dl-btn small {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+.dl-meta {
+  font-size: 11.5px;
+  color: var(--muted, #a89990);
+}
+.dl-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid var(--craft-hairline, rgba(255, 255, 255, 0.1));
+  background: var(--panel-2, rgba(255, 255, 255, 0.03));
+  color: var(--muted);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.dl-footer-bar b {
+  color: var(--text);
+}
+.dl-footer-bar:hover {
+  border-color: var(--craft-accent, #f97316);
+}
+
+/* ============================================================
    AI FEATURES FINAL POLISH (All AI Tools — Tutor, Summarizer,
    Doubt Solver, Ask My Notes, Question Generator, Exam Mode,
    Revision Centre). Leaves Sujo & Dashboard untouched.
