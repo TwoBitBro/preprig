@@ -1,0 +1,59 @@
+name: Build PrepRig macOS (.dmg)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "GitHub Release tag to attach the .dmg to (e.g. desktop-v2.3.3)"
+        required: true
+        default: "desktop-v2.3.3"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Rust toolchain (universal macOS)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static web export (out/)
+        env:
+          NEXT_PUBLIC_API_BASE_URL: "https://preprig.vercel.app"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: npm run build:static
+
+      - name: Build Tauri macOS DMG (Apple Silicon)
+        run: npx tauri build --target aarch64-apple-darwin --bundles dmg
+
+      - name: Rename and upload DMG to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          DMG_PATH=$(find src-tauri/target/aarch64-apple-darwin/release/bundle/dmg -name "*.dmg" | head -n 1)
+          if [ -z "$DMG_PATH" ]; then
+            echo "No .dmg file produced!"
+            exit 1
+          fi
+          TARGET_NAME="PrepRig-${TAG#desktop-}-macos-arm64.dmg"
+          cp "$DMG_PATH" "$TARGET_NAME"
+          shasum -a 256 "$TARGET_NAME"
+          gh release upload "$TAG" "$TARGET_NAME" --clobber
