@@ -274,7 +274,7 @@ export default function Home() {
     "Profile and Settings": 21,
   };
   const navDirRef = useRef<1 | -1 | 0>(0);
-  const setView = useCallback((nextView: View) => {
+  const setView = useCallback((nextView: View, options?: { replace?: boolean }) => {
     const prevIdx = navOrder[view];
     const nextIdx = navOrder[nextView];
     if (prevIdx !== undefined && nextIdx !== undefined && prevIdx !== nextIdx) {
@@ -283,7 +283,12 @@ export default function Home() {
       navDirRef.current = 0;
     }
     const path = studentPathForView(nextView);
-    if (pathname !== path) router.push(path);
+    if (pathname === path) return;
+    if (options?.replace) {
+      router.replace(path);
+    } else {
+      router.push(path);
+    }
   }, [pathname, router, view]);
 
   useEffect(() => {
@@ -2926,7 +2931,7 @@ export default function Home() {
                 className={`${active ? "on" : ""}${isCenter ? " is-center-home" : ""}`}
                 aria-current={active ? "page" : undefined}
                 key={v}
-                onClick={() => setView(v)}
+                onClick={() => setView(v, { replace: v === "Dashboard" || view !== "Dashboard" })}
               >
                 {active && !isCenter && (
                   <motion.span layoutId="sos-dock-pill" className="sos-dock-pill" transition={{ type: "spring", stiffness: 500, damping: 36, mass: 0.7 }} aria-hidden="true" />
