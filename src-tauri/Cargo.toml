@@ -1,6 +1,6 @@
 [package]
 name = "student-os-desktop"
-version = "2.3.0"
+version = "2.3.2"
 description = "PrepRig Desktop — offline-first AI study workspace"
 authors = ["PrepRig"]
 edition = "2021"

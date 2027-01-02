@@ -1,7 +1,7 @@
 [Setup]
 AppId={{8D6B5E2A-91C4-4F3B-A7E2-50A1B9C8D7E6}
 AppName=PrepRig
-AppVersion=2.3.0
+AppVersion=2.3.2
 AppPublisher=PrepRig
 AppPublisherURL=https://sakaluosstudent.vercel.app
 AppSupportURL=https://sakaluosstudent.vercel.app
@@ -10,7 +10,7 @@ DefaultGroupName=PrepRig
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=target\release\bundle\inno
-OutputBaseFilename=PrepRig-Setup-v2.3.0
+OutputBaseFilename=PrepRig-Setup-v2.3.2
 SetupIconFile=icons\icon.ico
 UninstallDisplayIcon={app}\PrepRig.exe
 Compression=lzma2/ultra64
